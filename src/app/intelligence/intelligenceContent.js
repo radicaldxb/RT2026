@@ -196,7 +196,7 @@ export const entityFacts = [
     value: "DET Commercial Licence 714580 (Radical Thinking Web Design L.L.C), licensed since 2014",
   },
   { label: "Website", value: "radical-thinking.net", href: "https://radical-thinking.net" },
-  { label: "Contact", value: "stephan@radical-thinking.net", href: "mailto:stephan@radical-thinking.net" },
+  { label: "Contact", value: "hello@radical-thinking.net", href: "mailto:hello@radical-thinking.net" },
   {
     label: "LinkedIn",
     value: "linkedin.com/company/radicalthinking",

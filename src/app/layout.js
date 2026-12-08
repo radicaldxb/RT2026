@@ -105,7 +105,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             contactPoint: {
               "@type": "ContactPoint",
               contactType: "customer support",
-              email: "stephan@radical-thinking.net",
+              email: "hello@radical-thinking.net",
             },
             sameAs: [
               "https://www.linkedin.com/company/radicalthinking",

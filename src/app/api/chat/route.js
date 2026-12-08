@@ -282,6 +282,7 @@ async function dispatchQualificationEvents({
     }
 
     if (meta.wrap_up_confirmed && !meta.qualified_fired && score.total >= 9) {
+      meta.qualified_fired = true;
       const sent = await fireQualifiedLead({
         fields,
         score,
@@ -291,7 +292,6 @@ async function dispatchQualificationEvents({
       });
       if (sent) {
         meta.email_opt_in = true;
-        meta.qualified_fired = true;
         meta.last_webhook_event = "qualified_lead";
         delete meta.last_webhook_skip;
         delete meta.last_webhook_error;
@@ -304,6 +304,7 @@ async function dispatchQualificationEvents({
       score.total >= 5 &&
       score.total < 9
     ) {
+      meta.warm_fired = true;
       const sent = await fireWarmLead({
         fields,
         score,
@@ -313,7 +314,6 @@ async function dispatchQualificationEvents({
       });
       if (sent) {
         meta.email_opt_in = true;
-        meta.warm_fired = true;
         meta.last_webhook_event = "warm_lead";
         delete meta.last_webhook_skip;
         delete meta.last_webhook_error;
@@ -330,22 +330,34 @@ async function dispatchQualificationEvents({
     else if (!fields.email) meta.last_webhook_skip = "missing_email";
   }
 
+  const gdprAllowsContact = !gdprRequired || meta.gdpr_opt_in === true;
+
   const vendorReady =
     (exitCategory === "vendor" || meta.vendor_flow) &&
     fields.email &&
     fields.company &&
     isVendorExitMessage(assistantReply) &&
-    !meta.vendor_fired;
+    !meta.vendor_fired &&
+    gdprAllowsContact;
 
   if (vendorReady && !shouldBlockWebhook(meta)) {
+    // Claim before send to reduce duplicate fires on retry.
+    meta.vendor_fired = true;
     const sent = await fireVendor({ fields, unsubscribeToken });
     if (sent) {
       meta.email_opt_in = true;
-      meta.vendor_fired = true;
       meta.last_webhook_event = "vendor";
+      delete meta.last_webhook_error;
     } else {
       meta.last_webhook_error = "vendor_failed";
     }
+  } else if (
+    (exitCategory === "vendor" || meta.vendor_flow) &&
+    fields.email &&
+    !gdprAllowsContact &&
+    !meta.vendor_fired
+  ) {
+    meta.last_webhook_skip = "gdpr_opt_in_required";
   }
 
   if (exitCategory === "vendor") {
@@ -357,25 +369,35 @@ async function dispatchQualificationEvents({
     fields.email &&
     fields.name &&
     fields.role_interest &&
-    !meta.job_seeker_fired;
+    !meta.job_seeker_fired &&
+    gdprAllowsContact;
 
   if (jobReady && !shouldBlockWebhook(meta)) {
+    meta.job_seeker_fired = true;
     const sent = await fireJobSeeker({ fields, unsubscribeToken });
     if (sent) {
       meta.email_opt_in = true;
-      meta.job_seeker_fired = true;
       meta.last_webhook_event = "job_seeker";
+      delete meta.last_webhook_error;
     } else {
       meta.last_webhook_error = "job_seeker_failed";
     }
+  } else if (
+    (exitCategory === "jobseeker" || meta.job_seeker_flow) &&
+    fields.email &&
+    !gdprAllowsContact &&
+    !meta.job_seeker_fired
+  ) {
+    meta.last_webhook_skip = "gdpr_opt_in_required";
   }
 
   if (exitCategory === "jobseeker") {
     meta.job_seeker_flow = true;
   }
 
-  // Flow 5: fire only the quick-contact webhook after three answers — never qualified/warm.
-  if (isQuickContactReadyToFire(meta) && !shouldBlockWebhook(meta)) {
+  // Flow 5: fire only the quick-contact webhook after closed capture — never qualified/warm.
+  if (isQuickContactReadyToFire(meta) && !shouldBlockWebhook(meta) && gdprAllowsContact) {
+    meta.quick_contact_fired = true;
     const sent = await fireQuickContact({
       fields: {
         name: fields.name || meta.captured_name || null,
@@ -388,13 +410,18 @@ async function dispatchQualificationEvents({
     });
     if (sent) {
       meta.email_opt_in = true;
-      meta.quick_contact_fired = true;
       meta.last_webhook_event = "quick_contact";
       delete meta.last_webhook_skip;
       delete meta.last_webhook_error;
     } else {
       meta.last_webhook_error = "quick_contact_failed";
     }
+  } else if (
+    isQuickContactReadyToFire(meta) &&
+    !gdprAllowsContact &&
+    !meta.quick_contact_fired
+  ) {
+    meta.last_webhook_skip = "gdpr_opt_in_required";
   }
 
   return meta;
@@ -536,7 +563,9 @@ export async function POST(req) {
       exitCategory !== "vendor" &&
       exitCategory !== "jobseeker"
     ) {
-      const qc = processQuickContactTurn(session.meta, chatInput);
+      const qc = processQuickContactTurn(session.meta, chatInput, {
+        gdprRequired,
+      });
       if (qc?.handoff) {
         Object.assign(session.meta, qc.meta);
         // Fall through to Anthropic for substantive post-contact questions.

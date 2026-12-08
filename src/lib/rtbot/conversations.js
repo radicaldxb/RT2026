@@ -42,6 +42,7 @@ function defaultMeta() {
     quick_contact_answers: 0,
     quick_contact_closed: false,
     quick_contact_fired: false,
+    qc_gdpr_pending: false,
     qc_help: null,
     qc_problem: null,
   };
@@ -80,15 +81,29 @@ export async function loadConversation(sessionId) {
 
 export async function saveConversation(sessionId, payload) {
   const supabase = getSupabase();
+
+  // Preserve unsubscribe even if a stale in-memory meta would overwrite it.
+  let meta = payload.meta || {};
+  let emailOptIn = payload.email_opt_in ?? false;
+  try {
+    const existing = await loadConversation(sessionId);
+    if (existing?.meta?.no_contact === true) {
+      meta = { ...meta, no_contact: true };
+      emailOptIn = false;
+    }
+  } catch {
+    // First write or read failure — continue with provided payload.
+  }
+
   const { error } = await supabase.from("conversations").upsert(
     {
       session_id: sessionId,
       messages: payload.messages,
       qualification_score: payload.qualification_score,
       category: payload.category,
-      meta: payload.meta,
+      meta,
       unsubscribe_token: payload.unsubscribe_token,
-      email_opt_in: payload.email_opt_in ?? false,
+      email_opt_in: emailOptIn,
       updated_at: new Date().toISOString(),
     },
     { onConflict: "session_id" }

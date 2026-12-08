@@ -16,7 +16,22 @@ cd "/Users/stephanvanwijk/Library/CloudStorage/Dropbox/Radical Thinking/RT Websi
 npm install
 ```
 
-## 3. Start the development server
+## 3. Environment (required for chat)
+
+Copy `.env.local.example` to `.env.local` and fill in at least:
+
+```bash
+ANTHROPIC_API_KEY=
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
+RT_VERIFY_SECRET=
+```
+
+Lead webhooks (`N8N_*_WEBHOOK`) are optional locally. Without them, chat still replies; lead handoff is skipped.
+
+Do not commit `.env.local`.
+
+## 4. Start the development server
 
 **Option A – standard dev server**
 
@@ -34,21 +49,20 @@ When it’s ready you’ll see something like:
 
 - **Local:** http://localhost:3000
 
-## 4. Test in the browser
+## 5. Test in the browser
 
 Open **http://localhost:3000** and check:
 
-- [ ] **Home** – hero, ideas section, equation, footer
-- [ ] **Insights** – http://localhost:3000/insights (list of articles)
+- [ ] **Home** – hero, formula, footer
+- [ ] **Insights** – http://localhost:3000/insights
 - [ ] **Insight article** – http://localhost:3000/insights/ai-is-rocket-fuel
-- [ ] **Portfolio** – http://localhost:3000/portfolio and a few project pages
-- [ ] **Chat** – http://localhost:3000/chat (needs `N8N_WEBHOOK_URL` in `.env.local` for real replies)
-- [ ] **Redirect** – http://localhost:3000/about-us should redirect to `/about`
-- [ ] **Images** – portfolio and insights images load (e.g. FluffyFriends logo on home)
+- [ ] **Work** – http://localhost:3000/work and a few project pages
+- [ ] **Chat** – http://localhost:3000/chat (math verify, then a real reply)
+- [ ] **Health** – http://localhost:3000/api/health → `{"ok":true,...}`
+- [ ] **Redirect** – http://localhost:3000/about-us → `/about`
+- [ ] **Images** – work and insights images load
 
-## 5. Optional: production-like build
-
-To test the same build Netlify will run:
+## 6. Optional: production-like build
 
 ```bash
 npm run build
@@ -57,10 +71,10 @@ npm run start
 
 Then open http://localhost:3000 again. Stop with `Ctrl+C` when done.
 
-## 6. Stop the dev server
+## 7. Stop the dev server
 
 Press **Ctrl+C** in the terminal.
 
 ---
 
-**Chat:** If the chat page doesn’t return real replies locally, add a `.env.local` file with `N8N_WEBHOOK_URL` (or `NEXT_PUBLIC_N8N_WEBHOOK_URL`) set to your n8n webhook URL. Don’t commit `.env.local` to Git.
+**Architecture note:** Live chat uses `/api/chat` (Anthropic + Supabase + `rt-knowledge.md`). Legacy `/api/chatbot` (n8n proxy) is not the active UI path.

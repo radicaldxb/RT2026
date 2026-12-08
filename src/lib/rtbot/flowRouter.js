@@ -11,6 +11,20 @@ export const FLOW = {
 export const QC_Q_NAME = "What is your name?";
 export const QC_Q_HELP = "How can we help? Describe what you are looking for.";
 export const QC_Q_EMAIL = "What is your email address?";
+export const QC_Q_GDPR =
+  "Before we email you, please confirm we may contact you about this. Reply yes to confirm, or no to decline.";
+
+function isAffirmative(input) {
+  return /^(y|yes|yeah|yep|sure|ok|okay|please|confirm|agreed|i agree)\b/i.test(
+    String(input || "").trim()
+  );
+}
+
+function isNegative(input) {
+  return /^(n|no|nope|nah|decline|do not|don't|stop)\b/i.test(
+    String(input || "").trim()
+  );
+}
 
 export function buildQuickContactDoneReply(name) {
   const first =
@@ -193,17 +207,23 @@ export function isQuickContactReadyToFire(meta) {
     meta.flow === FLOW.QUICK_CONTACT &&
     !meta.quick_contact_fired &&
     getQuickContactStep(meta) >= 3 &&
-    isValidEmail(meta.captured_email)
+    isValidEmail(meta.captured_email) &&
+    meta.quick_contact_closed === true &&
+    meta.gdpr_opt_in !== false
   );
 }
 
 /**
  * Deterministic Flow 5 handler. Returns null if not in quick_contact.
+ * @param {object} meta
+ * @param {string} chatInput
+ * @param {{ gdprRequired?: boolean }} [options]
  */
-export function processQuickContactTurn(meta, chatInput) {
+export function processQuickContactTurn(meta, chatInput, options = {}) {
   if (meta.flow !== FLOW.QUICK_CONTACT) return null;
 
   const input = typeof chatInput === "string" ? chatInput.trim() : "";
+  const gdprRequired = options.gdprRequired === true;
 
   if (meta.quick_contact_closed) {
     if (isResponseTimeQuestion(input)) {
@@ -224,6 +244,36 @@ export function processQuickContactTurn(meta, chatInput) {
       meta: {},
       fireWebhook: false,
     };
+  }
+
+  // GDPR consent step after email (EU/UK/EEA visitors only).
+  if (meta.qc_gdpr_pending) {
+    if (isAffirmative(input)) {
+      return {
+        reply: buildQuickContactDoneReply(meta.captured_name),
+        meta: {
+          gdpr_opt_in: true,
+          qc_gdpr_pending: false,
+          quick_contact_answers: 3,
+          quick_contact_closed: true,
+        },
+        fireWebhook: true,
+      };
+    }
+    if (isNegative(input)) {
+      return {
+        reply:
+          "Understood. We will not email you. You can still ask about Radical Thinking, our services, or our work here.",
+        meta: {
+          gdpr_opt_in: false,
+          qc_gdpr_pending: false,
+          quick_contact_answers: 3,
+          quick_contact_closed: true,
+        },
+        fireWebhook: false,
+      };
+    }
+    return { reply: QC_Q_GDPR, meta: {}, fireWebhook: false };
   }
 
   const step = getQuickContactStep(meta);
@@ -294,12 +344,24 @@ export function processQuickContactTurn(meta, chatInput) {
     if (!isValidEmail(input)) {
       return { reply: QC_Q_EMAIL, meta: {}, fireWebhook: false };
     }
+    if (gdprRequired) {
+      return {
+        reply: QC_Q_GDPR,
+        meta: {
+          captured_email: input.trim(),
+          quick_contact_answers: 2,
+          qc_gdpr_pending: true,
+        },
+        fireWebhook: false,
+      };
+    }
     return {
       reply: buildQuickContactDoneReply(meta.captured_name),
       meta: {
         captured_email: input.trim(),
         quick_contact_answers: 3,
         quick_contact_closed: true,
+        gdpr_opt_in: true,
       },
       fireWebhook: true,
     };

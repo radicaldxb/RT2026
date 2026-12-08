@@ -94,17 +94,17 @@ export function buildWorkProjectJsonLd(project) {
 
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "CreativeWork",
     name: project.title,
     description: project.description,
-    applicationCategory: "EnterpriseApplication",
-    operatingSystem: "Cloud",
     author: {
       "@type": "Organization",
       name: "Radical Thinking",
       url: BASE_URL,
     },
     ...(image ? { image } : {}),
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    ...(project.live
+      ? { url: project.live.startsWith("http") ? project.live : `https://${project.live}` }
+      : { url: `${BASE_URL}/work/${project.slug}` }),
   };
 }
