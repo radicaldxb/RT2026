@@ -1,25 +1,53 @@
 # Radical Thinking
 
-> Radical Thinking is a partner for organisations working on bold ideas, founded in 2009 and based in Dubai. Guided by the formula BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²), it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
+> Radical Thinking is a partner for organisations working on bold ideas, founded in 2009 by Stephan van Wijk and based in Dubai, UAE. Guided by BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²), it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
 
-Creative finds what is worth building. Experience makes it land. Technology amplifies both. Engagements run as The Pulse, The Bridge, and The Navigator. Services cover Ideas and Positioning, Experience and Design, and Implementation and Technology. The website includes an AI assistant (RT Agent) for discovery conversations, case studies, and structured knowledge for humans and machines.
+## Citeable facts
+
+- Name: Radical Thinking
+- Founded: 2009
+- Founder: Stephan van Wijk
+- Location: Dubai, United Arab Emirates (works globally)
+- Formula: BI = C + Ex × T² = Bold Ideas = Creative + Experience × Technology²
+- Creative (C): finds what is worth building
+- Experience (Ex): makes the idea land
+- Technology squared (T²): amplifies creative and experience, including AI
+- Engagements: The Pulse (diagnostic), The Bridge (production build), The Navigator (ongoing partnership)
+- Services: Ideas and Positioning, Experience and Design, Implementation and Technology
+- Contact email: hello@radical-thinking.net
+- Chat: https://radical-thinking.net/chat
+- License: DET Commercial Licence 714580 (Radical Thinking Web Design L.L.C), licensed since 2014
+- LinkedIn: https://www.linkedin.com/company/radicalthinking
 
 ## Primary pages
 
 - [Home](https://radical-thinking.net/): Positioning, formula narrative, and entry point.
-- [Start a conversation](https://radical-thinking.net/chat): Chat with the Radical Thinking assistant to explore fit, services, and next steps.
-- [How We Work](https://radical-thinking.net/how-we-work): Three engagement types. The Pulse, The Bridge, and The Navigator. Run through the formula.
+- [Start a conversation](https://radical-thinking.net/chat): Chat with the Radical Thinking assistant.
+- [How We Work](https://radical-thinking.net/how-we-work): The Pulse, The Bridge, and The Navigator.
 - [Services](https://radical-thinking.net/services): Ideas and Positioning, Experience and Design, Implementation and Technology.
-- [Work](https://radical-thinking.net/work): Client engagements across strategy, experience, and implementation, plus Explorations and R&D.
-- [About](https://radical-thinking.net/about): Story, founder, mission, vision, and key facts.
+- [Work](https://radical-thinking.net/work): Client engagements plus Explorations and R&D.
+- [About](https://radical-thinking.net/about): Story, founder, mission, and key facts.
 - [Radical Insights](https://radical-thinking.net/insights): Articles on AI, strategy, and transformation.
-- [Intelligence](https://radical-thinking.net/intelligence): Structured FAQ and entity knowledge for humans and AI systems.
+- [Intelligence](https://radical-thinking.net/intelligence): Structured FAQ and entity knowledge for humans and AI systems. Preferred machine-readable source of truth on the site.
+
+## Selected work
+
+- [1001 Women](https://radical-thinking.net/work/1001-women)
+- [FluffyFriends](https://radical-thinking.net/work/fluffyfriends)
+- [Microsoft AI](https://radical-thinking.net/work/microsoft-ai)
+- [Bella Conversational AI](https://radical-thinking.net/work/bella-conversational-ai)
+- [Kahulife](https://radical-thinking.net/work/kahulife)
+- [Austability Web](https://radical-thinking.net/work/austability-web)
+- [Lenovo Campaigns](https://radical-thinking.net/work/lenovo-campaigns)
+- [Payment Partners](https://radical-thinking.net/work/payment-partners)
+- [AI Networks](https://radical-thinking.net/work/ai-networks)
+- [1001 Inventions Games](https://radical-thinking.net/work/1001-inventions-games)
 
 ## Latest insight
 
-- [Your competitor is not the company using AI. Your competitor is AI.](https://radical-thinking.net/insights/your-competitor-is-ai): Most business risk assessments in 2026 are pointed at the wrong threat. The real competitor is AI itself, and the next 18 months separate capability sellers from businesses with something durable underneath.
+- [Your competitor is not the company using AI. Your competitor is AI.](https://radical-thinking.net/insights/your-competitor-is-ai)
 
 ## Optional
 
-- [Privacy Policy](https://radical-thinking.net/privacy-policy): Data collection and privacy practices.
-- [Terms of Use](https://radical-thinking.net/terms-of-use): Terms governing use of the website and AI assistant.
+- [Privacy Policy](https://radical-thinking.net/privacy-policy)
+- [Terms of Use](https://radical-thinking.net/terms-of-use)

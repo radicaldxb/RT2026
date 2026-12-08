@@ -1,7 +1,7 @@
 # Radical Thinking — RT-BOT Knowledge Base
 
 > Single source of truth for RT-BOT. Sourced from the Radical Thinking website and intelligence brief.
-> Last updated: 21/07/2026
+> Last updated: 08/12/2026
 
 ---
 

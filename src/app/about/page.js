@@ -27,7 +27,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "About | Radical Thinking",
     description:
-      "Radical Thinking. A partner for organisations working on bold ideas. Founded 2009. Based in the UAE.",
+      "Radical Thinking. A partner for organisations working on bold ideas. Founded 2009. Based in Dubai, UAE.",
     images: ["https://radical-thinking.net/Images/OG/OG-About.webp"],
   },
 };

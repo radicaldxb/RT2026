@@ -90,26 +90,42 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <Script id="ld-json-org" type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Organization",
+            "@type": ["Organization", "ProfessionalService"],
             name: "Radical Thinking",
+            legalName: "Radical Thinking Web Design L.L.C",
             url: "https://radical-thinking.net",
             logo: "https://radical-thinking.net/logos/RT-Logo-New.svg",
             foundingDate: "2009",
+            email: "hello@radical-thinking.net",
+            founder: {
+              "@type": "Person",
+              name: "Stephan van Wijk",
+              url: "https://radical-thinking.net/about",
+              sameAs: ["https://www.linkedin.com/in/stephansnelder"],
+            },
             address: {
               "@type": "PostalAddress",
               addressLocality: "Dubai",
               addressCountry: "AE",
             },
+            areaServed: ["AE", "Global"],
+            knowsAbout: [
+              "Bold Ideas",
+              "Creative strategy",
+              "Experience design",
+              "AI and technology implementation",
+              "BI = C + Ex × T²",
+            ],
             description:
-              "A Dubai-based partner for organisations working on bold ideas, guided by BI = C + Ex × T².",
+              "A Dubai-based partner for organisations working on bold ideas, guided by BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²).",
             contactPoint: {
               "@type": "ContactPoint",
               contactType: "customer support",
               email: "hello@radical-thinking.net",
+              url: "https://radical-thinking.net/chat",
             },
             sameAs: [
               "https://www.linkedin.com/company/radicalthinking",
-              "https://twitter.com/radicalthinking",
               "https://www.instagram.com/radicalthinking",
             ],
             mainEntityOfPage: {
@@ -126,10 +142,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               },
               {
                 "@type": "WebPage",
-                name: "About Us",
+                name: "About",
                 url: "https://radical-thinking.net/about",
                 description:
-                  "Radical Thinking is a UAE-based partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk.",
+                  "Radical Thinking is a Dubai-based partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk.",
               },
               {
                 "@type": "WebPage",
@@ -158,6 +174,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 url: "https://radical-thinking.net/insights",
                 description:
                   "Articles and insights on AI, technology, and strategy from Radical Thinking.",
+              },
+              {
+                "@type": "WebPage",
+                name: "Intelligence",
+                url: "https://radical-thinking.net/intelligence",
+                description:
+                  "Structured FAQ and entity knowledge about Radical Thinking for humans and AI systems.",
               },
               {
                 "@type": "WebPage",

@@ -357,12 +357,12 @@ export default function Profile() {
                 </p>
                 <p>
                   <a
-                    href="https://www.linkedin.com/company/radical-thinking"
+                    href="https://www.linkedin.com/company/radicalthinking"
                     className="hover:opacity-80 transition-opacity"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    linkedin.com/company/radical-thinking
+                    linkedin.com/company/radicalthinking
                   </a>
                 </p>
                 <p>Dubai, United Arab Emirates</p>

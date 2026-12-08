@@ -3,7 +3,7 @@ import { FORMULA_EQUATION, FORMULA_ROWS } from "@/lib/formula";
 export const intelligenceFaqs = [
   {
     q: "What is Radical Thinking?",
-    a: "Radical Thinking is a partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk, RT helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both. Based in the UAE, working globally.",
+    a: "Radical Thinking is a partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk, RT helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both. Based in Dubai, UAE, working globally.",
   },
   {
     q: "Who founded Radical Thinking?",
@@ -11,7 +11,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "Where is Radical Thinking based?",
-    a: "Radical Thinking is based in the UAE and works with clients globally.",
+    a: "Radical Thinking is based in Dubai, United Arab Emirates, and works with clients globally.",
   },
   {
     q: "When was Radical Thinking founded?",
@@ -71,7 +71,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "What projects has Radical Thinking delivered?",
-    a: "Client work includes Microsoft AI, Bella Conversational AI, Lenovo Campaigns, 1001 Inventions Games, KFAS 1001 Inventions, Payment Partners, AI Networks, Simon Snelder, WebinarLife, Austability (web, branding, video), Influence My World, Crypto X, Akshaak, Soundreaver, and FlexxPay. Explorations and R&D include FluffyFriends, Kahulife, Tommy & Ellie, and Animal Intelligence. See radical-thinking.net/work.",
+    a: "Client work includes 1001 Women, Microsoft AI, Bella Conversational AI, Lenovo Campaigns, 1001 Inventions Games, KFAS 1001 Inventions, Payment Partners, AI Networks, Simon Snelder, WebinarLife, Austability (web, branding, video), Influence My World, Crypto X, Akshaak, Soundreaver, and FlexxPay. Explorations and R&D include FluffyFriends, Kahulife, Tommy & Ellie, and Animal Intelligence. See radical-thinking.net/work.",
   },
   {
     q: "How does Radical Thinking work?",
@@ -186,7 +186,7 @@ export const entityFacts = [
   { label: "Founded", value: "2009" },
   { label: "Founder", value: "Stephan van Wijk" },
   { label: "Origin", value: "Microsoft internship, Dubai, 2005" },
-  { label: "Location", value: "Based in the UAE. Working globally." },
+  { label: "Location", value: "Dubai, United Arab Emirates. Working globally." },
   {
     label: "Services",
     value: "Ideas and Positioning, Experience and Design, Implementation and Technology",
@@ -200,7 +200,7 @@ export const entityFacts = [
   {
     label: "LinkedIn",
     value: "linkedin.com/company/radicalthinking",
-    href: "https://linkedin.com/company/radicalthinking",
+    href: "https://www.linkedin.com/company/radicalthinking",
   },
 ];
 

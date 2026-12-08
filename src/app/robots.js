@@ -5,7 +5,19 @@ export default function robots() {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/insights/", "/llms.txt"],
+        allow: [
+          "/",
+          "/how-we-work",
+          "/services",
+          "/work",
+          "/work/",
+          "/about",
+          "/insights",
+          "/insights/",
+          "/intelligence",
+          "/chat",
+          "/llms.txt",
+        ],
         disallow: [
           "/api/",
           "/brief/",

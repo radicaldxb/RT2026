@@ -51,19 +51,32 @@ const aboutPageSchema = {
     "Structured knowledge about Radical Thinking, a partner for organisations working on bold ideas.",
   url: "https://radical-thinking.net/intelligence",
   mainEntity: {
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     name: "Radical Thinking",
+    legalName: "Radical Thinking Web Design L.L.C",
     url: "https://radical-thinking.net",
     foundingDate: "2009",
+    email: "hello@radical-thinking.net",
     founder: {
       "@type": "Person",
       name: "Stephan van Wijk",
+      url: "https://radical-thinking.net/about",
+      sameAs: ["https://www.linkedin.com/in/stephansnelder"],
     },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Dubai",
       addressCountry: "AE",
     },
+    areaServed: ["AE", "Global"],
+    sameAs: ["https://www.linkedin.com/company/radicalthinking"],
+    knowsAbout: [
+      "Bold Ideas",
+      "Creative strategy",
+      "Experience design",
+      "AI and technology implementation",
+      "BI = C + Ex × T²",
+    ],
   },
 };
 

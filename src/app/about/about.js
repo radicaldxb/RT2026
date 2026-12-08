@@ -14,7 +14,7 @@ const VP = { once: false, margin: "0px 0px -100px 0px" };
 const KEY_FACTS = [
   { label: "Founded", value: "2009, Dubai, UAE" },
   { label: "Founder", value: "Stephan van Wijk" },
-  { label: "Location", value: "Based in the UAE. Working globally." },
+  { label: "Location", value: "Dubai, United Arab Emirates. Working globally." },
   {
     label: "Selected clients",
     value:
@@ -63,7 +63,7 @@ export default function About() {
               Radical Thinking
             </h1>
             <p className="text-base text-gray-600 leading-relaxed mt-4 max-w-[560px]">
-              A partner for organisations working on bold ideas. Founded 2009. Based in the UAE.
+              A partner for organisations working on bold ideas. Founded 2009. Based in Dubai, UAE.
             </p>
           </motion.header>
 
@@ -148,7 +148,7 @@ export default function About() {
                       independently. It now focuses on advisory, implementation, and delivery for
                       organisations turning bold ideas into results.
                     </p>
-                    <p className="text-black font-medium">Based in the UAE. Working globally.</p>
+                    <p className="text-black font-medium">Dubai, United Arab Emirates. Working globally.</p>
                   </div>
                 </div>
               </div>
