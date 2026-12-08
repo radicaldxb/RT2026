@@ -9,8 +9,8 @@ const GTM_ID = "GTM-W67J42";
 export const metadata = {
   title: "Radical Thinking | Creative + Experience × Technology²",
   description:
-    "Radical Thinking is a partner for organisations working on bold ideas. Creative finds what is worth building, experience makes it land, technology and AI amplify both.",
-  authors: [{ name: "Radical Thinking" }],
+    "Dubai-based partner for organisations working on bold ideas. Creative finds what is worth building, experience makes it land, technology and AI amplify both.",
+  authors: [{ name: "Radical Thinking" }, { name: "Stephan van Wijk" }],
   creator: "Radical Thinking",
   publisher: "Radical Thinking",
   metadataBase: new URL("https://radical-thinking.net"),
@@ -19,14 +19,15 @@ export const metadata = {
     url: "https://radical-thinking.net",
     title: "Radical Thinking | Creative + Experience × Technology²",
     description:
-      "Radical Thinking is a partner for organisations working on bold ideas. Creative finds what is worth building, experience makes it land, technology and AI amplify both.",
+      "Dubai-based partner for organisations working on bold ideas. Creative, experience, technology, and AI in the right ratio.",
     siteName: "Radical Thinking",
+    locale: "en_AE",
     images: [
       {
         url: "https://radical-thinking.net/Images/OG/OG-Homepage.webp",
         width: 1200,
         height: 630,
-        alt: "Radical Thinking",
+        alt: "Radical Thinking — Creative + Experience × Technology²",
       },
     ],
   },
@@ -34,7 +35,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Radical Thinking | Creative + Experience × Technology²",
     description:
-      "Radical Thinking. A partner for organisations working on bold ideas. Creative, experience, technology, and AI in the right ratio.",
+      "Dubai-based partner for bold ideas. Creative, experience, technology, and AI in the right ratio.",
     images: ["https://radical-thinking.net/Images/OG/OG-Homepage.webp"],
   },
   icons: {
@@ -100,6 +101,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             founder: {
               "@type": "Person",
               name: "Stephan van Wijk",
+              jobTitle: "Founder",
+              image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
               url: "https://radical-thinking.net/about",
               sameAs: ["https://www.linkedin.com/in/stephansnelder"],
             },
@@ -206,15 +209,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             "@type": "Person",
             name: "Stephan van Wijk",
             jobTitle: "Founder",
+            description:
+              "Founder of Radical Thinking. Built relationships in Dubai from a Microsoft internship in 2005, founded the firm in 2009, and leads strategy across creative, experience, and technology.",
+            image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
             worksFor: {
               "@type": "Organization",
               name: "Radical Thinking",
               url: "https://radical-thinking.net",
             },
-            url: "https://radical-thinking.net/about",
-            sameAs: [
-              "https://www.linkedin.com/in/stephansnelder",
+            homeLocation: {
+              "@type": "Place",
+              name: "Dubai, United Arab Emirates",
+            },
+            knowsAbout: [
+              "Bold Ideas",
+              "Creative strategy",
+              "Experience design",
+              "AI and technology implementation",
+              "BI = C + Ex × T²",
             ],
+            url: "https://radical-thinking.net/about",
+            sameAs: ["https://www.linkedin.com/in/stephansnelder"],
           })}
         </Script>
       </body>

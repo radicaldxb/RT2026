@@ -303,12 +303,20 @@ export default function Services() {
               find the real problem. Move to a Bridge to close it. Continue with a Navigator to keep
               it current. Each service, each engagement type, sized to your specific situation.
             </p>
-            <Link
-              href="/how-we-work"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-black hover:opacity-70 transition-opacity"
-            >
-              See how we work →
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link
+                href="/how-we-work"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-black hover:opacity-70 transition-opacity"
+              >
+                See how we work →
+              </Link>
+              <Link
+                href="/work"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+              >
+                Selected work →
+              </Link>
+            </div>
           </motion.div>
 
           <motion.div
@@ -333,6 +341,14 @@ export default function Services() {
             >
               Start a conversation
             </Link>
+            <div className="mt-5">
+              <Link
+                href="/about"
+                className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+              >
+                About Radical Thinking →
+              </Link>
+            </div>
           </motion.div>
         </div>
       </div>

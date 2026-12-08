@@ -319,6 +319,20 @@ export default function Work() {
             >
               Start a conversation
             </Link>
+            <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
+              <Link
+                href="/services"
+                className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+              >
+                Services →
+              </Link>
+              <Link
+                href="/how-we-work"
+                className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+              >
+                How we work →
+              </Link>
+            </div>
           </motion.div>
         </div>
       </div>

@@ -404,7 +404,7 @@ const REALITY_BEAT = { start: 0.30, end: 0.43, moveStart: 0.315, moveEnd: 0.43 }
 function AgentTerminal({ prompt, className = "max-w-lg mx-auto" }) {
   return (
     <Link
-      href="/chat"
+      href="/chat?ref=home&source=home"
       className={`block w-full rounded-2xl overflow-hidden ${className}`}
       style={{ boxShadow: "0 10px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08)" }}
     >
@@ -781,7 +781,7 @@ function LandingFlowSections() {
             ))}
           </div>
           <motion.div
-            className="mt-8 md:mt-10"
+            className="mt-8 md:mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: E }}
@@ -792,6 +792,18 @@ function LandingFlowSections() {
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-black hover:opacity-70 transition-opacity"
             >
               See how we work →
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+            >
+              Services →
+            </Link>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+            >
+              Selected work →
             </Link>
           </motion.div>
         </div>

@@ -398,6 +398,20 @@ export default function HowWeWork() {
           >
             Start a conversation
           </Link>
+          <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <Link
+              href="/services"
+              className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+            >
+              Services →
+            </Link>
+            <Link
+              href="/work"
+              className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+            >
+              Selected work →
+            </Link>
+          </div>
         </motion.div>
       </div>
 

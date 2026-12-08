@@ -60,6 +60,8 @@ const aboutPageSchema = {
     founder: {
       "@type": "Person",
       name: "Stephan van Wijk",
+      jobTitle: "Founder",
+      image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
       url: "https://radical-thinking.net/about",
       sameAs: ["https://www.linkedin.com/in/stephansnelder"],
     },

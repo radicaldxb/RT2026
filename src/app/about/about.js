@@ -28,6 +28,18 @@ const KEY_FACTS = [
     linkLabel: "See services page for detail.",
   },
   {
+    label: "How we work",
+    value: "Three engagement types: The Pulse, The Bridge, and The Navigator.",
+    href: "/how-we-work",
+    linkLabel: "See how we work.",
+  },
+  {
+    label: "Selected work",
+    value: "Client engagements and self-initiated experiments across strategy, experience, and AI.",
+    href: "/work",
+    linkLabel: "Browse the work.",
+  },
+  {
     label: "Commercial licence",
     value:
       "DET Commercial Licence 714580 (Radical Thinking Web Design L.L.C), licensed since 2014.",
@@ -266,6 +278,20 @@ export default function About() {
             >
               Start a conversation
             </Link>
+            <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
+              <Link
+                href="/work"
+                className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+              >
+                Selected work →
+              </Link>
+              <Link
+                href="/intelligence"
+                className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+              >
+                Intelligence →
+              </Link>
+            </div>
           </motion.div>
         </article>
       </div>
