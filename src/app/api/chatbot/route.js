@@ -14,7 +14,15 @@ import {
 const rateLimit = new Map();
 const SESSION_ID_RE = /^[a-zA-Z0-9_-]{8,64}$/;
 const REF_RE = /^[a-z0-9-]{1,64}$/;
-const ALLOWED_SOURCES = new Set(["portfolio", "insights", "services", "work"]);
+const ALLOWED_SOURCES = new Set([
+  "portfolio",
+  "insights",
+  "services",
+  "work",
+  "about",
+  "how-we-work",
+  "intelligence",
+]);
 const UPSTREAM_TIMEOUT_MS = 30_000;
 
 function cleanupRateLimit() {

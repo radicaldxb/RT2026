@@ -310,7 +310,7 @@ export default function HowWeWork() {
                   </div>
 
                   <Link
-                    href="/chat?ref=how-we-work"
+                    href="/chat?ref=how-we-work&source=how-we-work"
                     className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest px-5 py-3 rounded-full text-white hover:opacity-85 transition-opacity"
                     style={{ background: step.color }}
                   >
@@ -347,7 +347,7 @@ export default function HowWeWork() {
             contract. Start a conversation to get a sense of what your situation would involve.
           </p>
           <Link
-            href="/chat?ref=how-we-work"
+            href="/chat?ref=how-we-work&source=how-we-work"
             className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-85 transition-opacity"
           >
             Start a conversation →
@@ -393,7 +393,7 @@ export default function HowWeWork() {
             Every engagement begins with a conversation about your specific situation.
           </p>
           <Link
-            href="/chat?ref=how-we-work"
+            href="/chat?ref=how-we-work&source=how-we-work"
             className="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-85 transition-opacity"
           >
             Start a conversation

@@ -314,7 +314,7 @@ export default function Work() {
               conversation about any of them.
             </p>
             <Link
-              href="/chat?ref=work"
+              href="/chat?ref=work&source=work"
               className="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-85 transition-opacity"
             >
               Start a conversation
