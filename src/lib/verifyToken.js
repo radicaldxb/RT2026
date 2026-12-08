@@ -100,15 +100,21 @@ export function buildChallengePayload(n1, n2) {
   return { type: "challenge", n1, n2, exp };
 }
 
-export function buildVerifiedPayload() {
+export function buildVerifiedPayload(sessionId = null) {
   const exp = Date.now() + VERIFY_TTL_SEC * 1000;
-  return { type: "verified", exp };
+  const payload = { type: "verified", exp };
+  if (typeof sessionId === "string" && sessionId) {
+    payload.sessionId = sessionId;
+  }
+  return payload;
 }
 
 export function refreshVerifiedPayload(existing) {
   if (!existing || existing.type !== "verified") return null;
   if (typeof existing.exp !== "number" || existing.exp < Date.now()) return null;
-  return buildVerifiedPayload();
+  return buildVerifiedPayload(
+    typeof existing.sessionId === "string" ? existing.sessionId : null
+  );
 }
 
 export function isPayloadValid(payload) {

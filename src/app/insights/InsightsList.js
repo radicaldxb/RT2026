@@ -73,11 +73,10 @@ export default function InsightsList({ articles = [] }) {
                     <div className="relative w-full overflow-hidden aspect-[16/9] bg-[#f4f2ed]">
                       <Image
                         src={article.image}
-                        alt=""
+                        alt={article?.title ? `${article.title} cover` : "Insight cover"}
                         fill
                         className="object-cover"
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        unoptimized
                       />
                     </div>
                   ) : null}

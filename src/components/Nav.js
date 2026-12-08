@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -9,8 +9,55 @@ import { usePathname } from "next/navigation";
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const menuButtonRef = useRef(null);
+  const overlayRef = useRef(null);
+  const firstLinkRef = useRef(null);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      firstLinkRef.current?.focus();
+    }, 0);
+
+    function onKey(e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !overlayRef.current) return;
+
+      const focusable = overlayRef.current.querySelectorAll(
+        'a[href], button:not([disabled])'
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", onKey);
+      menuButtonRef.current?.focus();
+    };
+  }, [open]);
 
   const isChatPage = pathname === "/chat";
 
@@ -52,15 +99,18 @@ export default function Nav() {
             </Link>
           )}
           <button
+            ref={menuButtonRef}
             type="button"
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen((value) => !value)}
             aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="site-nav-overlay"
             className="flex items-center justify-center transition-colors w-11 h-11 rounded-full border-0 bg-white hover:bg-gray-50 md:w-auto md:h-auto md:gap-2.5 md:px-4 md:py-2.5 md:rounded-full md:border md:border-black/20 md:bg-transparent md:hover:bg-black/5"
           >
             <span className="hidden md:inline text-xs font-semibold uppercase tracking-widest">
               {open ? "Close" : "Menu"}
             </span>
-            <span className="flex flex-col gap-[3.5px]">
+            <span className="flex flex-col gap-[3.5px]" aria-hidden>
               <span className={`block w-3.5 h-[1.5px] bg-black transition-all duration-300 ${open ? "rotate-45 translate-y-[5px]" : ""}`} />
               <span className={`block w-3.5 h-[1.5px] bg-black transition-all duration-300 ${open ? "-rotate-45" : ""}`} />
             </span>
@@ -72,13 +122,18 @@ export default function Nav() {
         {open && (
           <motion.div
             key="overlay"
+            ref={overlayRef}
+            id="site-nav-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
             className="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center"
           >
-            <nav className="flex flex-col items-center gap-6 md:gap-8">
+            <nav className="flex flex-col items-center gap-6 md:gap-8" aria-label="Primary">
               {links.map((l, i) => (
                 <motion.div
                   key={l.label}
@@ -87,6 +142,7 @@ export default function Nav() {
                   transition={{ delay: i * 0.07, duration: 0.4 }}
                 >
                   <Link
+                    ref={i === 0 ? firstLinkRef : undefined}
                     href={l.href}
                     onClick={() => setOpen(false)}
                     className="block text-[clamp(2.5rem,7vw,5rem)] font-bold text-black hover:text-[#8a8780] transition-colors leading-none"

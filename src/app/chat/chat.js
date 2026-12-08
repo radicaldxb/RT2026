@@ -149,12 +149,15 @@ async function fetchServerChallenge() {
     }
 }
 
-async function submitServerAnswer(answer) {
+async function submitServerAnswer(answer, sessionId) {
     const postRes = await fetch('/api/verify', {
         ...API_FETCH_OPTIONS,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answer: String(answer).trim() }),
+        body: JSON.stringify({
+            answer: String(answer).trim(),
+            sessionId: sessionId || undefined,
+        }),
     });
     let data = {};
     try {
@@ -348,7 +351,7 @@ export default function Chat() {
         }
 
         if (chatPhase === 'verify') {
-            const result = await submitServerAnswer(msg);
+            const result = await submitServerAnswer(msg, sessionIdRef.current);
             if (result.ok) {
                 setIsVerified(true);
                 localStorage.setItem('rt_chat_verified', 'true');

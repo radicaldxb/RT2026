@@ -2,28 +2,47 @@
 import { portfolio } from "@/app/work/projects";
 import { articles } from "@/app/insights/articles";
 
+/** Stable content dates — update when the page meaningfully changes. */
+const PAGE_DATES = {
+  home: "2026-08-12",
+  "how-we-work": "2026-08-01",
+  services: "2026-08-01",
+  work: "2026-08-12",
+  about: "2026-08-01",
+  intelligence: "2026-07-01",
+  chat: "2026-08-12",
+  "terms-of-use": "2026-01-01",
+  "privacy-policy": "2026-01-01",
+};
+
+function asDate(value) {
+  if (!value) return null;
+  const d = value instanceof Date ? value : new Date(value);
+  return Number.isFinite(d.getTime()) ? d : null;
+}
+
 export default function sitemap() {
   const baseUrl = "https://radical-thinking.net";
-  const now = new Date();
 
   const insightDates = (Array.isArray(articles) ? articles : [])
-    .map((item) => (item.publishedDate ? new Date(item.publishedDate) : null))
+    .map((item) => asDate(item.publishedDate))
     .filter(Boolean)
     .sort((a, b) => b - a);
-  const newestInsight = insightDates[0] || now;
+  const newestInsight = insightDates[0] || asDate(PAGE_DATES.home);
+
+  const newestWork = asDate(PAGE_DATES.work);
 
   const portfolioEntries = portfolio.map((item) => ({
     url: `${baseUrl}/work/${item.slug}`,
-    lastModified: now,
+    lastModified: newestWork,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
 
   const insightEntries = articles.map((item) => {
-    const published = item.publishedDate ? new Date(item.publishedDate) : now;
+    const published = asDate(item.publishedDate) || newestInsight;
     const isRecent =
-      Number.isFinite(published.getTime()) &&
-      now - published < 1000 * 60 * 60 * 24 * 60;
+      published && Date.now() - published.getTime() < 1000 * 60 * 60 * 24 * 60;
 
     return {
       url: `${baseUrl}/insights/${item.slug}`,
@@ -36,31 +55,31 @@ export default function sitemap() {
   return [
     {
       url: baseUrl,
-      lastModified: now,
+      lastModified: asDate(PAGE_DATES.home),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/how-we-work`,
-      lastModified: now,
+      lastModified: asDate(PAGE_DATES["how-we-work"]),
       changeFrequency: "monthly",
       priority: 0.95,
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: now,
+      lastModified: asDate(PAGE_DATES.services),
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/work`,
-      lastModified: now,
+      lastModified: newestWork,
       changeFrequency: "weekly",
       priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: now,
+      lastModified: asDate(PAGE_DATES.about),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -74,25 +93,25 @@ export default function sitemap() {
     ...portfolioEntries,
     {
       url: `${baseUrl}/intelligence`,
-      lastModified: now,
+      lastModified: asDate(PAGE_DATES.intelligence),
       changeFrequency: "monthly",
       priority: 0.75,
     },
     {
       url: `${baseUrl}/chat`,
-      lastModified: now,
+      lastModified: asDate(PAGE_DATES.chat),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/terms-of-use`,
-      lastModified: now,
+      lastModified: asDate(PAGE_DATES["terms-of-use"]),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/privacy-policy`,
-      lastModified: now,
+      lastModified: asDate(PAGE_DATES["privacy-policy"]),
       changeFrequency: "yearly",
       priority: 0.3,
     },

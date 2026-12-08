@@ -104,14 +104,14 @@ function sanitizeMetadata(raw) {
   return out;
 }
 
-function jsonResponse(body, status = 200) {
+function jsonResponse(body, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...extraHeaders },
   });
 }
 
-async function requireVerifiedCookie() {
+async function requireVerifiedCookie(sessionId) {
   const secret = getVerifySecret();
   if (!secret) {
     return { error: jsonResponse({ error: "Server configuration error", code: "missing_verify_secret" }, 500) };
@@ -125,7 +125,18 @@ async function requireVerifiedCookie() {
     return { error: jsonResponse({ error: "Verification required" }, 401) };
   }
 
-  const refreshed = refreshVerifiedPayload(payload);
+  if (
+    typeof payload.sessionId === "string" &&
+    payload.sessionId &&
+    payload.sessionId !== sessionId
+  ) {
+    return { error: jsonResponse({ error: "Verification required" }, 401) };
+  }
+
+  const refreshed = refreshVerifiedPayload({
+    ...payload,
+    sessionId: payload.sessionId || sessionId,
+  });
   if (refreshed) {
     cookieStore.set(
       COOKIE.verified,
@@ -429,12 +440,29 @@ async function dispatchQualificationEvents({
 
 export async function POST(req) {
   try {
-    const verified = await requireVerifiedCookie();
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      return jsonResponse({ error: "Invalid JSON body" }, 400);
+    }
+
+    if (
+      typeof body?.sessionId !== "string" ||
+      !SESSION_ID_RE.test(body.sessionId)
+    ) {
+      return jsonResponse({ error: "sessionId is required" }, 400);
+    }
+    const sessionId = body.sessionId;
+
+    const verified = await requireVerifiedCookie(sessionId);
     if (verified.error) return verified.error;
 
-    let ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    if (!ip) ip = req.headers.get("x-real-ip")?.trim();
-    if (!ip) ip = "unknown";
+    let ip =
+      req.headers.get("x-nf-client-connection-ip")?.trim() ||
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      req.headers.get("x-real-ip")?.trim() ||
+      "unknown";
 
     const limit = 40;
     const windowMs = 60 * 1000;
@@ -452,26 +480,20 @@ export async function POST(req) {
     }
 
     if (ipData.count >= limit) {
-      return jsonResponse({ error: "Too many requests. Please try again later." }, 429);
+      const retryAfterSec = Math.max(
+        1,
+        Math.ceil((windowMs - (Date.now() - ipData.lastReset)) / 1000)
+      );
+      return jsonResponse(
+        { error: "Too many requests. Please try again later." },
+        429,
+        { "Retry-After": String(retryAfterSec) }
+      );
     }
 
     ipData.count += 1;
 
-    let body;
-    try {
-      body = await req.json();
-    } catch {
-      return jsonResponse({ error: "Invalid JSON body" }, 400);
-    }
-
     const chatInput = body?.chatInput;
-    if (
-      typeof body?.sessionId !== "string" ||
-      !SESSION_ID_RE.test(body.sessionId)
-    ) {
-      return jsonResponse({ error: "sessionId is required" }, 400);
-    }
-    const sessionId = body.sessionId;
     const metadata = sanitizeMetadata(body?.metadata);
 
     if (!chatInput || typeof chatInput !== "string") {

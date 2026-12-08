@@ -17,9 +17,10 @@ import {
 const rateLimit = new Map();
 const VERIFY_LIMIT = 20;
 const VERIFY_WINDOW_MS = 60 * 1000;
+const SESSION_ID_RE = /^[a-zA-Z0-9_-]{8,64}$/;
 
-function jsonResponse(body, status = 200) {
-  return Response.json(body, { status });
+function jsonResponse(body, status = 200, headers = {}) {
+  return Response.json(body, { status, headers });
 }
 
 function clientIp(req) {
@@ -53,7 +54,15 @@ function checkRateLimit(req) {
   }
 
   if (ipData.count >= VERIFY_LIMIT) {
-    return jsonResponse({ error: "Too many requests. Please try again later." }, 429);
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((VERIFY_WINDOW_MS - (Date.now() - ipData.lastReset)) / 1000)
+    );
+    return jsonResponse(
+      { error: "Too many requests. Please try again later." },
+      429,
+      { "Retry-After": String(retryAfterSec) }
+    );
   }
 
   ipData.count += 1;
@@ -105,6 +114,12 @@ export async function POST(req) {
     return jsonResponse({ error: "answer is required" }, 400);
   }
 
+  const sessionId =
+    typeof body?.sessionId === "string" ? body.sessionId.trim() : "";
+  if (!SESSION_ID_RE.test(sessionId)) {
+    return jsonResponse({ error: "sessionId is required" }, 400);
+  }
+
   const cookieStore = await cookies();
   const challengeToken = cookieStore.get(COOKIE.challenge)?.value;
   const challenge = verifySignedToken(challengeToken, resolved.secret);
@@ -120,7 +135,10 @@ export async function POST(req) {
     return jsonResponse({ error: "Incorrect answer", q }, 401);
   }
 
-  const verifiedToken = signPayload(buildVerifiedPayload(), resolved.secret);
+  const verifiedToken = signPayload(
+    buildVerifiedPayload(sessionId),
+    resolved.secret
+  );
   cookieStore.set(COOKIE.verified, verifiedToken, cookieOptions(TTL.verifySec));
   cookieStore.delete(COOKIE.challenge);
 
