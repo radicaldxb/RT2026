@@ -41,6 +41,7 @@ import {
   fireWarmLead,
   shouldBlockWebhook,
 } from "@/lib/rtbot/webhooks";
+import { fireOpsAlert } from "@/lib/rtbot/alerts";
 import { stripInternalNarration } from "@/lib/rtbot/replySanitizer";
 import { loadConversation, saveConversation } from "@/lib/rtbot/conversations";
 import {
@@ -465,6 +466,13 @@ export async function POST(req) {
         err?.message === "Missing Supabase configuration"
           ? "missing_supabase_config"
           : "conversation_load_failed";
+      // Throttled ops alert — does not block the visitor response.
+      fireOpsAlert({
+        code,
+        message: "Chat could not load a conversation (Supabase likely down or misconfigured).",
+        detail: err?.message || String(err),
+        key: "conversation_load_failed",
+      }).catch(() => {});
       return jsonResponse({ error: "Server configuration error", code }, 500);
     }
 

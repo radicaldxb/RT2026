@@ -1,0 +1,82 @@
+# Chat health alerts
+
+Keep Supabase from failing silently. Two layers:
+
+1. **External uptime monitor** (required) — knows when the site or database is down even if nobody is chatting.
+2. **Optional n8n alert** — emails you when a real visitor hits a conversation-load failure.
+
+## 1. Health endpoint
+
+```
+GET https://radical-thinking.net/api/health
+```
+
+Healthy example:
+
+```json
+{
+  "ok": true,
+  "service": "rt2026-chat",
+  "checks": {
+    "supabase": { "ok": true, "code": "ok", "latency_ms": 120 },
+    "anthropic_key": true,
+    "verify_secret": true
+  },
+  "checked_at": "2026-12-08T17:00:00.000Z"
+}
+```
+
+Unhealthy responses use **HTTP 503** with `"ok": false`.
+
+The route only probes Supabase. It does not call Anthropic, so monitors do not burn AI credits.
+
+## 2. UptimeRobot / Better Stack
+
+1. Create an HTTP(s) monitor for `https://radical-thinking.net/api/health`
+2. Interval: **5–15 minutes**
+3. Alert when status is not **200**
+4. Notify by email (or Slack)
+
+This outside ping also counts as Supabase activity and reduces free-tier pause risk.
+
+## 3. Optional visitor-failure alert (n8n)
+
+1. Create an n8n webhook that emails you when `event` is `ops_alert`
+2. Set `N8N_ALERT_WEBHOOK` in Netlify (production)
+3. Redeploy
+
+Payload shape:
+
+```json
+{
+  "event": "ops_alert",
+  "code": "conversation_load_failed",
+  "message": "Chat could not load a conversation (Supabase likely down or misconfigured).",
+  "detail": "…",
+  "service": "rt2026-chat",
+  "checked_at": "…"
+}
+```
+
+Alerts are throttled to **once per 15 minutes** per failure key so one outage does not spam.
+
+## 4. Netlify env checklist
+
+Required for chat:
+
+- `ANTHROPIC_API_KEY`
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `RT_VERIFY_SECRET`
+
+Required for lead handoff:
+
+- `N8N_QUALIFIED_WEBHOOK`
+- `N8N_WARM_WEBHOOK`
+- `N8N_JOB_WEBHOOK`
+- `N8N_VENDOR_WEBHOOK`
+- `N8N_QUICK_CONTACT_WEBHOOK`
+
+Optional for ops alerts:
+
+- `N8N_ALERT_WEBHOOK`
