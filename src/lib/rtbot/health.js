@@ -21,13 +21,17 @@ function withTimeout(promise, timeoutMs, label) {
  * rate limiter falls back to per-instance memory, so it never fails health.
  */
 export async function probeRedis(timeoutMs = DEFAULT_TIMEOUT_MS) {
-  const configured = Boolean(
-    process.env.UPSTASH_REDIS_REST_URL?.trim() &&
-      process.env.UPSTASH_REDIS_REST_TOKEN?.trim()
-  );
+  const urlSet = Boolean(process.env.UPSTASH_REDIS_REST_URL?.trim());
+  const tokenSet = Boolean(process.env.UPSTASH_REDIS_REST_TOKEN?.trim());
 
-  if (!configured) {
-    return { ok: false, code: "not_configured", rate_limit_backend: "memory" };
+  if (!urlSet || !tokenSet) {
+    return {
+      ok: false,
+      code: "not_configured",
+      rate_limit_backend: "memory",
+      url_set: urlSet,
+      token_set: tokenSet,
+    };
   }
 
   const started = Date.now();
