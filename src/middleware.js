@@ -58,5 +58,5 @@ export function middleware(request) {
 }
 
 export const config = {
-  matcher: ["/api/chat", "/api/chatbot", "/ops", "/ops/:path*"],
+  matcher: ["/api/chat", "/ops", "/ops/:path*"],
 };

@@ -89,7 +89,6 @@ Shared helper: `src/lib/rateLimit.js`.
 | --- | --- | --- |
 | `/api/chat` | 40 | 1 min / IP |
 | `/api/chat` | 150 messages | 24 h / IP |
-| `/api/chatbot` | 40 | 1 min / IP |
 | `/api/verify` | 20 | 1 min / IP |
 | `/api/verify` | 30 new conversations | 24 h / IP |
 | `/api/unsubscribe` | 10 | 1 min / IP |

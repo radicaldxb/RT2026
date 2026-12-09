@@ -20,9 +20,6 @@ The chat UI posts to **`/api/chat`**, which:
    (`N8N_QUALIFIED_WEBHOOK`, `N8N_WARM_WEBHOOK`, `N8N_JOB_WEBHOOK`, `N8N_VENDOR_WEBHOOK`, `N8N_QUICK_CONTACT_WEBHOOK`)
 
 Google Sheets is **not** on the live reply path. Knowledge for answers lives in `rt-knowledge.md`. Keep that file current when work or services change.
-
-Legacy **`/api/chatbot`** still proxies to `N8N_WEBHOOK_URL` for older workflows. The public chat UI does not use it.
-
 ## What the frontend sends
 
 **URL params:** `?ref=<slug>&source=<source>`
