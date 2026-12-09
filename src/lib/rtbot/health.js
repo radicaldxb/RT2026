@@ -1,6 +1,53 @@
 import { getSupabase } from "@/lib/rtbot/conversations";
+import { getRedis } from "@/lib/redis";
 
 const DEFAULT_TIMEOUT_MS = 4_000;
+
+function withTimeout(promise, timeoutMs, label) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      setTimeout(() => {
+        const err = new Error(`${label} timed out after ${timeoutMs}ms`);
+        err.name = "AbortError";
+        reject(err);
+      }, timeoutMs);
+    }),
+  ]);
+}
+
+/**
+ * Upstash Redis check for global rate limits. Optional: when it fails, the
+ * rate limiter falls back to per-instance memory, so it never fails health.
+ */
+export async function probeRedis(timeoutMs = DEFAULT_TIMEOUT_MS) {
+  const configured = Boolean(
+    process.env.UPSTASH_REDIS_REST_URL?.trim() &&
+      process.env.UPSTASH_REDIS_REST_TOKEN?.trim()
+  );
+
+  if (!configured) {
+    return { ok: false, code: "not_configured", rate_limit_backend: "memory" };
+  }
+
+  const started = Date.now();
+  try {
+    await withTimeout(getRedis().ping(), timeoutMs, "Redis");
+    return {
+      ok: true,
+      code: "ok",
+      rate_limit_backend: "upstash",
+      latency_ms: Date.now() - started,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      code: err?.name === "AbortError" ? "redis_timeout" : "redis_unreachable",
+      rate_limit_backend: "memory",
+      latency_ms: Date.now() - started,
+    };
+  }
+}
 
 /**
  * Cheap Supabase reachability check for uptime monitors.
