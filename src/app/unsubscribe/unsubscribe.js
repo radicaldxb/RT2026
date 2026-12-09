@@ -13,13 +13,10 @@ export default function UnsubscribeClient() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   // loading | confirm | submitting | success | already | invalid | error
-  const [status, setStatus] = useState("loading");
+  const [status, setStatus] = useState(token ? "loading" : "invalid");
 
   useEffect(() => {
-    if (!token) {
-      setStatus("invalid");
-      return;
-    }
+    if (!token) return undefined;
 
     let cancelled = false;
 

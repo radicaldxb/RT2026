@@ -8,52 +8,87 @@ export default function Privacy() {
     <LegalPageLayout
       eyebrow="Legal"
       title="Privacy Policy"
-      date="Last updated: 14 June 2022"
+      date="Last updated: 9 December 2026"
     >
       <p>
-        At Radical Thinking Web Design, we value your privacy and are committed to protecting your personal information. This Privacy Policy outlines how we collect, use, and safeguard the data we gather when you interact with our website and services. By using our website and services, you consent to the practices described in this policy.
+        Radical Thinking (&quot;we&quot;, &quot;us&quot;) is an AI advisory based in Dubai. This policy explains what we collect when you visit radical-thinking.net or talk to our assistant, why we collect it, who helps us process it, and what you can ask us to do with it.
       </p>
 
-      <h2>Information Collection and Use</h2>
+      <h2>When you chat with our assistant</h2>
       <p>
-        We may collect certain personally identifiable information, such as your name, email address, and contact details when you voluntarily provide it to us. This information is used to communicate with you, fulfill your requests, and provide you with the best possible services.
+        The chat at <Link href="/chat">/chat</Link> is run by an AI model. We store the conversation so the assistant can follow the thread and so we can follow up if you ask us to. This includes:
+      </p>
+      <ul>
+        <li>the messages you type and the assistant&apos;s replies;</li>
+        <li>details you choose to share, such as your name, email address, company, website and location;</li>
+        <li>your approximate country (from your IP address, used to apply the right privacy rules), the type of device (mobile, tablet or desktop), the page you started on, and the website that referred you (the site name only, not the full address).</li>
+      </ul>
+      <p>
+        If you share your email and confirm the summary at the end of a conversation, we send that summary to our team so we can get back to you. If you are in the European Economic Area, the United Kingdom or Switzerland, we only do this after you explicitly agree in the chat. Every follow-up email includes an unsubscribe link, and unsubscribing stops all further contact.
       </p>
       <p>
-        We may also collect non-personally identifiable information, such as your IP address and browsing patterns, when you interact with our website and services. This information is used to analyze website traffic, enhance user experience, and improve our services.
-      </p>
-
-      <h2>Cookies and Analytics</h2>
-      <p>
-        We use cookies and similar technologies to collect and store information when you visit our website. Cookies are small files that are stored on your computer or mobile device. They allow us to track your website activity and preferences, and to improve your experience on our website.
-      </p>
-      <p>
-        We use Google Analytics GA4, Google ReCaptcha, and Zoho PageSense to analyze website traffic, enhance user experience, and improve our services. These tools may collect anonymous data, such as your IP address and browsing patterns, through the use of cookies. You can adjust your browser settings to manage cookie preferences.
-      </p>
-
-      <h2>Data Security</h2>
-      <p>
-        We implement industry-standard security measures to protect your personal information from unauthorized access, disclosure, alteration, or destruction. However, please note that no data transmission over the internet or electronic storage method can guarantee absolute security.
+        Please do not share sensitive information (such as health, financial account or identity numbers) in the chat.
       </p>
 
-      <h2>Third-Party Disclosure</h2>
+      <h2>When you browse the website</h2>
       <p>
-        We may share your personal information with trusted third-party service providers, such as hosting and analytics platforms, to assist us in delivering our services effectively. These third parties are bound by strict confidentiality agreements and are prohibited from using your information for any other purpose.
+        We count visits and chat steps (for example &quot;opened the chat&quot; or &quot;sent a first message&quot;) as anonymous daily totals. These counters contain no names, emails or IP addresses. Your browser keeps a small record of how your visit started (referring site and landing page) for the length of your visit, so it can be attached to a conversation if you start one.
+      </p>
+      <p>
+        We use Google Tag Manager, which may load Google Analytics, to understand overall website traffic. Google may set cookies and process your IP address for this. You can block or delete cookies in your browser settings.
+      </p>
+      <p>
+        To protect the chat from automated abuse, we temporarily use your IP address to limit how many messages and conversations can be started. We may also use Cloudflare Turnstile, which checks that a real person is using the chat.
       </p>
 
-      <h2>Your Choices and Rights</h2>
+      <h2>Cookies and local storage</h2>
+      <ul>
+        <li><strong>Chat verification cookie</strong>: a signed cookie that confirms your chat session passed the bot check. It expires after 30 minutes of inactivity.</li>
+        <li><strong>Chat history in your browser</strong>: your recent messages are kept in your browser&apos;s local storage so the chat survives a page refresh. The Clear button removes them.</li>
+        <li><strong>Analytics cookies</strong>: set by Google through Google Tag Manager, as described above.</li>
+      </ul>
+
+      <h2>Who processes your data</h2>
+      <p>We use trusted service providers to run the website and the assistant:</p>
+      <ul>
+        <li><strong>Anthropic</strong>: generates the assistant&apos;s replies from your messages.</li>
+        <li><strong>Supabase</strong>: stores chat conversations.</li>
+        <li><strong>Upstash</strong>: stores anonymous counters and short-lived rate-limit records.</li>
+        <li><strong>n8n</strong>: sends conversation summaries and follow-up emails to our team.</li>
+        <li><strong>Netlify</strong>: hosts the website.</li>
+        <li><strong>Google</strong>: website analytics.</li>
+        <li><strong>Cloudflare</strong>: bot protection for the chat, when enabled.</li>
+      </ul>
       <p>
-        You have the right to review, update, or delete your personal information held by us. If you wish to exercise these rights or have any questions regarding our Privacy Policy, please contact us using the provided contact information below.
+        These providers may process data outside your country. They only use it to provide their service to us. We do not sell your personal information.
       </p>
 
-      <h2>Updates to the Privacy Policy</h2>
+      <h2>How long we keep it</h2>
       <p>
-        We reserve the right to modify or update this Privacy Policy from time to time. We encourage you to review this page periodically for any changes. Your continued use of our website and services after any modifications indicate your acceptance of the updated Privacy Policy.
+        We keep chat conversations for as long as they are useful for following up with you, or until you ask us to delete them. Anonymous daily counters are kept for about 13 months. Rate-limit records expire within a day.
       </p>
 
-      <h2>Contact Us</h2>
+      <h2>Your rights</h2>
       <p>
-        If you have any concerns or inquiries regarding our Privacy Policy or the handling of your personal information, please{" "}
-        <Link href="/chat">contact us in the chat</Link>. We are dedicated to addressing your privacy concerns and ensuring the protection of your information.
+        You can ask us to show you, correct or delete the information we hold about you, or to stop contacting you. Depending on where you live, you may also have the right to object to or restrict how we use your data, and to complain to your local data protection authority. Email{" "}
+        <a href="mailto:hello@radical-thinking.net">hello@radical-thinking.net</a> and we will respond within 30 days.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        We use industry-standard measures to protect your information, including encrypted connections and access controls. No method of transmission or storage is completely secure, so we cannot guarantee absolute security.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        We may update this policy as our website and services change. The date at the top shows when it was last updated.
+      </p>
+
+      <h2>Contact us</h2>
+      <p>
+        Questions about this policy or your data: email{" "}
+        <a href="mailto:hello@radical-thinking.net">hello@radical-thinking.net</a> or{" "}
+        <Link href="/chat">ask in the chat</Link>.
       </p>
     </LegalPageLayout>
   );

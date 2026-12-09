@@ -17,8 +17,6 @@ import { readEntry, trackStep } from '@/lib/visitTracking';
 const ChatImage = ({ node, ...props }) => {
     const [isLoading, setIsLoading] = useState(true);
     const [isOpen, setIsOpen] = useState(false);
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => { setMounted(true); }, []);
     return (
         <div className="relative my-2">
             {isLoading && (
@@ -37,7 +35,7 @@ const ChatImage = ({ node, ...props }) => {
                 onError={() => setIsLoading(false)}
                 onClick={() => setIsOpen(true)}
             />
-            {mounted && isOpen && createPortal(
+            {isOpen && createPortal(
                 <motion.div
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"

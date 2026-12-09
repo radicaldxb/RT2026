@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, rateLimitJsonResponse } from "@/lib/rateLimit";
 
 function readCountry(request) {
   try {
@@ -18,7 +19,7 @@ function readCountry(request) {
 }
 
 /** Basic auth for /ops (any username, password = OPS_PASSWORD). Hidden when unset. */
-function guardOps(request) {
+async function guardOps(request) {
   const password = process.env.OPS_PASSWORD?.trim();
   if (!password) return new Response("Not found", { status: 404 });
 
@@ -31,6 +32,12 @@ function guardOps(request) {
     } catch {
       // fall through to challenge
     }
+    const failures = await checkRateLimit(request, {
+      prefix: "ops-fail",
+      limit: 10,
+      windowMs: 15 * 60_000,
+    });
+    if (failures.limited) return rateLimitJsonResponse(failures.retryAfterSec || 900);
   }
 
   return new Response("Authentication required", {
@@ -42,9 +49,9 @@ function guardOps(request) {
   });
 }
 
-export function middleware(request) {
+export async function proxy(request) {
   if (request.nextUrl.pathname.startsWith("/ops")) {
-    return guardOps(request) || NextResponse.next();
+    return (await guardOps(request)) || NextResponse.next();
   }
 
   const country = readCountry(request);

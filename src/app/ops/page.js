@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { FUNNEL_STEPS, readFunnel } from "@/lib/funnel";
 import { dailyModelCallLimit, readModelCallsToday } from "@/lib/chatBudget";
 import { getSupabase } from "@/lib/rtbot/conversations";
+import { isOpsAuthorized } from "@/lib/opsAuth";
 
 export const dynamic = "force-dynamic";
 
@@ -13,15 +14,6 @@ export const metadata = {
 
 const SYSTEM_NOTE_RE = /^\[System note:[\s\S]*?\]\s*/;
 const DAILY_COLUMNS = ["site_session", "chat_open", "chat_start", "first_reply", "name_given", "engaged_3", "summary"];
-
-async function isAuthorized() {
-  const password = process.env.OPS_PASSWORD?.trim();
-  if (!password) return false;
-  const header = (await headers()).get("authorization") || "";
-  if (!header.startsWith("Basic ")) return false;
-  const decoded = Buffer.from(header.slice(6), "base64").toString("utf8");
-  return decoded.slice(decoded.indexOf(":") + 1) === password;
-}
 
 function sumCounts(days) {
   const totals = {};
@@ -70,7 +62,7 @@ const th = "px-3 py-2 text-left font-semibold text-gray-600 whitespace-nowrap";
 const td = "px-3 py-2 align-top border-t border-gray-100";
 
 export default async function OpsPage() {
-  if (!(await isAuthorized())) notFound();
+  if (!isOpsAuthorized((await headers()).get("authorization"))) notFound();
 
   const [days, callsToday, recent] = await Promise.all([
     readFunnel(30).catch(() => []),

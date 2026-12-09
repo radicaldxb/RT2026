@@ -13,13 +13,16 @@ export default function Nav() {
   const overlayRef = useRef(null);
   const firstLinkRef = useRef(null);
 
-  useEffect(() => {
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!open) return undefined;
 
+    const menuButton = menuButtonRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -55,7 +58,7 @@ export default function Nav() {
       document.body.style.overflow = previousOverflow;
       window.clearTimeout(focusTimer);
       document.removeEventListener("keydown", onKey);
-      menuButtonRef.current?.focus();
+      menuButton?.focus();
     };
   }, [open]);
 
