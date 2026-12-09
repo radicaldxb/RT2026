@@ -19,7 +19,7 @@ Each entry in `articles` has this shape:
   description: "Short summary shown in listings and SEO.",
   image: "/Images/insights/rocket-fuel.webp",
   publishedDate: "2026-02-23",
-  author: "Stephan Snelder",
+  author: "Stephan van Wijk",
   readTime: "4 mins",
   tags: ["Strategy", "AI Transformation", "Future of Work"],
   content: `...markdown...`,

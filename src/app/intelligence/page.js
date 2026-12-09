@@ -63,7 +63,7 @@ const aboutPageSchema = {
       jobTitle: "Founder",
       image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
       url: "https://radical-thinking.net/about",
-      sameAs: ["https://www.linkedin.com/in/stephansnelder"],
+      sameAs: ["https://www.linkedin.com/in/stephanvanwijk"],
     },
     address: {
       "@type": "PostalAddress",

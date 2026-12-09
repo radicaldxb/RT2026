@@ -104,7 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               jobTitle: "Founder",
               image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
               url: "https://radical-thinking.net/about",
-              sameAs: ["https://www.linkedin.com/in/stephansnelder"],
+              sameAs: ["https://www.linkedin.com/in/stephanvanwijk"],
             },
             address: {
               "@type": "PostalAddress",
@@ -229,7 +229,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               "BI = C + Ex × T²",
             ],
             url: "https://radical-thinking.net/about",
-            sameAs: ["https://www.linkedin.com/in/stephansnelder"],
+            sameAs: ["https://www.linkedin.com/in/stephanvanwijk"],
           })}
         </Script>
       </body>
