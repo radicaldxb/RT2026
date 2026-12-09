@@ -10,11 +10,16 @@ import {
   TTL,
   verifySignedToken,
 } from "@/lib/verifyToken";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitJsonResponse,
+} from "@/lib/rateLimit";
 
-const rateLimit = new Map();
 const SESSION_ID_RE = /^[a-zA-Z0-9_-]{8,64}$/;
 const REF_RE = /^[a-z0-9-]{1,64}$/;
 const ALLOWED_SOURCES = new Set([
+  "home",
   "portfolio",
   "insights",
   "services",
@@ -24,16 +29,8 @@ const ALLOWED_SOURCES = new Set([
   "intelligence",
 ]);
 const UPSTREAM_TIMEOUT_MS = 30_000;
-
-function cleanupRateLimit() {
-  const now = Date.now();
-  const windowMs = 60 * 1000;
-  for (const [ip, data] of rateLimit.entries()) {
-    if (now - data.lastReset > windowMs) {
-      rateLimit.delete(ip);
-    }
-  }
-}
+const CHAT_RATE_LIMIT = 40;
+const CHAT_RATE_WINDOW_MS = 60_000;
 
 function sanitizeMetadata(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
@@ -83,30 +80,15 @@ export async function POST(req) {
     const verified = await requireVerifiedCookie();
     if (verified.error) return verified.error;
 
-    let ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-    if (!ip) ip = req.headers.get("x-real-ip")?.trim();
-    if (!ip) ip = "unknown";
-
-    const limit = 40;
-    const windowMs = 60 * 1000;
-
-    if (rateLimit.size > 5000) cleanupRateLimit();
-
-    if (!rateLimit.has(ip)) {
-      rateLimit.set(ip, { count: 0, lastReset: Date.now() });
+    const rate = await checkRateLimit(req, {
+      prefix: "chatbot",
+      limit: CHAT_RATE_LIMIT,
+      windowMs: CHAT_RATE_WINDOW_MS,
+      identifier: getClientIp(req),
+    });
+    if (rate.limited) {
+      return rateLimitJsonResponse(rate.retryAfterSec || 60);
     }
-
-    const ipData = rateLimit.get(ip);
-    if (Date.now() - ipData.lastReset > windowMs) {
-      ipData.count = 0;
-      ipData.lastReset = Date.now();
-    }
-
-    if (ipData.count >= limit) {
-      return jsonResponse({ error: "Too many requests. Please try again later." }, 429);
-    }
-
-    ipData.count += 1;
 
     let body;
     try {

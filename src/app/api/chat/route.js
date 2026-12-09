@@ -53,11 +53,16 @@ import {
   resolveFlowForTurn,
   getQuickContactStep,
 } from "@/lib/rtbot/flowRouter";
+import {
+  checkRateLimit,
+  getClientIp,
+  rateLimitJsonResponse,
+} from "@/lib/rateLimit";
 
-const rateLimit = new Map();
 const SESSION_ID_RE = /^[a-zA-Z0-9_-]{8,64}$/;
 const REF_RE = /^[a-z0-9-]{1,64}$/;
 const ALLOWED_SOURCES = new Set([
+  "home",
   "portfolio",
   "insights",
   "services",
@@ -69,6 +74,8 @@ const ALLOWED_SOURCES = new Set([
 const ALLOWED_FLOWS = new Set(["bold_idea", "business_problem", "quick_contact"]);
 const UPSTREAM_TIMEOUT_MS = 30_000;
 const MODEL = "claude-haiku-4-5-20251001";
+const CHAT_RATE_LIMIT = 40;
+const CHAT_RATE_WINDOW_MS = 60_000;
 
 let anthropicClient = null;
 
@@ -79,16 +86,6 @@ function getAnthropic() {
     anthropicClient = new Anthropic({ apiKey });
   }
   return anthropicClient;
-}
-
-function cleanupRateLimit() {
-  const now = Date.now();
-  const windowMs = 60 * 1000;
-  for (const [ip, data] of rateLimit.entries()) {
-    if (now - data.lastReset > windowMs) {
-      rateLimit.delete(ip);
-    }
-  }
 }
 
 function sanitizeMetadata(raw) {
@@ -458,40 +455,15 @@ export async function POST(req) {
     const verified = await requireVerifiedCookie(sessionId);
     if (verified.error) return verified.error;
 
-    let ip =
-      req.headers.get("x-nf-client-connection-ip")?.trim() ||
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.headers.get("x-real-ip")?.trim() ||
-      "unknown";
-
-    const limit = 40;
-    const windowMs = 60 * 1000;
-
-    if (rateLimit.size > 5000) cleanupRateLimit();
-
-    if (!rateLimit.has(ip)) {
-      rateLimit.set(ip, { count: 0, lastReset: Date.now() });
+    const rate = await checkRateLimit(req, {
+      prefix: "chat",
+      limit: CHAT_RATE_LIMIT,
+      windowMs: CHAT_RATE_WINDOW_MS,
+      identifier: getClientIp(req),
+    });
+    if (rate.limited) {
+      return rateLimitJsonResponse(rate.retryAfterSec || 60);
     }
-
-    const ipData = rateLimit.get(ip);
-    if (Date.now() - ipData.lastReset > windowMs) {
-      ipData.count = 0;
-      ipData.lastReset = Date.now();
-    }
-
-    if (ipData.count >= limit) {
-      const retryAfterSec = Math.max(
-        1,
-        Math.ceil((windowMs - (Date.now() - ipData.lastReset)) / 1000)
-      );
-      return jsonResponse(
-        { error: "Too many requests. Please try again later." },
-        429,
-        { "Retry-After": String(retryAfterSec) }
-      );
-    }
-
-    ipData.count += 1;
 
     const chatInput = body?.chatInput;
     const metadata = sanitizeMetadata(body?.metadata);

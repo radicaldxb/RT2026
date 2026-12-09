@@ -13,8 +13,8 @@ import {
   TTL,
   verifySignedToken,
 } from "@/lib/verifyToken";
+import { checkRateLimit, rateLimitJsonResponse } from "@/lib/rateLimit";
 
-const rateLimit = new Map();
 const VERIFY_LIMIT = 20;
 const VERIFY_WINDOW_MS = 60 * 1000;
 const SESSION_ID_RE = /^[a-zA-Z0-9_-]{8,64}$/;
@@ -23,49 +23,13 @@ function jsonResponse(body, status = 200, headers = {}) {
   return Response.json(body, { status, headers });
 }
 
-function clientIp(req) {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  return req.headers.get("x-real-ip")?.trim() || "unknown";
-}
-
-function cleanupRateLimit() {
-  const now = Date.now();
-  for (const [ip, data] of rateLimit.entries()) {
-    if (now - data.lastReset > VERIFY_WINDOW_MS) rateLimit.delete(ip);
-  }
-}
-
-function checkRateLimit(req) {
-  if (rateLimit.size > 5000) cleanupRateLimit();
-
-  const ip = clientIp(req);
-  if (!rateLimit.has(ip)) {
-    rateLimit.set(ip, { count: 0, lastReset: Date.now() });
-  }
-
-  const ipData = rateLimit.get(ip);
-  if (Date.now() - ipData.lastReset > VERIFY_WINDOW_MS) {
-    ipData.count = 0;
-    ipData.lastReset = Date.now();
-  }
-
-  if (ipData.count >= VERIFY_LIMIT) {
-    const retryAfterSec = Math.max(
-      1,
-      Math.ceil((VERIFY_WINDOW_MS - (Date.now() - ipData.lastReset)) / 1000)
-    );
-    return jsonResponse(
-      { error: "Too many requests. Please try again later." },
-      429,
-      { "Retry-After": String(retryAfterSec) }
-    );
-  }
-
-  ipData.count += 1;
+async function enforceVerifyRateLimit(req) {
+  const rate = await checkRateLimit(req, {
+    prefix: "verify",
+    limit: VERIFY_LIMIT,
+    windowMs: VERIFY_WINDOW_MS,
+  });
+  if (rate.limited) return rateLimitJsonResponse(rate.retryAfterSec || 60);
   return null;
 }
 
@@ -79,7 +43,7 @@ function secretOrError() {
 
 /** Issue a new math challenge (signed HttpOnly cookie + question for UI). */
 export async function GET(req) {
-  const limited = checkRateLimit(req);
+  const limited = await enforceVerifyRateLimit(req);
   if (limited) return limited;
 
   const resolved = secretOrError();
@@ -96,7 +60,7 @@ export async function GET(req) {
 
 /** Validate challenge answer and set verified cookie. */
 export async function POST(req) {
-  const limited = checkRateLimit(req);
+  const limited = await enforceVerifyRateLimit(req);
   if (limited) return limited;
 
   const resolved = secretOrError();

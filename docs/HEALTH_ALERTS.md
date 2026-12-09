@@ -81,6 +81,15 @@ Optional for ops alerts:
 
 - `N8N_ALERT_WEBHOOK`
 
-## Rate limits (note)
+## Rate limits
 
-Chat and verify rate limits are in-memory per Netlify instance. They reduce casual abuse but are not a global Redis-style limiter. Prefer Netlify/WAF or an Upstash rate limit later if traffic or cost becomes an issue.
+Shared helper: `src/lib/rateLimit.js`.
+
+| Route | Limit | Window |
+| --- | --- | --- |
+| `/api/chat` | 40 | 1 min / IP |
+| `/api/chatbot` | 40 | 1 min / IP |
+| `/api/verify` | 20 | 1 min / IP |
+| `/api/unsubscribe` | 10 | 1 min / IP |
+
+If `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set (Netlify + local), limits are global via Upstash sliding windows. If unset or Upstash errors, the helper falls back to in-memory per instance.
