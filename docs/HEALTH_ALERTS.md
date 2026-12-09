@@ -104,4 +104,12 @@ If `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set (Netlify + lo
 
 ## Funnel and /ops
 
-Anonymous daily counters live in Redis (`rt:funnel:YYYY-MM-DD`, kept 400 days). `/ops` shows the funnel and the last 40 conversations with source, device and country. It is protected by `OPS_PASSWORD` (browser login, any username) and returns 404 when that variable is unset.
+Anonymous daily counters live in Redis (`rt:funnel:YYYY-MM-DD`, kept 400 days). `/ops` shows the funnel and the last 40 conversations with source, device and country. It is protected by `OPS_PASSWORD` (browser login, any username) and returns 404 when that variable is unset. Ten wrong passwords from one IP lock it for 15 minutes.
+
+## Weekly digest (n8n)
+
+`GET https://radical-thinking.net/api/ops/digest` returns `{ subject, text, ... }` for the last 7 days versus the 7 before, plus leads and traffic sources.
+
+1. **Schedule Trigger**: weekly, Monday 09:00 (Asia/Dubai).
+2. **HTTP Request**: GET the URL above. Authentication: Generic, Basic Auth, any user, password = `OPS_PASSWORD`.
+3. **Send Email** (or Gmail): Subject `{{ $json.subject }}`, Text `{{ $json.text }}`.

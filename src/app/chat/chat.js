@@ -67,7 +67,7 @@ const quickMessages = [
 ];
 
 /** Bump when pre-chat copy or chips change — clears stale localStorage sessions. */
-const CHAT_UI_VERSION = '5';
+const CHAT_UI_VERSION = '6';
 
 const CHIP_FLOW = {
     'I have a bold idea': 'bold_idea',
@@ -193,6 +193,9 @@ export default function Chat() {
             localStorage.removeItem('rt_chat_messages');
             localStorage.removeItem('rt_chat_phase');
             localStorage.removeItem('rt_chat_flow');
+            // The server keeps history per session, so a cleared screen needs a new session too.
+            localStorage.removeItem('rt_chat_session_id');
+            localStorage.removeItem('rt_chat_verified');
         }
 
         let storedSessionId = localStorage.getItem('rt_chat_session_id');
