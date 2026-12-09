@@ -76,6 +76,7 @@ const UPSTREAM_TIMEOUT_MS = 30_000;
 const MODEL = "claude-haiku-4-5-20251001";
 const CHAT_RATE_LIMIT = 40;
 const CHAT_RATE_WINDOW_MS = 60_000;
+const MAX_MODEL_MESSAGES = 40;
 
 let anthropicClient = null;
 
@@ -145,10 +146,10 @@ async function requireVerifiedCookie(sessionId) {
   return { ok: true };
 }
 
-function buildPageContext(metadata, country, gdprRequired, meta = {}) {
+function buildPageContext(metadata, country, gdprRequired, meta = {}, omittedMessages = 0) {
   const flow = meta.flow || "none";
   const qcAnswers = Number(meta.quick_contact_answers) || 0;
-  return `Current page context:
+  let context = `Current page context:
 - ref: ${metadata.ref || "none"}
 - source: ${metadata.source || "none"}
 - gdpr_required: ${gdprRequired}
@@ -156,6 +157,27 @@ function buildPageContext(metadata, country, gdprRequired, meta = {}) {
 - conversation_flow: ${flow}
 - quick_contact_answers: ${qcAnswers}
 - captured_name: ${meta.captured_name || "none"}`;
+
+  if (omittedMessages > 0) {
+    context += `
+- earlier_messages_omitted: ${omittedMessages} (older turns are not shown; do not re-ask for details already captured below)
+- captured_email: ${meta.captured_email || "none"}
+- captured_company: ${meta.captured_company || "none"}
+- problem_summary: ${meta.problem_summary || "none"}`;
+  }
+  return context;
+}
+
+/**
+ * Keeps the model payload bounded on long chats. The full history is still
+ * saved and used for scoring and lead extraction. Anthropic requires the
+ * first message to be from the user, so the cut moves forward to one.
+ */
+function trimHistoryForModel(history) {
+  if (history.length <= MAX_MODEL_MESSAGES) return { messages: history, omitted: 0 };
+  let start = history.length - MAX_MODEL_MESSAGES;
+  while (start < history.length - 1 && history[start].role !== "user") start += 1;
+  return { messages: history.slice(start), omitted: start };
 }
 
 function mergeContactIntoMeta(meta, fields) {
@@ -630,6 +652,8 @@ export async function POST(req) {
       { role: "user", content: userContent },
     ];
 
+    const modelHistory = trimHistoryForModel(conversationHistory);
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
 
@@ -648,7 +672,13 @@ export async function POST(req) {
         },
         {
           type: "text",
-          text: buildPageContext(metadata, resolvedCountry, gdprRequired, session.meta),
+          text: buildPageContext(
+            metadata,
+            resolvedCountry,
+            gdprRequired,
+            session.meta,
+            modelHistory.omitted
+          ),
         },
       ];
       const flowLock = buildActiveFlowSystemBlock(session.meta);
@@ -661,7 +691,7 @@ export async function POST(req) {
           model: MODEL,
           max_tokens: 500,
           system: systemBlocks,
-          messages: conversationHistory,
+          messages: modelHistory.messages,
         },
         { signal: controller.signal }
       );
