@@ -88,8 +88,21 @@ Shared helper: `src/lib/rateLimit.js`.
 | Route | Limit | Window |
 | --- | --- | --- |
 | `/api/chat` | 40 | 1 min / IP |
+| `/api/chat` | 150 messages | 24 h / IP |
 | `/api/chatbot` | 40 | 1 min / IP |
 | `/api/verify` | 20 | 1 min / IP |
+| `/api/verify` | 30 new conversations | 24 h / IP |
 | `/api/unsubscribe` | 10 | 1 min / IP |
+| `/api/track` | 30 | 1 min / IP |
 
 If `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are set (Netlify + local), limits are global via Upstash sliding windows. If unset or Upstash errors, the helper falls back to in-memory per instance.
+
+## Spend caps
+
+- **Per conversation:** 40 visitor messages, then the bot points to hello@radical-thinking.net.
+- **Site-wide:** `CHAT_DAILY_MODEL_CALLS` AI replies per Dubai day (default 1500). Past that, visitors get an email fallback and one `chat_daily_budget_reached` ops alert fires per day.
+- **Backstop:** set a monthly spend limit in the Anthropic console.
+
+## Funnel and /ops
+
+Anonymous daily counters live in Redis (`rt:funnel:YYYY-MM-DD`, kept 400 days). `/ops` shows the funnel and the last 40 conversations with source, device and country. It is protected by `OPS_PASSWORD` (browser login, any username) and returns 404 when that variable is unset.

@@ -2,6 +2,13 @@ import { Redis } from "@upstash/redis";
 
 let client: Redis | undefined;
 
+export function isRedisConfigured(): boolean {
+  return Boolean(
+    process.env.UPSTASH_REDIS_REST_URL?.trim() &&
+      process.env.UPSTASH_REDIS_REST_TOKEN?.trim()
+  );
+}
+
 /**
  * Shared Upstash Redis client (lazy).
  * Reads UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.

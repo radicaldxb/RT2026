@@ -58,6 +58,9 @@ import {
   getClientIp,
   rateLimitJsonResponse,
 } from "@/lib/rateLimit";
+import { reserveModelCall } from "@/lib/chatBudget";
+import { trackFunnel } from "@/lib/funnel";
+import { buildVisitorProfile, sanitizeEntry } from "@/lib/rtbot/visitorProfile";
 
 const SESSION_ID_RE = /^[a-zA-Z0-9_-]{8,64}$/;
 const REF_RE = /^[a-z0-9-]{1,64}$/;
@@ -77,6 +80,13 @@ const MODEL = "claude-haiku-4-5-20251001";
 const CHAT_RATE_LIMIT = 40;
 const CHAT_RATE_WINDOW_MS = 60_000;
 const MAX_MODEL_MESSAGES = 40;
+const MAX_USER_TURNS_PER_SESSION = 40;
+const CHAT_IP_DAILY_LIMIT = 150;
+const DAY_MS = 86_400_000;
+const CONTACT_EMAIL = "hello@radical-thinking.net";
+const SESSION_CAP_REPLY = `We have covered a lot of ground here. To take it further, email ${CONTACT_EMAIL} and Stephan will pick it up personally.`;
+const IP_CAP_REPLY = `You have reached today's chat limit. Email ${CONTACT_EMAIL} and we will get back to you within one business day.`;
+const BUDGET_REPLY = `The assistant is taking a breather right now. Email ${CONTACT_EMAIL} and we will get back to you within one business day.`;
 
 let anthropicClient = null;
 
@@ -99,7 +109,30 @@ function sanitizeMetadata(raw) {
   if (typeof raw.flow === "string" && ALLOWED_FLOWS.has(raw.flow)) {
     out.flow = raw.flow;
   }
+  const entry = sanitizeEntry(raw.entry);
+  if (entry) out.entry = entry;
   return out;
+}
+
+function reachedSummary(meta) {
+  return Boolean(
+    meta?.wrap_up_confirmed ||
+      meta?.qualified_fired ||
+      meta?.warm_fired ||
+      meta?.quick_contact_fired ||
+      meta?.vendor_fired ||
+      meta?.job_seeker_fired
+  );
+}
+
+async function trackTurnProgress(before, meta, { turnNumber, isFirstApiTurn }) {
+  const steps = [];
+  if (isFirstApiTurn) steps.push("first_reply");
+  if (!before.hadName && meta?.captured_name) steps.push("name_given");
+  if (!before.hadEmail && isValidEmail(meta?.captured_email)) steps.push("email_given");
+  if (turnNumber === 3) steps.push("engaged_3");
+  if (!before.hadSummary && reachedSummary(meta)) steps.push("summary");
+  await trackFunnel(...steps);
 }
 
 function jsonResponse(body, status = 200, extraHeaders = {}) {
@@ -500,6 +533,17 @@ export async function POST(req) {
       });
     }
 
+    const dailyRate = await checkRateLimit(req, {
+      prefix: "chat-day",
+      limit: CHAT_IP_DAILY_LIMIT,
+      windowMs: DAY_MS,
+      identifier: getClientIp(req),
+    });
+    if (dailyRate.limited) {
+      await trackFunnel("ip_cap_hit");
+      return jsonResponse({ reply: IP_CAP_REPLY, limit: "ip_daily" });
+    }
+
     const anthropic = getAnthropic();
     if (!anthropic) {
       console.error("Missing ANTHROPIC_API_KEY environment variable");
@@ -530,11 +574,29 @@ export async function POST(req) {
     applyVisitorGeo(session.meta, country);
     const resolvedCountry = session.meta.visitor_country || "unknown";
     const gdprRequired = session.meta.gdpr_required === true;
+    if (!session.meta.visitor) {
+      session.meta.visitor = buildVisitorProfile({
+        entry: metadata.entry,
+        metadata,
+        userAgent: req.headers.get("user-agent"),
+      });
+    }
 
     const priorUserTurns = session.messages.filter((m) => m.role === "user").length;
     const turnNumber = priorUserTurns + 1;
     const exitCategory = detectEarlyExit(chatInput, turnNumber);
     const isFirstApiTurn = session.messages.length === 0;
+    const progressBefore = {
+      hadName: Boolean(session.meta.captured_name),
+      hadEmail: isValidEmail(session.meta.captured_email),
+      hadSummary: reachedSummary(session.meta),
+    };
+    const progressTurn = { turnNumber, isFirstApiTurn };
+
+    if (priorUserTurns >= MAX_USER_TURNS_PER_SESSION) {
+      await trackFunnel("session_cap_hit");
+      return jsonResponse({ reply: SESSION_CAP_REPLY, limit: "session" });
+    }
 
     if (
       (exitCategory === "vendor" || exitCategory === "jobseeker") &&
@@ -622,6 +684,7 @@ export async function POST(req) {
         } catch (err) {
           console.error("Failed to save conversation:", err);
         }
+        await trackTurnProgress(progressBefore, meta, progressTurn);
         return jsonResponse({ reply });
       }
     }
@@ -642,7 +705,7 @@ export async function POST(req) {
       userContent = `${wrapUpSystemNote({ gdprRequired })}\n\n${chatInput}`;
     } else if (isFirstApiTurn) {
       const routingNote = flowJustSet ? ` ${flowRoutingSystemNote(resolvedFlow)}` : "";
-      userContent = `[System note: The chat UI already delivered Hello, human verification, and asked: "What's on your mind? A bold idea you want to bring to life, help with something in your business, or just looking to get in touch?" Opening chips may send: "I have a bold idea", "I have a business problem", "Get in touch", or "Tell me about Radical Thinking". The message below is the visitor's answer. Do not repeat that opening. Do not ask them to choose from a list. If they chose get in touch or describe help they need, that path is handled separately. If name is not yet captured, ask for name FIRST. Do not answer their question or share contact details yet. Once name is confirmed, say "Hi [Name], let's get into it." then proceed on the locked flow.${routingNote}]\n\n${chatInput}`;
+      userContent = `[System note: The chat UI already showed: "What's on your mind? A bold idea you want to bring to life, help with something in your business, or just looking to get in touch?" Opening chips may send: "I have a bold idea", "I have a business problem", "Get in touch", or "Tell me about Radical Thinking". The message below is the visitor's first message. Do not repeat that opening. Do not ask them to choose from a list. If they chose get in touch or describe help they need, that path is handled separately. Engage with their message first and give them something useful. If name is not yet captured, end your reply with one light, natural ask for their name.${routingNote}]\n\n${chatInput}`;
     } else if (flowJustSet && resolvedFlow) {
       userContent = `${flowRoutingSystemNote(resolvedFlow)}\n\n${chatInput}`;
     }
@@ -653,6 +716,12 @@ export async function POST(req) {
     ];
 
     const modelHistory = trimHistoryForModel(conversationHistory);
+
+    const budget = await reserveModelCall();
+    if (!budget.allowed) {
+      await trackFunnel("budget_hit");
+      return jsonResponse({ reply: BUDGET_REPLY, limit: "budget" });
+    }
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
@@ -785,6 +854,7 @@ export async function POST(req) {
       console.error("Failed to save conversation:", err);
     }
 
+    await trackTurnProgress(progressBefore, meta, progressTurn);
     return jsonResponse({ reply: reply || "I need a moment. Could you say that again?" });
   } catch (error) {
     console.error("API route crashed:", error);

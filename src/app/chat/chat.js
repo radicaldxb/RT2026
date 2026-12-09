@@ -11,6 +11,8 @@ import Nav from '@/components/Nav';
 import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
+import { useTurnstile } from '@/lib/useTurnstile';
+import { readEntry, trackStep } from '@/lib/visitTracking';
 
 const ChatImage = ({ node, ...props }) => {
     const [isLoading, setIsLoading] = useState(true);
@@ -67,7 +69,7 @@ const quickMessages = [
 ];
 
 /** Bump when pre-chat copy or chips change — clears stale localStorage sessions. */
-const CHAT_UI_VERSION = '4';
+const CHAT_UI_VERSION = '5';
 
 const CHIP_FLOW = {
     'I have a bold idea': 'bold_idea',
@@ -104,11 +106,14 @@ function resolveClientFlow(message) {
 
 const PRE_CHAT = {
     hello: 'Hello',
-    humanCheck: (q) => `Before we start, let's confirm you're human. What is ${q}?`,
-    correct: "Correct. Now we're talking.",
     mind: "What's on your mind? A bold idea you want to bring to life, help with something in your business, or just looking to get in touch?",
-    wrongAnswer: (q) => `That is incorrect. What is ${q}?`,
 };
+
+const VERIFY_ERROR_BY_STATUS = {
+    403: "I couldn't confirm you're human. If you use an ad or script blocker, allow challenges.cloudflare.com and try again, or email hello@radical-thinking.net.",
+    429: "You've started a lot of conversations today. Please try again tomorrow, or email hello@radical-thinking.net.",
+};
+const VERIFY_ERROR_DEFAULT = 'Verification is temporarily unavailable. Please try again.';
 
 const API_FETCH_OPTIONS = { credentials: 'include', cache: 'no-store' };
 
@@ -138,35 +143,24 @@ async function readJsonResponse(res) {
     return res.json();
 }
 
-async function fetchServerChallenge() {
-    const getRes = await fetch('/api/verify', API_FETCH_OPTIONS);
-    if (!getRes.ok) return null;
+async function requestVerification(sessionId, turnstileToken) {
     try {
-        const data = await readJsonResponse(getRes);
-        return typeof data?.q === 'string' ? data.q : null;
+        const res = await fetch('/api/verify', {
+            ...API_FETCH_OPTIONS,
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sessionId, ...(turnstileToken && { turnstileToken }) }),
+        });
+        return { ok: res.ok, status: res.status };
     } catch {
-        return null;
+        return { ok: false, status: 0 };
     }
 }
 
-async function submitServerAnswer(answer, sessionId) {
-    const postRes = await fetch('/api/verify', {
-        ...API_FETCH_OPTIONS,
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            answer: String(answer).trim(),
-            sessionId: sessionId || undefined,
-        }),
-    });
-    let data = {};
-    try {
-        data = await readJsonResponse(postRes);
-    } catch {
-        // ignore
-    }
-    if (postRes.ok) return { ok: true };
-    return { ok: false, q: typeof data?.q === 'string' ? data.q : null };
+function newSessionId() {
+    return typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `session-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 export default function Chat() {
@@ -185,14 +179,9 @@ export default function Chat() {
     const repetitionCountRef = useRef(0);
     const lastMessageTimeRef = useRef(0);
     const rapidCountRef = useRef(0);
-    const [isVerified, setIsVerified] = useState(false);
-    const [chatPhase, setChatPhase] = useState('intro'); // intro | verify | mind | live
-    const challengeQuestionRef = useRef('');
-    const resumeLiveAfterVerifyRef = useRef(false);
-
-    function persistPhase(phase) {
-        localStorage.setItem('rt_chat_phase', phase);
-    }
+    const verifiedRef = useRef(false);
+    const turnstileContainerRef = useRef(null);
+    const getTurnstileToken = useTurnstile(turnstileContainerRef);
 
     function getTime() {
         const now = new Date();
@@ -210,50 +199,28 @@ export default function Chat() {
 
         let storedSessionId = localStorage.getItem('rt_chat_session_id');
         if (!storedSessionId) {
-            storedSessionId = typeof crypto !== 'undefined' && crypto.randomUUID
-                ? crypto.randomUUID()
-                : `session-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            storedSessionId = newSessionId();
             localStorage.setItem('rt_chat_session_id', storedSessionId);
         }
         sessionIdRef.current = storedSessionId;
+        verifiedRef.current = localStorage.getItem('rt_chat_verified') === 'true';
 
-        const storedVerified = localStorage.getItem('rt_chat_verified');
-        const storedPhase = localStorage.getItem('rt_chat_phase');
-        let restoredMessages = [];
-
+        let hasRestoredMessages = false;
         const storedMessages = localStorage.getItem('rt_chat_messages');
         if (storedMessages) {
             try {
                 const parsed = JSON.parse(storedMessages);
-                restoredMessages = parsed;
                 setMessages(parsed);
-                if (parsed.length > 0) setShowChat(true);
+                hasRestoredMessages = parsed.length > 0;
+                if (hasRestoredMessages) setShowChat(true);
             } catch (e) {
                 console.error("Failed to parse chat history", e);
             }
         }
 
-        if (storedVerified === 'true' && restoredMessages.length > 0) {
-            setIsVerified(true);
-            setChatPhase('live');
-            persistPhase('live');
-        } else if (storedVerified === 'true') {
-            setIsVerified(true);
-            setChatPhase('mind');
-            persistPhase('mind');
-            setMessages([{
-                id: 'bot-mind-restore',
-                from: 'bot',
-                type: 'text',
-                content: PRE_CHAT.mind,
-                timestamp: getTime(),
-            }]);
-            setShowChat(true);
-        } else if (storedPhase && ['intro', 'verify', 'mind'].includes(storedPhase) && restoredMessages.length > 0) {
-            setChatPhase(storedPhase);
-        } else {
-            setChatPhase('intro');
-            persistPhase('intro');
+        if (!sessionStorage.getItem('rt_chat_opened')) {
+            sessionStorage.setItem('rt_chat_opened', '1');
+            trackStep('chat_open');
         }
 
         const initialMessage = searchParams.get('message');
@@ -297,7 +264,7 @@ export default function Chat() {
             }
         }
 
-        if (storedVerified === 'true' && pendingAutoMessageRef.current && (storedPhase === 'mind' || restoredMessages.length === 0)) {
+        if (pendingAutoMessageRef.current && !hasRestoredMessages) {
             const pending = pendingAutoMessageRef.current;
             pendingAutoMessageRef.current = null;
             setTimeout(() => {
@@ -323,119 +290,7 @@ export default function Chat() {
         setShowChat(true);
         setLoading(true);
 
-        if (chatPhase === 'intro') {
-            const q = await fetchServerChallenge();
-            if (!q) {
-                setMessages((prev) => [...prev, {
-                    id: `error-verify-${Date.now()}`,
-                    from: 'bot',
-                    type: 'text',
-                    content: 'Verification is temporarily unavailable. Please try again.',
-                    timestamp: getTime(),
-                }]);
-                setLoading(false);
-                return;
-            }
-            challengeQuestionRef.current = q;
-            setMessages((prev) => [...prev, {
-                id: `bot-challenge-${Date.now()}`,
-                from: 'bot',
-                type: 'text',
-                content: PRE_CHAT.humanCheck(q),
-                timestamp: getTime(),
-            }]);
-            setChatPhase('verify');
-            persistPhase('verify');
-            setLoading(false);
-            return;
-        }
-
-        if (chatPhase === 'verify') {
-            const result = await submitServerAnswer(msg, sessionIdRef.current);
-            if (result.ok) {
-                setIsVerified(true);
-                localStorage.setItem('rt_chat_verified', 'true');
-                if (resumeLiveAfterVerifyRef.current) {
-                    resumeLiveAfterVerifyRef.current = false;
-                    setMessages((prev) => [...prev, {
-                        id: `bot-verified-${Date.now()}`,
-                        from: 'bot',
-                        type: 'text',
-                        content: `${PRE_CHAT.correct} Send your message again and we will continue.`,
-                        timestamp: getTime(),
-                    }]);
-                    setChatPhase('live');
-                    persistPhase('live');
-                    setLoading(false);
-                    return;
-                }
-                setMessages((prev) => [
-                    ...prev,
-                    { id: `bot-verified-${Date.now()}`, from: 'bot', type: 'text', content: PRE_CHAT.correct, timestamp: getTime() },
-                    { id: `bot-mind-${Date.now()}`, from: 'bot', type: 'text', content: PRE_CHAT.mind, timestamp: getTime() },
-                ]);
-                setChatPhase('mind');
-                persistPhase('mind');
-                setLoading(false);
-            } else {
-                const q = result.q || await fetchServerChallenge();
-                if (!q) {
-                    setMessages((prev) => [...prev, {
-                        id: `error-verify-${Date.now()}`,
-                        from: 'bot',
-                        type: 'text',
-                        content: 'Verification is temporarily unavailable. Please try again.',
-                        timestamp: getTime(),
-                    }]);
-                    setLoading(false);
-                    return;
-                }
-                challengeQuestionRef.current = q;
-                setMessages((prev) => [...prev, {
-                    id: `bot-challenge-retry-${Date.now()}`,
-                    from: 'bot',
-                    type: 'text',
-                    content: PRE_CHAT.wrongAnswer(q),
-                    timestamp: getTime(),
-                }]);
-                setLoading(false);
-            }
-            return;
-        }
-
-        if (chatPhase === 'mind') {
-            setChatPhase('live');
-            persistPhase('live');
-            if (!isVerified) {
-                setIsVerified(true);
-                localStorage.setItem('rt_chat_verified', 'true');
-            }
-        } else if (!isVerified) {
-            const q = await fetchServerChallenge();
-            if (!q) {
-                setMessages((prev) => [...prev, {
-                    id: `error-verify-${Date.now()}`,
-                    from: 'bot',
-                    type: 'text',
-                    content: 'Verification is temporarily unavailable. Please try again.',
-                    timestamp: getTime(),
-                }]);
-                setLoading(false);
-                return;
-            }
-            challengeQuestionRef.current = q;
-            setMessages((prev) => [...prev, {
-                id: `bot-challenge-${Date.now()}`,
-                from: 'bot',
-                type: 'text',
-                content: PRE_CHAT.humanCheck(q),
-                timestamp: getTime(),
-            }]);
-            setChatPhase('verify');
-            persistPhase('verify');
-            setLoading(false);
-            return;
-        }
+        if (!messages.some((m) => m.from === 'user')) trackStep('chat_start');
 
         const now = Date.now();
         if (now - lastMessageTimeRef.current < 2000) { rapidCountRef.current += 1; } else { rapidCountRef.current = 0; }
@@ -474,40 +329,37 @@ export default function Chat() {
                     }
                 }
             }
-            const res = await fetch('/api/chat', {
+            const entry = readEntry();
+            if (entry) metadata.entry = entry;
+
+            const ensureVerified = async () => {
+                if (verifiedRef.current) return true;
+                const token = await getTurnstileToken();
+                const result = await requestVerification(sessionIdRef.current, token);
+                if (!result.ok) {
+                    const content = VERIFY_ERROR_BY_STATUS[result.status] || VERIFY_ERROR_DEFAULT;
+                    setMessages((prev) => [...prev, { id: `error-verify-${Date.now()}`, from: 'bot', type: 'text', content, timestamp: getTime() }]);
+                    return false;
+                }
+                verifiedRef.current = true;
+                localStorage.setItem('rt_chat_verified', 'true');
+                return true;
+            };
+
+            const postChat = () => fetch('/api/chat', {
                 ...API_FETCH_OPTIONS,
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ chatInput: msg, sessionId: sessionIdRef.current, ...(Object.keys(metadata).length > 0 && { metadata }) }),
+                body: JSON.stringify({ chatInput: msg, sessionId: sessionIdRef.current, metadata }),
             });
+
+            if (!(await ensureVerified())) { setLoading(false); return; }
+            let res = await postChat();
             if (res.status === 401) {
+                verifiedRef.current = false;
                 localStorage.removeItem('rt_chat_verified');
-                setIsVerified(false);
-                const q = await fetchServerChallenge();
-                if (!q) {
-                    setMessages((prev) => [...prev, {
-                        id: `verify-expired-${Date.now()}`,
-                        from: 'bot',
-                        type: 'text',
-                        content: 'Your session verification expired. Please try again in a moment.',
-                        timestamp: getTime(),
-                    }]);
-                    setLoading(false);
-                    return;
-                }
-                challengeQuestionRef.current = q;
-                resumeLiveAfterVerifyRef.current = true;
-                setMessages((prev) => [...prev, {
-                    id: `verify-expired-${Date.now()}`,
-                    from: 'bot',
-                    type: 'text',
-                    content: `Your session verification expired. ${PRE_CHAT.humanCheck(q)}`,
-                    timestamp: getTime(),
-                }]);
-                setChatPhase('verify');
-                persistPhase('verify');
-                setLoading(false);
-                return;
+                if (!(await ensureVerified())) { setLoading(false); return; }
+                res = await postChat();
             }
             if (res.status === 429) { setMessages((prev) => [...prev, { id: `rate-limit-${Date.now()}`, from: 'bot', type: 'text', content: "Whoa there! You're sending messages a bit too fast. Please take a breather and try again in a minute.", timestamp: getTime() }]); setLoading(false); return; }
             if (!res.ok) {
@@ -541,25 +393,20 @@ export default function Chat() {
     };
 
     const clearChat = async () => {
-        const newSessionId = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `session-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-        sessionIdRef.current = newSessionId;
-        localStorage.setItem('rt_chat_session_id', newSessionId);
+        const sessionId = newSessionId();
+        sessionIdRef.current = sessionId;
+        localStorage.setItem('rt_chat_session_id', sessionId);
         localStorage.removeItem('rt_chat_messages');
         localStorage.removeItem('rt_chat_verified');
-        localStorage.removeItem('rt_chat_phase');
         localStorage.removeItem('rt_chat_flow');
         localStorage.setItem('rt_chat_ui_version', CHAT_UI_VERSION);
         pendingAutoMessageRef.current = null;
-        challengeQuestionRef.current = '';
-        resumeLiveAfterVerifyRef.current = false;
+        verifiedRef.current = false;
         try {
             await fetch('/api/verify', { ...API_FETCH_OPTIONS, method: 'DELETE' });
         } catch {
             // ignore
         }
-        setIsVerified(false);
-        setChatPhase('intro');
-        persistPhase('intro');
         setMessages([]);
         setShowChat(false);
     };
@@ -574,7 +421,6 @@ export default function Chat() {
         userLabel: darkMode ? '#E18949' : '#6B17DA',
         inputCaret: darkMode ? '#ffffff' : '#000000',
         blinker: darkMode ? '#ffffff' : '#000000',
-        challenge: '#E18949',
     };
 
     const titleBarBtn = {
@@ -675,23 +521,6 @@ export default function Chat() {
                                     transition={{ duration: 0.3 }}
                                     className="flex-1 overflow-y-auto flex flex-col-reverse px-4 md:px-6 py-5 gap-5 min-h-0 chat-scroll-container font-mono text-sm leading-relaxed"
                                 >
-                                    {messages.length === 0 && chatPhase === 'intro' && (
-                                    <div className="w-full flex justify-start">
-                                        <div className="max-w-[85%] text-left">
-                                            <div className="text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: theme.botLabel }}>
-                                                › Radical Thinking
-                                            </div>
-                                            <div className="text-sm leading-relaxed" style={{ color: theme.text }}>
-                                                Hello
-                                                <span
-                                                    className="inline-block w-2 h-4 ml-1 align-text-bottom"
-                                                    style={{ background: theme.blinker, animation: 'rt-blink 1s step-end infinite' }}
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                                    )}
-
                                     {loading && (
                                         <div className="w-full flex justify-start">
                                             <div className="flex items-center gap-2 max-w-[85%]" style={{ color: theme.botLabel }}>
@@ -707,8 +536,7 @@ export default function Chat() {
 
                                     {[...messages].reverse().map((msg) => {
                                         const isUser = msg.from === 'user';
-                                        const isChallenge = msg.from === 'bot' && (msg.id?.startsWith('bot-challenge') || msg.content?.includes("confirm you're human"));
-                                        const labelColor = isUser ? theme.userLabel : isChallenge ? theme.challenge : theme.botLabel;
+                                        const labelColor = isUser ? theme.userLabel : theme.botLabel;
                                         const label = isUser ? 'You ›' : '› Radical Thinking';
 
                                         return (
@@ -729,33 +557,52 @@ export default function Chat() {
                                             </div>
                                         );
                                     })}
+
+                                    <div className="w-full flex justify-start">
+                                        <div className="max-w-[85%] text-left">
+                                            <div className="text-xs font-semibold uppercase tracking-wide mb-1.5" style={{ color: theme.botLabel }}>
+                                                › Radical Thinking
+                                            </div>
+                                            <div className="text-sm leading-relaxed" style={{ color: theme.text }}>
+                                                <p className="mb-2">{PRE_CHAT.hello}</p>
+                                                <p>
+                                                    {PRE_CHAT.mind}
+                                                    {messages.length === 0 && (
+                                                        <span
+                                                            className="inline-block w-2 h-4 ml-1 align-text-bottom"
+                                                            style={{ background: theme.blinker, animation: 'rt-blink 1s step-end infinite' }}
+                                                        />
+                                                    )}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </motion.div>
                             </div>
 
                             <div className="flex-none px-4 md:px-6 pt-3 pb-4 flex flex-col gap-3" style={{ borderTop: `0.5px solid ${theme.border}` }}>
-                                {chatPhase === 'live' && isVerified && (
-                                    <div className="w-full overflow-x-auto no-scrollbar">
-                                        <div className="flex gap-2 w-max md:w-full md:flex-wrap">
-                                            {quickMessages.map((q, i) => (
-                                                <button
-                                                    key={i}
-                                                    type="button"
-                                                    onClick={() => sendMessage(q)}
-                                                    className="flex-shrink-0 px-4 py-1.5 text-xs rounded-full transition-all duration-200 whitespace-nowrap"
-                                                    style={{
-                                                        background: theme.surface,
-                                                        border: `0.5px solid ${theme.border}`,
-                                                        color: theme.text,
-                                                    }}
-                                                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#1ACDEB'; }}
-                                                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = theme.border; }}
-                                                >
-                                                    {q}
-                                                </button>
-                                            ))}
-                                        </div>
+                                <div ref={turnstileContainerRef} className="empty:hidden" />
+                                <div className="w-full overflow-x-auto no-scrollbar">
+                                    <div className="flex gap-2 w-max md:w-full md:flex-wrap">
+                                        {quickMessages.map((q, i) => (
+                                            <button
+                                                key={i}
+                                                type="button"
+                                                onClick={() => sendMessage(q)}
+                                                className="flex-shrink-0 px-4 py-1.5 text-xs rounded-full transition-all duration-200 whitespace-nowrap"
+                                                style={{
+                                                    background: theme.surface,
+                                                    border: `0.5px solid ${theme.border}`,
+                                                    color: theme.text,
+                                                }}
+                                                onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#1ACDEB'; }}
+                                                onMouseLeave={(e) => { e.currentTarget.style.borderColor = theme.border; }}
+                                            >
+                                                {q}
+                                            </button>
+                                        ))}
                                     </div>
-                                )}
+                                </div>
 
                                 <div className="flex items-center gap-3">
                                     <span className="text-base flex-shrink-0 font-mono" style={{ color: theme.userLabel }}>›</span>

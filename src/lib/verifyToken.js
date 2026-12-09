@@ -1,27 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
 const VERIFY_TTL_SEC = 30 * 60;
-const CHALLENGE_TTL_SEC = 10 * 60;
-
-const NUMBER_WORDS = {
-  2: "two",
-  3: "three",
-  4: "four",
-  5: "five",
-  6: "six",
-  7: "seven",
-  8: "eight",
-  9: "nine",
-  10: "ten",
-  11: "eleven",
-  12: "twelve",
-  13: "thirteen",
-  14: "fourteen",
-  15: "fifteen",
-  16: "sixteen",
-  17: "seventeen",
-  18: "eighteen",
-};
 
 export function getVerifySecret() {
   const secret = process.env.RT_VERIFY_SECRET;
@@ -70,36 +49,6 @@ export function verifySignedToken(token, secret) {
   }
 }
 
-export function createChallenge() {
-  const n1 = Math.floor(Math.random() * 9) + 1;
-  const n2 = Math.floor(Math.random() * 9) + 1;
-  return { n1, n2, q: `${n1} + ${n2} =` };
-}
-
-export function normalizeAnswer(value) {
-  return typeof value === "string" ? value.toLowerCase().trim() : "";
-}
-
-export function isValidChallengeAnswer(n1, n2, answer) {
-  if (!Number.isInteger(n1) || !Number.isInteger(n2)) return false;
-  if (n1 < 1 || n1 > 9 || n2 < 1 || n2 > 9) return false;
-
-  const sum = n1 + n2;
-  const normalized = normalizeAnswer(answer);
-  if (!normalized) return false;
-
-  const accepted = new Set([String(sum)]);
-  const word = NUMBER_WORDS[sum];
-  if (word) accepted.add(word);
-
-  return accepted.has(normalized);
-}
-
-export function buildChallengePayload(n1, n2) {
-  const exp = Date.now() + CHALLENGE_TTL_SEC * 1000;
-  return { type: "challenge", n1, n2, exp };
-}
-
 export function buildVerifiedPayload(sessionId = null) {
   const exp = Date.now() + VERIFY_TTL_SEC * 1000;
   const payload = { type: "verified", exp };
@@ -123,13 +72,11 @@ export function isPayloadValid(payload) {
 }
 
 export const COOKIE = {
-  challenge: "rt_challenge",
   verified: "rt_verified",
 };
 
 export const TTL = {
   verifySec: VERIFY_TTL_SEC,
-  challengeSec: CHALLENGE_TTL_SEC,
 };
 
 export function cookieOptions(maxAgeSec) {

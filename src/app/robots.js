@@ -26,6 +26,7 @@ export default function robots() {
           "/profile",
           "/unsubscribe",
           "/roadmap",
+          "/ops",
         ],
       },
     ],

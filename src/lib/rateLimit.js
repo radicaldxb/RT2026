@@ -1,5 +1,5 @@
 import { Ratelimit } from "@upstash/ratelimit";
-import { getRedis } from "@/lib/redis";
+import { getRedis, isRedisConfigured } from "@/lib/redis";
 
 const memoryStores = new Map();
 const upstashLimiters = new Map();
@@ -53,15 +53,8 @@ function checkMemoryLimit(prefix, identifier, limit, windowMs) {
   return { limited: false };
 }
 
-function upstashConfigured() {
-  return Boolean(
-    process.env.UPSTASH_REDIS_REST_URL?.trim() &&
-      process.env.UPSTASH_REDIS_REST_TOKEN?.trim()
-  );
-}
-
 function getUpstashLimiter(prefix, limit, windowMs) {
-  if (!upstashConfigured()) return null;
+  if (!isRedisConfigured()) return null;
 
   const key = `${prefix}:${limit}:${windowMs}`;
   if (!upstashLimiters.has(key)) {
