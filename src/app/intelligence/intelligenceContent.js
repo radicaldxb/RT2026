@@ -302,6 +302,8 @@ export const intelligenceSections = [
       ["Insights", "https://radical-thinking.net/insights"],
       ["About", "https://radical-thinking.net/about"],
       ["Intelligence", "https://radical-thinking.net/intelligence"],
+      ["llms.txt", "https://radical-thinking.net/llms.txt"],
+      ["llms-full.txt", "https://radical-thinking.net/llms-full.txt"],
     ],
   },
 ];

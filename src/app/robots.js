@@ -17,6 +17,7 @@ export default function robots() {
           "/intelligence",
           "/chat",
           "/llms.txt",
+          "/llms-full.txt",
         ],
         disallow: [
           "/api/",
