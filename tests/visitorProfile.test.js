@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { classifyChannel, deviceFromUserAgent, sanitizeEntry } from "@/lib/rtbot/visitorProfile";
+import { countryFromNetlifyGeoHeader } from "@/lib/rtbot/gdpr";
 
 describe("visitor profile", () => {
   it.each([
@@ -33,5 +34,12 @@ describe("visitor profile", () => {
       })
     ).toEqual({ landing_path: "/work/kahulife", utm_campaign: "launch-2026" });
     expect(sanitizeEntry("nope")).toBeNull();
+  });
+
+  it("reads the country from Netlify's geo header", () => {
+    const header = Buffer.from(JSON.stringify({ country: { code: "ae" } })).toString("base64");
+    expect(countryFromNetlifyGeoHeader(header)).toBe("AE");
+    expect(countryFromNetlifyGeoHeader("not-base64-json")).toBe("");
+    expect(countryFromNetlifyGeoHeader(null)).toBe("");
   });
 });

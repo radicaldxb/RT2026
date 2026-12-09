@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, rateLimitJsonResponse } from "@/lib/rateLimit";
+import { countryFromNetlifyGeoHeader } from "@/lib/rtbot/gdpr";
 
 function readCountry(request) {
   try {
@@ -13,6 +14,7 @@ function readCountry(request) {
   const fromHeader =
     request.headers.get("x-nf-country") ||
     request.headers.get("x-vercel-ip-country") ||
+    countryFromNetlifyGeoHeader(request.headers.get("x-nf-geo")) ||
     "";
 
   return fromHeader ? fromHeader.toUpperCase() : "";
