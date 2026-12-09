@@ -394,5 +394,5 @@ export function buildActiveFlowSystemBlock(meta) {
 
 export function flowRoutingSystemNote(flow) {
   if (!flow) return null;
-  return `[System note: Commit to flow=${flow}. Do not announce the flow name. After name is confirmed, follow that flow's question order and close rules. Once routed, do not re-route unless the visitor explicitly changes intent.]`;
+  return `[System note: Commit to flow=${flow}. Do not announce the flow name. Follow that flow's question order and close rules. Once routed, do not re-route unless the visitor explicitly changes intent.]`;
 }

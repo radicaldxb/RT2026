@@ -104,16 +104,18 @@ export function extractCapturedContact(messages) {
   };
 }
 
+const COMPANY_PATTERNS = [
+  // "company is Acme", "company name: Acme Labs", "our company is called Acme"
+  /\bcompany(?:\s+name)?\s*(?:is|:)\s*(?:called\s+|named\s+)?([A-Za-z0-9][A-Za-z0-9&.'-]*(?:\s+[A-Za-z0-9&][A-Za-z0-9&.'-]*){0,3})/i,
+  // "I work at Acme", "We are Acme Labs": only a capitalised name, so "we are the same brand" is ignored
+  /\b(?:[Ii] work (?:at|for)|[Ww]e are|[Ww]e're)\s+([A-Z0-9][A-Za-z0-9&.'-]*(?:\s+[A-Z0-9&][A-Za-z0-9&.'-]*){0,3})/,
+];
+
 export function extractCompany(messages) {
   for (const text of [...visitorMessages(messages)].reverse()) {
-    const patterns = [
-      /(?:company(?:\s+name)?|company is)\s+(?:is\s+)?([A-Za-z0-9][A-Za-z0-9 &.'-]{1,58})/i,
-      /(?:i work at|we are|we're|work at)\s+([A-Za-z0-9][A-Za-z0-9 &.'-]{1,58})/i,
-      /(?:our company is)\s+([A-Za-z0-9][A-Za-z0-9 &.'-]{1,58})/i,
-    ];
-    for (const pattern of patterns) {
+    for (const pattern of COMPANY_PATTERNS) {
       const match = text.match(pattern);
-      if (match) return match[1].trim();
+      if (match) return match[1].trim().replace(/[.,]+$/, "");
     }
   }
   return null;

@@ -4,6 +4,7 @@ import { FUNNEL_STEPS, readFunnel } from "@/lib/funnel";
 import { dailyModelCallLimit, readModelCallsToday } from "@/lib/chatBudget";
 import { getSupabase } from "@/lib/rtbot/conversations";
 import { isOpsAuthorized } from "@/lib/opsAuth";
+import { stripSystemNote } from "@/lib/rtbot/scorer";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,6 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const SYSTEM_NOTE_RE = /^\[System note:[\s\S]*?\]\s*/;
 const DAILY_COLUMNS = ["site_session", "chat_open", "chat_start", "first_reply", "name_given", "engaged_3", "summary"];
 
 function sumCounts(days) {
@@ -44,7 +44,7 @@ async function loadRecentConversations() {
 
 function firstUserMessage(messages) {
   const first = (messages || []).find((m) => m.role === "user");
-  return String(first?.content || "").replace(SYSTEM_NOTE_RE, "").trim();
+  return stripSystemNote(first?.content);
 }
 
 function formatTime(iso) {
@@ -194,9 +194,10 @@ export default async function OpsPage() {
                       <td className={td}>
                         <div>{visitor.channel || "n/a"}{visitor.utm_campaign ? ` · ${visitor.utm_campaign}` : ""}</div>
                         <div className="text-gray-500">
-                          {[visitor.landing_path, visitor.chat_source !== "none" && visitor.chat_source, visitor.chat_ref]
-                            .filter(Boolean)
-                            .join(" · ")}
+                          {[...new Set(
+                            [visitor.landing_path, visitor.chat_source !== "none" && visitor.chat_source, visitor.chat_ref]
+                              .filter(Boolean)
+                          )].join(" · ")}
                         </div>
                       </td>
                       <td className={`${td} whitespace-nowrap`}>
