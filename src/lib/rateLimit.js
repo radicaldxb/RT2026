@@ -1,5 +1,5 @@
 import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { getRedis } from "@/lib/redis";
 
 const memoryStores = new Map();
 const upstashLimiters = new Map();
@@ -69,7 +69,7 @@ function getUpstashLimiter(prefix, limit, windowMs) {
     upstashLimiters.set(
       key,
       new Ratelimit({
-        redis: Redis.fromEnv(),
+        redis: getRedis(),
         limiter: Ratelimit.slidingWindow(limit, `${windowSec} s`),
         prefix: `rt:${prefix}`,
         analytics: false,
