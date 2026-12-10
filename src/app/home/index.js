@@ -477,13 +477,8 @@ function ScrollNarrative() {
   const containerRef = useRef(null);
   const p = useNarrativeProgress(containerRef);
 
-  // Beat 1: title line 1 → pause → line 2 → subhead; then fade for beat 2
-  const b1Op = mapProgress(p, [0, 0.072, 0.088], [1, 1, 0]);
-  const b1Line1Op = mapProgress(p, [0, 0.008], [1, 1]);
-  const b1Line2Op = mapProgress(p, [0.028, 0.042], [0, 1]);
-  const b1Line2Y = mapProgress(p, [0.028, 0.042], [18, 0]);
-  const b1SubOp = mapProgress(p, [0.048, 0.062], [0, 1]);
-  const b1SubY = mapProgress(p, [0.048, 0.062], [16, 0]);
+  // Beat 1: full hero (headline, subhead, CTAs) visible on load; fades for beat 2
+  const b1Op = mapProgress(p, [0, 0.06, 0.085], [1, 1, 0]);
 
   // Beat 2: 0.09 – 0.20 (third line needs room after headline)
   const b2Op = mapProgress(p, [0.09, 0.105, 0.175, 0.20], [0, 1, 1, 0]);
@@ -527,31 +522,49 @@ function ScrollNarrative() {
       <div className="sticky top-0 z-20 h-svh w-full flex items-center justify-center overflow-hidden pt-20">
 
         {/* Beat 1 */}
+        {/* Above later beats so the CTAs stay clickable; inert once faded. */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-10 gap-5"
-          style={{ opacity: b1Op }}
+          className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-[15] gap-4 md:gap-5"
+          style={{ opacity: b1Op, pointerEvents: b1Op > 0.5 ? "auto" : "none" }}
         >
+          <p className="text-[0.65rem] md:text-xs font-semibold uppercase tracking-[0.22em] text-[#8a8780]">
+            <span className="block md:inline">Strategy, experience and AI studio</span>
+            <span className="hidden md:inline"> · </span>
+            <span className="block md:inline mt-1 md:mt-0">Dubai, since 2014</span>
+          </p>
           <h1
             className="text-[clamp(1.85rem,4.8vw,3.75rem)] font-bold leading-[1.12] tracking-tight max-w-4xl"
             style={serif}
           >
-            <span className="block text-black" style={{ opacity: b1Line1Op }}>
+            <span className="block text-black">
               The gap between bold ideas and real business impact.
             </span>
-            <span
-              className="block mt-2"
-              style={{ opacity: b1Line2Op, transform: `translateY(${b1Line2Y}px)`, color: "#E18949" }}
-            >
+            <span className="block mt-2" style={{ color: "#E18949" }}>
               We help you close it.
             </span>
           </h1>
-          <p
-            className="text-lg md:text-xl text-black max-w-2xl leading-relaxed"
-            style={{ opacity: b1SubOp, transform: `translateY(${b1SubY}px)` }}
-          >
+          <p className="text-lg md:text-xl text-black max-w-2xl leading-relaxed">
             Creative finds what is worth building. Experience makes it land.
-            <br />
+            <br className="hidden md:block" />{" "}
             Technology and AI. They amplify both.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
+            <Link
+              href="/chat?ref=home-hero&source=home"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-black text-white rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-85 transition-opacity"
+            >
+              Start a conversation
+              <span className="w-1.5 h-1.5 rounded-full bg-[#28ca41]" aria-hidden />
+            </Link>
+            <Link
+              href="/work"
+              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-widest text-black border border-black/15 bg-white/60 backdrop-blur hover:bg-white transition-colors"
+            >
+              See our work
+            </Link>
+          </div>
+          <p className="text-[0.8rem] text-gray-500 max-w-md leading-relaxed">
+            Clients include Microsoft, HP, Lenovo and the UAE government.
           </p>
         </div>
 
@@ -667,7 +680,7 @@ function ScrollNarrative() {
         </div>
 
         <div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20 [@media(max-height:720px)]:hidden"
           style={{ opacity: scrollIndicatorOp }}
         >
           <span className="text-[0.6rem] uppercase tracking-[0.22em] text-[#8a8780]">Scroll</span>
