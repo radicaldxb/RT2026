@@ -158,6 +158,7 @@ export default function Chat() {
     const lastMessageTimeRef = useRef(0);
     const rapidCountRef = useRef(0);
     const verifiedRef = useRef(false);
+    const verifyPromiseRef = useRef(null);
     const turnstileContainerRef = useRef(null);
     const getTurnstileToken = useTurnstile(turnstileContainerRef);
 
@@ -260,6 +261,28 @@ export default function Chat() {
 
     const handleKeyDown = (e) => { if (e.key === 'Enter') sendMessage(); };
 
+    /** One shared bot check per session; concurrent callers wait on the same request. */
+    const runVerification = () => {
+        if (verifiedRef.current) return Promise.resolve({ ok: true });
+        if (!verifyPromiseRef.current) {
+            verifyPromiseRef.current = (async () => {
+                const token = await getTurnstileToken();
+                const result = await requestVerification(sessionIdRef.current, token);
+                if (result.ok) {
+                    verifiedRef.current = true;
+                    localStorage.setItem('rt_chat_verified', 'true');
+                }
+                return result;
+            })().finally(() => { verifyPromiseRef.current = null; });
+        }
+        return verifyPromiseRef.current;
+    };
+
+    /** Start the bot check as soon as the visitor shows intent, so the first reply is not held up by it. */
+    const prewarmVerification = () => {
+        if (!verifiedRef.current) runVerification().catch(() => {});
+    };
+
     const sendMessage = async (customMessage) => {
         if (loading) return;
         const msg = (customMessage ?? query).trim();
@@ -314,16 +337,12 @@ export default function Chat() {
             if (entry) metadata.entry = entry;
 
             const ensureVerified = async () => {
-                if (verifiedRef.current) return true;
-                const token = await getTurnstileToken();
-                const result = await requestVerification(sessionIdRef.current, token);
+                const result = await runVerification();
                 if (!result.ok) {
                     const content = VERIFY_ERROR_BY_STATUS[result.status] || VERIFY_ERROR_DEFAULT;
                     setMessages((prev) => [...prev, { id: `error-verify-${Date.now()}`, from: 'bot', type: 'text', content, timestamp: getTime() }]);
                     return false;
                 }
-                verifiedRef.current = true;
-                localStorage.setItem('rt_chat_verified', 'true');
                 return true;
             };
 
@@ -450,6 +469,8 @@ export default function Chat() {
                         style={{
                             boxShadow: '0 32px 80px rgba(0,0,0,0.22), 0 12px 32px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.08)',
                         }}
+                        onPointerEnter={prewarmVerification}
+                        onTouchStart={prewarmVerification}
                     >
                         <div className="rounded-2xl overflow-hidden">
                         {/* Terminal title bar */}
@@ -596,7 +617,7 @@ export default function Chat() {
                                         value={query}
                                         onChange={(e) => setQuery(e.target.value)}
                                         onKeyDown={handleKeyDown}
-                                        onFocus={() => setIsFocused(true)}
+                                        onFocus={() => { setIsFocused(true); prewarmVerification(); }}
                                         onBlur={() => setIsFocused(false)}
                                     />
                                     <div className="flex-shrink-0">
