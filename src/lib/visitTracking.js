@@ -1,7 +1,21 @@
 const ENTRY_KEY = 'rt_entry';
 
-/** Fire-and-forget funnel ping; survives page navigation. */
+/** GTM dataLayer event `rt_<name>`, picked up by a GA4 event tag in Tag Manager. */
+export function pushAnalyticsEvent(name) {
+    try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: `rt_${name}` });
+    } catch {
+        // Tracking is best-effort.
+    }
+}
+
+/**
+ * Fire-and-forget funnel ping; survives page navigation.
+ * Also pushed to the GTM dataLayer as `rt_<step>` so GA4 can record it.
+ */
 export function trackStep(step) {
+    pushAnalyticsEvent(step);
     try {
         fetch('/api/track', {
             method: 'POST',

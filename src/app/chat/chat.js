@@ -12,7 +12,7 @@ import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
 import { useTurnstile } from '@/lib/useTurnstile';
-import { readEntry, trackStep } from '@/lib/visitTracking';
+import { pushAnalyticsEvent, readEntry, trackStep } from '@/lib/visitTracking';
 import { isQuickContactText } from '@/lib/rtbot/quickContactSignals';
 
 const ChatImage = ({ node, ...props }) => {
@@ -383,6 +383,7 @@ export default function Chat() {
             }
             if (botReply === null || botReply === undefined) botReply = 'No response received.';
             const safeContent = typeof botReply === 'object' ? JSON.stringify(botReply) : String(botReply);
+            if (!messages.some((m) => m.id?.startsWith('bot-'))) pushAnalyticsEvent('first_reply');
             setMessages((prev) => [...prev, { id: `bot-${Date.now()}-${Math.random().toString(36).slice(2)}`, from: 'bot', type: 'text', content: safeContent, timestamp: getTime() }]);
         } catch (err) {
             console.error('Error talking to API:', err);
@@ -522,6 +523,7 @@ export default function Chat() {
                                     animate={{ opacity: 1 }}
                                     transition={{ duration: 0.3 }}
                                     className="flex-1 overflow-y-auto flex flex-col-reverse px-4 md:px-6 py-5 gap-5 min-h-0 chat-scroll-container font-mono text-sm leading-relaxed"
+                                    data-clarity-mask="true"
                                 >
                                     {loading && (
                                         <div className="w-full flex justify-start">

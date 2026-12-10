@@ -35,7 +35,10 @@ export default function Privacy() {
         We count visits and chat steps (for example &quot;opened the chat&quot; or &quot;sent a first message&quot;) as anonymous daily totals. These counters contain no names, emails or IP addresses. Your browser keeps a small record of how your visit started (referring site and landing page) for the length of your visit, so it can be attached to a conversation if you start one.
       </p>
       <p>
-        We use Google Tag Manager, which may load Google Analytics, to understand overall website traffic. Google may set cookies and process your IP address for this. You can block or delete cookies in your browser settings.
+        We use Google Tag Manager to load Google Analytics, which helps us understand overall website traffic. Google may set cookies and process your IP address for this.
+      </p>
+      <p>
+        We also use Microsoft Clarity to see how visitors use our pages, through heatmaps and anonymised session recordings (mouse movement, clicks and scrolling). Clarity does not record what you type into forms, and the chat conversation is hidden from recordings. Microsoft may set cookies for this. You can block or delete cookies in your browser settings.
       </p>
       <p>
         To protect the chat from automated abuse, we temporarily use your IP address to limit how many messages and conversations can be started. We may also use Cloudflare Turnstile, which checks that a real person is using the chat.
@@ -45,7 +48,7 @@ export default function Privacy() {
       <ul>
         <li><strong>Chat verification cookie</strong>: a signed cookie that confirms your chat session passed the bot check. It expires after 30 minutes of inactivity.</li>
         <li><strong>Chat history in your browser</strong>: your recent messages are kept in your browser&apos;s local storage so the chat survives a page refresh. The Clear button removes them.</li>
-        <li><strong>Analytics cookies</strong>: set by Google through Google Tag Manager, as described above.</li>
+        <li><strong>Analytics cookies</strong>: set by Google Analytics and Microsoft Clarity, as described above.</li>
       </ul>
 
       <h2>Who processes your data</h2>
@@ -57,6 +60,7 @@ export default function Privacy() {
         <li><strong>n8n</strong>: sends conversation summaries and follow-up emails to our team.</li>
         <li><strong>Netlify</strong>: hosts the website.</li>
         <li><strong>Google</strong>: website analytics.</li>
+        <li><strong>Microsoft</strong>: heatmaps and session recordings (Clarity).</li>
         <li><strong>Cloudflare</strong>: bot protection for the chat, when enabled.</li>
       </ul>
       <p>
