@@ -1,6 +1,7 @@
 import { isJobSeekerSignal, isVendorSignal } from "./exitDetector";
 import { isPlausiblePersonName, stripSystemNote } from "./scorer";
 import { isValidEmail } from "./wrapUp";
+import { isQuickContactText } from "./quickContactSignals";
 
 export const FLOW = {
   BOLD_IDEA: "bold_idea",
@@ -43,27 +44,6 @@ const CHIP_TO_FLOW = {
   "i have a business problem": FLOW.BUSINESS_PROBLEM,
   "get in touch": FLOW.QUICK_CONTACT,
 };
-
-const QUICK_CONTACT_SIGNALS = [
-  "get in touch",
-  "i want to get in touch",
-  "just want to get in touch",
-  "just looking to get in touch",
-  "who do i speak to",
-  "who should i speak to",
-  "book a call",
-  "book an appointment",
-  "book a meeting",
-  "make an appointment",
-  "schedule a call",
-  "schedule a meeting",
-  "schedule an appointment",
-  "speak to someone",
-  "talk to someone",
-  "talk to a human",
-  "set up a call",
-  "set up a meeting",
-];
 
 const HELP_SEEKING_SIGNALS = [
   "need help",
@@ -116,8 +96,7 @@ function normalize(text) {
 function isQuickContactOpener(message) {
   if (!message || typeof message !== "string") return false;
   if (flowFromChip(message) === FLOW.QUICK_CONTACT) return true;
-  const lower = message.toLowerCase();
-  return QUICK_CONTACT_SIGNALS.some((s) => lower.includes(s));
+  return isQuickContactText(message);
 }
 
 function isHelpSeekingMessage(message) {
@@ -164,7 +143,7 @@ export function detectConversationFlow(message) {
 
   const lower = message.toLowerCase();
 
-  if (QUICK_CONTACT_SIGNALS.some((s) => lower.includes(s))) {
+  if (isQuickContactText(message)) {
     return FLOW.QUICK_CONTACT;
   }
   if (BOLD_IDEA_SIGNALS.some((s) => lower.includes(s))) {

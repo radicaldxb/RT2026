@@ -163,6 +163,38 @@ describe("POST /api/chat", () => {
     expect(trackFunnel).toHaveBeenCalledWith("budget_hit");
   });
 
+  it.each(["Just getting in touch", "I'd like to speak with someone", "Can I book a call?"])(
+    "runs the name → help → email flow for %j without the AI",
+    async (opener) => {
+      const sessionId = `session-qc${opener.length}abc`;
+      const saved = { current: emptySession() };
+      loadConversation.mockImplementation(async () => structuredClone(saved.current));
+      saveConversation.mockImplementation(async (_id, payload) => {
+        saved.current = { ...saved.current, ...payload };
+      });
+      const { fireQuickContact } = await import("@/lib/rtbot/webhooks");
+
+      const replies = [];
+      for (const message of [opener, "Stephan van Wijk", "We need an AI assistant for our support inbox", "stephan@example.com"]) {
+        verify(sessionId);
+        const res = await POST(chatRequest({ sessionId, chatInput: message }));
+        replies.push((await res.json()).reply);
+      }
+
+      expect(replies[0]).toBe("What is your name?");
+      expect(replies[1]).toMatch(/How can we help/);
+      expect(replies[2]).toBe("What is your email address?");
+      expect(replies[3]).toMatch(/Thanks, Stephan/);
+      expect(anthropicCreate).not.toHaveBeenCalled();
+      expect(fireQuickContact).toHaveBeenCalledTimes(1);
+      expect(fireQuickContact.mock.calls[0][0].fields).toMatchObject({
+        name: "Stephan van Wijk",
+        email: "stephan@example.com",
+        help: "We need an AI assistant for our support inbox",
+      });
+    }
+  );
+
   it("caps one visitor at 150 messages a day", async () => {
     loadConversation.mockResolvedValue(emptySession());
     anthropicCreate.mockResolvedValue(modelReply("Noted."));

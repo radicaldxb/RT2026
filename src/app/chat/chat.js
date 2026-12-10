@@ -13,6 +13,7 @@ import { createPortal } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
 import { useTurnstile } from '@/lib/useTurnstile';
 import { readEntry, trackStep } from '@/lib/visitTracking';
+import { isQuickContactText } from '@/lib/rtbot/quickContactSignals';
 
 const ChatImage = ({ node, ...props }) => {
     const [isLoading, setIsLoading] = useState(true);
@@ -75,30 +76,9 @@ const CHIP_FLOW = {
     'Get in touch': 'quick_contact',
 };
 
-/** Free-typed phrases that should lock Flow 5 the same way the chip does. */
-function detectClientQuickContact(message) {
-    const lower = String(message || '').toLowerCase();
-    return [
-        'get in touch',
-        'book an appointment',
-        'book a call',
-        'book a meeting',
-        'make an appointment',
-        'schedule a call',
-        'schedule a meeting',
-        'schedule an appointment',
-        'who do i speak to',
-        'who should i speak to',
-        'speak to someone',
-        'talk to someone',
-        'set up a call',
-        'set up a meeting',
-    ].some((s) => lower.includes(s));
-}
-
 function resolveClientFlow(message) {
     if (CHIP_FLOW[message]) return CHIP_FLOW[message];
-    if (detectClientQuickContact(message)) return 'quick_contact';
+    if (isQuickContactText(message)) return 'quick_contact';
     return null;
 }
 
