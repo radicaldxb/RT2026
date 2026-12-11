@@ -80,12 +80,13 @@ export default function GapScan() {
     setStatus("loading");
     pushAnalyticsEvent("gap_scan_run");
     try {
-      const turnstileToken = await getTurnstileToken();
-      const res = await fetch("/api/gap-scan", {
+      const send = async () => fetch("/api/gap-scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, intent, turnstileToken }),
+        body: JSON.stringify({ url, intent, turnstileToken: await getTurnstileToken() }),
       });
+      let res = await send();
+      if (res.status === 403) res = await send();
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(res.status === 429

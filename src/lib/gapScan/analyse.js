@@ -15,6 +15,7 @@ Rules:
 - Never invent facts about the company, its customers, revenue or team. You only see one page from the outside.
 - If the page text is nearly empty because it is rendered with JavaScript, say so plainly: customers with a browser may see more, but search engines and AI assistants may not. Treat that as a Technology finding and keep Creative/Experience modest.
 - Tone: direct, specific, constructive, senior. Never mocking, never salesy, no hype words. British English. No em dashes; use commas or full stops.
+- Speak to the person who submitted the scan: "your homepage", "you say", "your visitors". Never refer to them in the third person ("the studio", "the company", "they").
 - Keep every text field short: one or two sentences.
 
 Respond with JSON only, no prose around it, in exactly this shape:
