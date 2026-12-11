@@ -83,7 +83,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "How do I contact Radical Thinking?",
-    a: "The fastest way to reach Radical Thinking is to start a conversation at radical-thinking.net/chat. The assistant can answer questions, discuss project ideas, and capture contact details for follow-up. Email contact is available at hello@radical-thinking.net.",
+    a: "The fastest way to reach Radical Thinking is to start a conversation at radical-thinking.net/chat. The assistant can answer questions, discuss project ideas, and capture contact details for follow-up. You can also message Radical Thinking on LinkedIn.",
   },
   {
     q: "What makes Radical Thinking different?",
@@ -196,7 +196,7 @@ export const entityFacts = [
     value: "DET Commercial Licence 714580 (Radical Thinking Web Design L.L.C), licensed since 2014",
   },
   { label: "Website", value: "radical-thinking.net", href: "https://radical-thinking.net" },
-  { label: "Contact", value: "hello@radical-thinking.net", href: "mailto:hello@radical-thinking.net" },
+  { label: "Contact", value: "Start a conversation", href: "/chat?ref=intelligence&source=intelligence" },
   {
     label: "LinkedIn",
     value: "linkedin.com/company/radicalthinking",

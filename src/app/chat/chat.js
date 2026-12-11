@@ -88,8 +88,8 @@ const PRE_CHAT = {
 };
 
 const VERIFY_ERROR_BY_STATUS = {
-    403: "I couldn't confirm you're human. If you use an ad or script blocker, allow challenges.cloudflare.com and try again, or email hello@radical-thinking.net.",
-    429: "You've started a lot of conversations today. Please try again tomorrow, or email hello@radical-thinking.net.",
+    403: "I couldn't confirm you're human. If you use an ad or script blocker, allow challenges.cloudflare.com and try again.",
+    429: "You've started a lot of conversations today. Please try again tomorrow.",
 };
 const VERIFY_ERROR_DEFAULT = 'Verification is temporarily unavailable. Please try again.';
 
@@ -98,8 +98,8 @@ const API_FETCH_OPTIONS = { credentials: 'include', cache: 'no-store' };
 const CHAT_CONNECTION_ERROR = "I couldn't reach the server. If you've visited this site before, try a hard refresh (Cmd+Shift+R on Mac, Ctrl+Shift+R on Windows) or open this page in a private window.";
 
 const CHAT_ERROR_BY_CODE = {
-    missing_anthropic_key: "Chat is temporarily unavailable (missing AI configuration). Please try again later or email hello@radical-thinking.net.",
-    missing_supabase_config: "Chat is temporarily unavailable (database not configured). Please try again later or email hello@radical-thinking.net.",
+    missing_anthropic_key: "Chat is temporarily unavailable (missing AI configuration). Please try again later.",
+    missing_supabase_config: "Chat is temporarily unavailable (database not configured). Please try again later.",
     conversation_load_failed: "Chat could not start a session. Please refresh and try again.",
     missing_verify_secret: "Chat verification is misconfigured. Please refresh and try again.",
 };

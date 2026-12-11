@@ -121,7 +121,7 @@ export default function UnsubscribeClient() {
                 Something went wrong.
               </h1>
               <p className="text-gray-600 leading-relaxed mb-8">
-                Please try again in a minute, or email hello@radical-thinking.net and we will
+                Please try again in a minute, or reply to any of our emails and we will
                 remove you manually.
               </p>
             </>

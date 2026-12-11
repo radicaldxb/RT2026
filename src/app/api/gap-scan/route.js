@@ -74,7 +74,7 @@ export async function POST(req) {
 
   const budget = await reserveModelCall();
   if (!budget.allowed) {
-    return json({ error: "The scan is taking a breather today. Try again tomorrow or email hello@radical-thinking.net." }, 503);
+    return json({ error: "The scan is taking a breather today. Please try again tomorrow." }, 503);
   }
 
   let result = null;

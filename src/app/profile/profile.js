@@ -349,14 +349,6 @@ export default function Profile() {
                 </p>
                 <p>
                   <a
-                    href="mailto:hello@radical-thinking.net"
-                    className="hover:opacity-80 transition-opacity"
-                  >
-                    hello@radical-thinking.net
-                  </a>
-                </p>
-                <p>
-                  <a
                     href="https://www.linkedin.com/company/radicalthinking"
                     className="hover:opacity-80 transition-opacity"
                     target="_blank"

@@ -74,8 +74,9 @@ export default function Privacy() {
 
       <h2>Your rights</h2>
       <p>
-        You can ask us to show you, correct or delete the information we hold about you, or to stop contacting you. Depending on where you live, you may also have the right to object to or restrict how we use your data, and to complain to your local data protection authority. Email{" "}
-        <a href="mailto:hello@radical-thinking.net">hello@radical-thinking.net</a> and we will respond within 30 days.
+        You can ask us to show you, correct or delete the information we hold about you, or to stop contacting you. Depending on where you live, you may also have the right to object to or restrict how we use your data, and to complain to your local data protection authority. Ask in{" "}
+        <Link href="/chat?ref=privacy&source=privacy">the chat</Link> (choose &ldquo;Get in touch&rdquo;) or message us on{" "}
+        <a href="https://www.linkedin.com/company/radicalthinking" target="_blank" rel="noopener noreferrer">LinkedIn</a>, and we will respond within 30 days.
       </p>
 
       <h2>Security</h2>
@@ -90,9 +91,9 @@ export default function Privacy() {
 
       <h2>Contact us</h2>
       <p>
-        Questions about this policy or your data: email{" "}
-        <a href="mailto:hello@radical-thinking.net">hello@radical-thinking.net</a> or{" "}
-        <Link href="/chat">ask in the chat</Link>.
+        Questions about this policy or your data:{" "}
+        <Link href="/chat?ref=privacy&source=privacy">ask in the chat</Link> or message us on{" "}
+        <a href="https://www.linkedin.com/company/radicalthinking" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
       </p>
     </LegalPageLayout>
   );

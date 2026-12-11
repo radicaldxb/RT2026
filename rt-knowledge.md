@@ -13,7 +13,7 @@ Radical Thinking is a strategy, experience and AI studio for organisations worki
 - **Location:** Dubai, United Arab Emirates (works globally)
 - **License:** DET Commercial Licence 714580 (Radical Thinking Web Design L.L.C), licensed since 2014
 - **Website:** https://radical-thinking.net
-- **Email:** hello@radical-thinking.net
+- **Contact:** the chat at https://radical-thinking.net/chat, or LinkedIn (https://www.linkedin.com/company/radicalthinking). Do not give out an email address.
 - **LinkedIn:** https://www.linkedin.com/company/radicalthinking
 
 ### Mission
@@ -43,7 +43,7 @@ The formula only works when the parts do. Creative finds what is worth building.
 Project-based. No fixed rate card. Scope and investment discussed in initial consultation.
 
 ### Contact
-Fastest path: AI agent at https://radical-thinking.net/chat. Email: hello@radical-thinking.net.
+Fastest path: AI agent at https://radical-thinking.net/chat. Or message us on LinkedIn.
 
 ---
 
@@ -412,7 +412,7 @@ How We Work: https://radical-thinking.net/how-we-work
 - Location: Dubai, United Arab Emirates
 - License: DET Commercial License 714580 (Radical Thinking Web Design L.L.C), licensed since 2014
 - Website: radical-thinking.net
-- Contact: hello@radical-thinking.net
+- Contact: https://radical-thinking.net/chat or LinkedIn
 - LinkedIn: linkedin.com/company/radicalthinking
 
 ### FAQ (selected)
@@ -469,7 +469,7 @@ A: Three engagement types: The Pulse (5–10 days), The Bridge (typically 30 day
 A: The Pulse and The Bridge are fixed-price engagements sized to scope. The Navigator is monthly with no long-term contract. Start a conversation for a sense of fit: https://radical-thinking.net/chat.
 
 **Q: How do I contact Radical Thinking?**
-A: The fastest way is the AI agent at radical-thinking.net/chat. Email: hello@radical-thinking.net.
+A: The fastest way is the AI agent at radical-thinking.net/chat, or message us on LinkedIn.
 
 **Q: What makes Radical Thinking different?**
 A: Lean by design. Clients work directly with the founder. Senior thinking with AI where AI belongs, and human judgment where it matters. Focused on commercial outcomes.

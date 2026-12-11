@@ -83,10 +83,10 @@ const MAX_MODEL_MESSAGES = 40;
 const MAX_USER_TURNS_PER_SESSION = 40;
 const CHAT_IP_DAILY_LIMIT = 150;
 const DAY_MS = 86_400_000;
-const CONTACT_EMAIL = "hello@radical-thinking.net";
-const SESSION_CAP_REPLY = `We have covered a lot of ground here. To take it further, email ${CONTACT_EMAIL} and Stephan will pick it up personally.`;
-const IP_CAP_REPLY = `You have reached today's chat limit. Email ${CONTACT_EMAIL} and we will get back to you within one business day.`;
-const BUDGET_REPLY = `The assistant is taking a breather right now. Email ${CONTACT_EMAIL} and we will get back to you within one business day.`;
+const CONTACT_LINKEDIN = "linkedin.com/company/radicalthinking";
+const SESSION_CAP_REPLY = `We have covered a lot of ground here. To take it further, message us on LinkedIn (${CONTACT_LINKEDIN}) and Stephan will pick it up personally.`;
+const IP_CAP_REPLY = `You have reached today's chat limit. Please come back tomorrow, or message us on LinkedIn (${CONTACT_LINKEDIN}).`;
+const BUDGET_REPLY = `The assistant is taking a breather right now. Please try again tomorrow, or message us on LinkedIn (${CONTACT_LINKEDIN}).`;
 
 let anthropicClient = null;
 

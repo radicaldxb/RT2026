@@ -68,7 +68,6 @@ const organizationSchema = {
     propertyID: "Dubai DET Commercial Licence",
     value: "714580",
   },
-  email: "hello@radical-thinking.net",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Dubai",
@@ -85,7 +84,6 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    email: "hello@radical-thinking.net",
     url: `${SITE_URL}/chat`,
   },
   sameAs: [

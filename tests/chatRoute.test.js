@@ -144,12 +144,12 @@ describe("POST /api/chat", () => {
     const data = await res.json();
 
     expect(data.limit).toBe("session");
-    expect(data.reply).toContain("hello@radical-thinking.net");
+    expect(data.reply).toContain("linkedin.com/company/radicalthinking");
     expect(anthropicCreate).not.toHaveBeenCalled();
     expect(trackFunnel).toHaveBeenCalledWith("session_cap_hit");
   });
 
-  it("falls back to email when the daily budget is spent", async () => {
+  it("falls back to LinkedIn when the daily budget is spent", async () => {
     verify("session-budget1");
     loadConversation.mockResolvedValue(emptySession());
     reserveModelCall.mockResolvedValue({ allowed: false, count: 1501, limit: 1500 });
@@ -158,7 +158,7 @@ describe("POST /api/chat", () => {
     const data = await res.json();
 
     expect(data.limit).toBe("budget");
-    expect(data.reply).toContain("hello@radical-thinking.net");
+    expect(data.reply).toContain("linkedin.com/company/radicalthinking");
     expect(anthropicCreate).not.toHaveBeenCalled();
     expect(trackFunnel).toHaveBeenCalledWith("budget_hit");
   });

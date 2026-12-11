@@ -38,8 +38,8 @@ function FactGrid({ facts }) {
             {fact.href ? (
               <a
                 href={fact.href}
-                target={fact.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={fact.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                target={fact.href.startsWith("/") ? undefined : "_blank"}
+                rel={fact.href.startsWith("/") ? undefined : "noopener noreferrer"}
                 className="text-black font-medium hover:opacity-70 transition-opacity"
               >
                 {fact.value}
