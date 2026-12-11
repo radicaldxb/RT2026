@@ -249,7 +249,9 @@ export default function GapScan() {
               </div>
 
               <p className="text-xs text-[#8a8780] leading-relaxed">
-                What we could read: about {scan.signals.wordCount} words of text
+                What we could read: {scan.signals.wordCount < 20
+                  ? "almost no text"
+                  : `about ${scan.signals.wordCount} words of text`}
                 {scan.signals.likelyClientRendered ? " (most content loads with JavaScript, so search engines and AI assistants may see little)" : ""}
                 {" · "}structured data {scan.signals.structuredData ? "found" : "not found"}
                 {" · "}meta description {scan.signals.metaDescription ? "found" : "missing"}
