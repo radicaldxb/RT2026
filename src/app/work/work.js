@@ -212,6 +212,7 @@ export default function Work() {
               style={serif}
             >
               Work
+              <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#8a8780]">Case studies in strategy, experience and AI</span>
             </h1>
             <p className="text-base text-gray-600 leading-relaxed mt-3 max-w-[560px] mx-auto md:mx-0">
               Client engagements delivered across strategy, experience, and implementation. Plus our

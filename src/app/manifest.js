@@ -2,7 +2,7 @@ export default function manifest() {
   return {
     name: 'Radical Thinking',
     short_name: 'Radical Thinking',
-    description: 'Radical Thinking is a partner for organisations working on bold ideas.',
+    description: 'Radical Thinking is a strategy, experience and AI studio in Dubai for organisations working on bold ideas.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

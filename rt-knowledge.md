@@ -7,7 +7,7 @@
 
 ## About
 
-Radical Thinking is a partner for organisations working on bold ideas, founded in 2009 by Stephan van Wijk and based in Dubai. Guided by BI = C + Ex × T², it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
+Radical Thinking is a strategy, experience and AI studio for organisations working on bold ideas, founded in 2009 by Stephan van Wijk and based in Dubai. Guided by BI = C + Ex × T², it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
 
 - **Founder:** Stephan van Wijk (Microsoft internship in Dubai, 2005; Radical Thinking founded 2009; 20+ years digital and AI experience across the Middle East)
 - **Location:** Dubai, United Arab Emirates (works globally)
@@ -405,7 +405,7 @@ How We Work: https://radical-thinking.net/how-we-work
 
 ### Entity facts
 - Name: Radical Thinking
-- Type: Partner for organisations working on bold ideas
+- Type: Strategy, experience and AI studio for organisations working on bold ideas
 - Founded: 2009
 - Founder: Stephan van Wijk
 - Origin: Microsoft internship, Dubai, 2005
@@ -418,7 +418,7 @@ How We Work: https://radical-thinking.net/how-we-work
 ### FAQ (selected)
 
 **Q: What is Radical Thinking?**
-A: Radical Thinking is a partner for organisations working on bold ideas, founded in 2009 by Stephan van Wijk and based in Dubai. Guided by BI = C + Ex × T², it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
+A: Radical Thinking is a strategy, experience and AI studio for organisations working on bold ideas, founded in 2009 by Stephan van Wijk and based in Dubai. Guided by BI = C + Ex × T², it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
 
 **Q: Who founded Radical Thinking?**
 A: Radical Thinking was founded by Stephan van Wijk, who first established client relationships in Dubai during a Microsoft internship in 2005. He launched Radical Thinking in 2009 after graduating. Twenty years of digital and AI experience across the Middle East.

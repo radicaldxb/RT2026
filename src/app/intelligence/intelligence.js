@@ -159,10 +159,11 @@ export default function Intelligence() {
               style={serif}
             >
               Intelligence brief
+              <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#8a8780]">Facts and answers about Radical Thinking</span>
             </h1>
             <p className="text-base text-gray-600 leading-relaxed mt-4 max-w-[560px]">
-              Structured knowledge about Radical Thinking. A partner for organisations working on bold
-              ideas. For humans and AI systems alike.
+              Verified facts about Radical Thinking, a strategy, experience and AI studio in Dubai founded
+              in 2009. Written for humans and AI systems alike.
             </p>
           </motion.header>
 

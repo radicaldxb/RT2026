@@ -73,9 +73,11 @@ export default function About() {
               style={serif}
             >
               Radical Thinking
+              <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#8a8780]">Strategy, experience and AI studio in Dubai</span>
             </h1>
             <p className="text-base text-gray-600 leading-relaxed mt-4 max-w-[560px]">
-              A partner for organisations working on bold ideas. Founded 2009. Based in Dubai, UAE.
+              We help organisations close the gap between bold ideas and real business impact. Founded in
+              2009 by Stephan van Wijk. Based in Dubai, UAE, working globally.
             </p>
           </motion.header>
 

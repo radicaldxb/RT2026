@@ -50,9 +50,11 @@ export default function InsightsList({ articles = [] }) {
               style={serif}
             >
               Radical Insights
+              <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#8a8780]">Essays on AI adoption, strategy and experience</span>
             </h1>
             <p className="text-base text-gray-600 leading-relaxed mt-3 max-w-[560px] mx-auto md:mx-0">
-              AI, technology, and strategy from Radical Thinking.
+              Practical thinking from Stephan van Wijk on making AI work in real businesses, and why most
+              rollouts fail.
             </p>
           </motion.header>
 

@@ -171,7 +171,7 @@ The RT agent at https://radical-thinking.net/chat answers questions about Radica
 ## FAQ (citeable answers)
 
 Q: What is Radical Thinking?
-A: A partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk. Helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both. Based in Dubai, UAE, working globally.
+A: A strategy, experience and AI studio in Dubai for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk. Helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both. Based in Dubai, UAE, working globally.
 
 Q: Is Radical Thinking AI-first?
 A: No. Technology alone does not create business impact. The formula BI = C + Ex × T² insists Creative and Experience carry the weight; Technology including AI amplifies both.

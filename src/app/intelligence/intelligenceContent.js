@@ -181,7 +181,7 @@ export const intelligenceFaqs = [
 
 export const entityFacts = [
   { label: "Name", value: "Radical Thinking" },
-  { label: "Type", value: "Partner for organisations working on bold ideas" },
+  { label: "Type", value: "Strategy, experience and AI studio for organisations working on bold ideas" },
   { label: "Formula", value: FORMULA_EQUATION },
   { label: "Founded", value: "2009" },
   { label: "Founder", value: "Stephan van Wijk" },
