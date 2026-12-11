@@ -60,7 +60,7 @@ export default function Footer() {
             <p>RADICAL THINKING © 2026</p>
             <p className="mt-1 text-xs text-gray-600 leading-relaxed">
               Radical Thinking Web Design L.L.C · DET Licence 714580 · Dubai, UAE ·{" "}
-              <a href="mailto:hello@radical-thinking.net" className="underline underline-offset-2">hello@radical-thinking.net</a> ·{" "}
+              <Link href="/chat?ref=footer&source=footer" className="underline underline-offset-2">Contact</Link> ·{" "}
               <a href="https://www.linkedin.com/company/radicalthinking" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">LinkedIn</a>
             </p>
           </div>
