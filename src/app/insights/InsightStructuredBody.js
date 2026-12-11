@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 const E = [0.16, 1, 0.3, 1];
-const VP = { once: false, margin: "0px 0px -80px 0px" };
+const VP = { once: true, margin: "0px 0px -80px 0px" };
 
 function InsightSection({ section, index, serif }) {
   return (

@@ -24,7 +24,7 @@ import {
 } from "@/lib/formula";
 
 const E = [0.16, 1, 0.3, 1];
-const VP = { once: false, margin: "0px 0px -100px 0px" };
+const VP = { once: true, margin: "0px 0px -100px 0px" };
 
 function FactGrid({ facts }) {
   return (
@@ -82,7 +82,7 @@ function StoryRow({ row, index }) {
       initial={{ opacity: 0, x: index % 2 === 0 ? -48 : 48 }}
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.85, delay: index * 0.06, ease: E }}
-      viewport={{ once: false, margin: "0px 0px -80px 0px" }}
+      viewport={{ once: true, margin: "0px 0px -80px 0px" }}
       className={`grid grid-cols-[52px_1fr] md:grid-cols-[72px_1fr] gap-x-4 md:gap-x-6 py-8 md:py-10${index > 0 ? " border-t border-[#e8e4dc]/90" : ""}`}
     >
       <p

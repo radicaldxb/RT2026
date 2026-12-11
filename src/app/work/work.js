@@ -7,11 +7,12 @@ import Link from "next/link";
 import Image from "next/image";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
+import AskRtButton from "@/components/AskRtButton";
 import SoftBackground from "@/components/SoftBackground";
 import { portfolio } from "./projects";
 
 const E = [0.16, 1, 0.3, 1];
-const VP = { once: false, margin: "0px 0px -100px 0px" };
+const VP = { once: true, margin: "0px 0px -100px 0px" };
 
 const CLIENT_ORDER = [
   "1001-women",
@@ -338,6 +339,7 @@ export default function Work() {
       </div>
 
       <Footer />
+      <AskRtButton chatRef="work-float" source="work" label="Ask about our work" />
     </main>
   );
 }

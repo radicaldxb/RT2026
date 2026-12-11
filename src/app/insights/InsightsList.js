@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 
 const E = [0.16, 1, 0.3, 1];
-const VP = { once: false, margin: "0px 0px -100px 0px" };
+const VP = { once: true, margin: "0px 0px -100px 0px" };
 
 function formatDateDDMMYYYY(iso) {
   if (!iso) return "";

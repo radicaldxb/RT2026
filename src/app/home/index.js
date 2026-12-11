@@ -10,7 +10,7 @@ import SoftBackground from "@/components/SoftBackground";
 import { robotoSlab, serif } from "@/lib/fonts";
 
 const E = [0.16, 1, 0.3, 1];
-const VP = { once: false, margin: "0px 0px -100px 0px" };
+const VP = { once: true, margin: "0px 0px -100px 0px" };
 const terminalMuted = "#a8a8a8";
 const terminalChrome = "#8e8e8e";
 
@@ -98,11 +98,14 @@ const CLOSING_QUOTE =
 const b11StatColors = ["#1ACDEB", "#E18949", "#6B17DA"];
 
 /** Sticky scroll narrative = beats 1–6. Flow sections follow in normal page scroll. */
-const NARRATIVE_SCROLLABLE_VH = 1536;
+/** Beat keyframes in ScrollNarrative are fractions of this original lane height. */
+const STORY_KEYFRAME_VH = 1536;
+/** Formula is fully revealed at ~968vh; ~90vh hold before the sticky releases. */
+const NARRATIVE_SCROLLABLE_VH = 1060;
 const NARRATIVE_CONTAINER_VH = NARRATIVE_SCROLLABLE_VH + 100;
 
 /** Desktop formula fan — scroll lane; card phase = original beat 7 (narrative 0.665–0.901). */
-const DESKTOP_FORMULA_SCROLL_VH = 240;
+const DESKTOP_FORMULA_SCROLL_VH = 180;
 const DESKTOP_CARD_SPREAD = 205;
 
 function scrollToNarrativeProgress(scrolled, scrollable) {
@@ -401,11 +404,20 @@ function WhenTheyWorkTogether() {
 
 const REALITY_BEAT = { start: 0.30, end: 0.43, moveStart: 0.315, moveEnd: 0.43 };
 
+const STARTER_QUESTIONS = [
+  "Where should we start with AI?",
+  "Our idea isn't landing with customers",
+  "Help us sharpen our positioning",
+  "I just want to get in touch",
+];
+
+const starterHref = (question) =>
+  `/chat?message=${encodeURIComponent(question)}&ref=home-starter&source=home`;
+
 function AgentTerminal({ prompt, className = "max-w-lg mx-auto" }) {
   return (
-    <Link
-      href="/chat?ref=home&source=home"
-      className={`block w-full rounded-2xl overflow-hidden ${className}`}
+    <div
+      className={`w-full rounded-2xl overflow-hidden ${className}`}
       style={{ boxShadow: "0 10px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08)" }}
     >
       <div className="flex items-center gap-2 px-4 py-3" style={{ background: "#181818" }}>
@@ -421,15 +433,26 @@ function AgentTerminal({ prompt, className = "max-w-lg mx-auto" }) {
         >
           {prompt}
         </p>
-        <div className="flex items-center gap-2 mt-4">
+        <div className="flex flex-wrap gap-2 mt-5">
+          {STARTER_QUESTIONS.map((question) => (
+            <Link
+              key={question}
+              href={starterHref(question)}
+              className="px-3.5 py-2 rounded-full font-mono text-xs text-white/90 border border-white/15 bg-white/[0.04] hover:border-[#1ACDEB] hover:text-white transition-colors"
+            >
+              {question}
+            </Link>
+          ))}
+        </div>
+        <Link href="/chat?ref=home&source=home" className="group flex items-center gap-2 mt-5">
           <span className="text-[#28ca41] font-mono">›</span>
-          <span className="font-mono text-sm" style={{ color: terminalMuted }}>
-            Start typing...
+          <span className="font-mono text-sm group-hover:text-white transition-colors" style={{ color: terminalMuted }}>
+            Or type your own question...
           </span>
           <span className="rt-cursor" />
-        </div>
+        </Link>
       </div>
-    </Link>
+    </div>
   );
 }
 
@@ -475,7 +498,7 @@ function getRealityDriftStyle(p, item, beat) {
 
 function ScrollNarrative() {
   const containerRef = useRef(null);
-  const p = useNarrativeProgress(containerRef);
+  const p = (useNarrativeProgress(containerRef) * NARRATIVE_SCROLLABLE_VH) / STORY_KEYFRAME_VH;
 
   // Beat 1: full hero (headline, subhead, CTAs) visible on load; fades for beat 2
   const b1Op = mapProgress(p, [0, 0.06, 0.085], [1, 1, 0]);
@@ -515,7 +538,7 @@ function ScrollNarrative() {
   const eqT2Op = mapProgress(p, [0.614, 0.622], [0, 1]);
   const eqPayoffOp = mapProgress(p, [0.622, 0.630], [0, 1]);
 
-  const scrollIndicatorOp = mapProgress(p, [0, 0.75, 0.88], [1, 1, 0]);
+  const scrollIndicatorOp = mapProgress(p, [0, 0.6, 0.66], [1, 1, 0]);
 
   return (
     <div ref={containerRef} className="relative z-10 w-full self-stretch" style={{ height: `${NARRATIVE_CONTAINER_VH}vh` }}>
@@ -528,25 +551,18 @@ function ScrollNarrative() {
           style={{ opacity: b1Op, pointerEvents: b1Op > 0.5 ? "auto" : "none" }}
         >
           <p className="text-[0.65rem] md:text-xs font-semibold uppercase tracking-[0.22em] text-[#8a8780]">
-            <span className="block md:inline">Strategy, experience and AI studio</span>
-            <span className="hidden md:inline"> · </span>
-            <span className="block md:inline mt-1 md:mt-0">Dubai, since 2014</span>
+            Radical Thinking · Since 2009
           </p>
           <h1
-            className="text-[clamp(1.85rem,4.8vw,3.75rem)] font-bold leading-[1.12] tracking-tight max-w-4xl"
+            className="text-[clamp(1.85rem,4.8vw,3.75rem)] font-bold leading-[1.12] tracking-tight max-w-4xl text-black"
             style={serif}
           >
-            <span className="block text-black">
-              The gap between bold ideas and real business impact.
-            </span>
-            <span className="block mt-2" style={{ color: "#E18949" }}>
-              We help you close it.
-            </span>
+            We help you <span style={{ color: "#E18949" }}>close the gap</span> between bold ideas and real business impact.
           </h1>
           <p className="text-lg md:text-xl text-black max-w-2xl leading-relaxed">
-            Creative finds what is worth building. Experience makes it land.
+            Creativity sparks the idea. Experience makes it land.
             <br className="hidden md:block" />{" "}
-            Technology and AI. They amplify both.
+            Technology amplifies both.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
             <Link
@@ -563,9 +579,6 @@ function ScrollNarrative() {
               See our work
             </Link>
           </div>
-          <p className="text-[0.8rem] text-gray-500 max-w-md leading-relaxed">
-            Clients include Microsoft, HP, Lenovo and the UAE government.
-          </p>
         </div>
 
         {/* Beat 2 */}
@@ -698,10 +711,19 @@ function LandingFlowSections() {
     <>
       <WhenTheyWorkTogether />
 
-      <section id="get-started" className={flowSection}>
-        <div className="max-w-3xl mx-auto text-center">
+      <section id="agent" className={flowSection}>
+        <div className="max-w-[700px] mx-auto text-center">
+          <motion.span
+            className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-4"
+            initial={{ opacity: 0, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, ease: E }}
+            viewport={VP}
+          >
+            Start a conversation
+          </motion.span>
           <motion.h2
-            className="text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-tight text-black mb-8 md:mb-10"
+            className="text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-tight text-black mb-3"
             style={serif}
             initial={{ opacity: 0, y: 48 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -710,10 +732,19 @@ function LandingFlowSections() {
           >
             Let&apos;s get started
           </motion.h2>
+          <motion.p
+            className="text-base text-gray-600 leading-relaxed mb-8 max-w-[460px] mx-auto"
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.1, ease: E }}
+            viewport={VP}
+          >
+            Our agent thinks the way we do. Pick a question or ask your own. No forms, no sales pitch.
+          </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.12, ease: E }}
+            transition={{ duration: 0.9, delay: 0.15, ease: E }}
             viewport={VP}
           >
             <AgentTerminal prompt="&ldquo;Tell me about your bold idea. Where is it today versus where you intended it to be?&rdquo;" />
@@ -767,7 +798,7 @@ function LandingFlowSections() {
                 initial={{ opacity: 0, x: -48 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.85, delay: i * 0.12, ease: E }}
-                viewport={{ once: false, margin: "0px 0px -80px 0px" }}
+                viewport={{ once: true, margin: "0px 0px -80px 0px" }}
                 className="grid grid-cols-[52px_1fr] md:grid-cols-[72px_1fr] gap-x-4 md:gap-x-6 py-4 md:py-5"
                 style={
                   i < howWeWorkRows.length - 1
@@ -973,48 +1004,25 @@ function LandingFlowSections() {
         </div>
       </section>
 
-      <section id="agent" className={flowSection}>
-        <div className="max-w-[700px] mx-auto text-center">
-          <motion.span
-            className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-4"
-            initial={{ opacity: 0, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, ease: E }}
-            viewport={VP}
+      <section className={flowSection}>
+        <motion.div
+          className="max-w-3xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 border-t border-[#e8e4dc] pt-10 md:pt-12 text-center md:text-left"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: E }}
+          viewport={VP}
+        >
+          <p className="text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-tight text-black leading-tight" style={serif}>
+            Have a bold idea? Let&apos;s talk it through.
+          </p>
+          <Link
+            href="/chat?ref=home-closing&source=home"
+            className="shrink-0 inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-black text-white rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-85 transition-opacity"
           >
             Start a conversation
-          </motion.span>
-          <motion.h2
-            className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.2] text-black mb-3"
-            style={serif}
-            initial={{ opacity: 0, y: 56 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.0, delay: 0.1, ease: E }}
-            viewport={VP}
-          >
-            Let&apos;s get started
-          </motion.h2>
-          <motion.p
-            className="text-base text-gray-600 leading-relaxed mb-8 max-w-[440px] mx-auto"
-            initial={{ opacity: 0, y: 32 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2, ease: E }}
-            viewport={VP}
-          >
-            Our agent thinks the way we do. Talk to it about your business, your challenge or where to start.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 80 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.0, delay: 0.25, ease: E }}
-            viewport={VP}
-          >
-            <AgentTerminal
-              prompt="&ldquo;Tell us about your bold idea.&rdquo;"
-              className="max-w-lg mx-auto"
-            />
-          </motion.div>
-        </div>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#28ca41]" aria-hidden />
+          </Link>
+        </motion.div>
       </section>
     </>
   );

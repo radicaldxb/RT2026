@@ -119,7 +119,7 @@ export default function InsightArticleLayout({ article, relatedArticles = [] }) 
               initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: E }}
-              viewport={{ once: false, margin: "0px 0px -100px 0px" }}
+              viewport={{ once: true, margin: "0px 0px -100px 0px" }}
             >
               <div className="flex items-end justify-between gap-4 mb-6">
                 <div>
@@ -145,7 +145,7 @@ export default function InsightArticleLayout({ article, relatedArticles = [] }) 
                     initial={{ opacity: 0, y: 26 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.75, delay: i * 0.06, ease: E }}
-                    viewport={{ once: false, margin: "0px 0px -90px 0px" }}
+                    viewport={{ once: true, margin: "0px 0px -90px 0px" }}
                   >
                     <Link
                       href={`/insights/${item.slug}`}
@@ -197,7 +197,7 @@ export default function InsightArticleLayout({ article, relatedArticles = [] }) 
             initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: E }}
-            viewport={{ once: false, margin: "0px 0px -100px 0px" }}
+            viewport={{ once: true, margin: "0px 0px -100px 0px" }}
           >
             <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-3">
               Start a conversation

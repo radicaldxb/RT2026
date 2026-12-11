@@ -10,7 +10,7 @@ import Script from "next/script";
 import { robotoSlab, serif } from "@/lib/fonts";
 
 const E = [0.16, 1, 0.3, 1];
-const VP = { once: false, margin: "0px 0px -100px 0px" };
+const VP = { once: true, margin: "0px 0px -100px 0px" };
 
 const RT_BLUE = "#1ACDEB";
 const RT_AMBER = "#E18949";

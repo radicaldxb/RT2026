@@ -10,7 +10,7 @@ import Nav from "@/components/Nav";
 import ShareButtons from "@/components/ShareButtons";
 
 const E = [0.16, 1, 0.3, 1];
-const VP = { once: false, margin: "0px 0px -100px 0px" };
+const VP = { once: true, margin: "0px 0px -100px 0px" };
 
 const STORY_SECTIONS = [
   { key: "challenge", eyebrow: "The challenge", num: "01", color: "#E18949" },
@@ -28,7 +28,7 @@ function StoryBlock({ section, body, index, showWhenEmpty = false }) {
       initial={{ opacity: 0, x: index % 2 === 0 ? -48 : 48 }}
       whileInView={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.85, delay: index * 0.08, ease: E }}
-      viewport={{ once: false, margin: "0px 0px -80px 0px" }}
+      viewport={{ once: true, margin: "0px 0px -80px 0px" }}
       className={`grid grid-cols-[52px_1fr] md:grid-cols-[72px_1fr] gap-x-4 md:gap-x-6 py-8 md:py-10${index > 0 ? " border-t border-[#e8e4dc]/90" : ""}`}
     >
       <p className="text-[2.25rem] md:text-[2.75rem] font-bold leading-none" style={{ ...serif, color: section.color }}>

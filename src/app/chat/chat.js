@@ -214,7 +214,7 @@ export default function Chat() {
             if (initialMessage) {
                 hasRun.current = true;
                 pendingAutoMessageRef.current = initialMessage;
-            } else if (refParam) {
+            } else if (refParam && (sourceParam === 'portfolio' || sourceParam === 'insights') && refParam !== sourceParam) {
                 hasRun.current = true;
                 const projectContexts = {
                     'animal-intelligence': "I'd like to understand the Animal Intelligence animal welfare platform.",
@@ -241,7 +241,11 @@ export default function Chat() {
                     'ai-is-rocket-fuel': "I've just read the 'AI is Rocket Fuel' article and I'd like to debate or discuss the concepts mentioned.",
                     'fluffyfriends': "I'm interested in the FluffyFriends autonomous AI factory. How does the quality assurance and n8n workflow function?",
                 };
-                const startMsg = projectContexts[refParam] || `I'd like to learn more about the ${refParam.replace(/-/g, ' ')} project.`;
+                const topic = refParam.replace(/-/g, ' ');
+                const startMsg = projectContexts[refParam]
+                    || (sourceParam === 'insights'
+                        ? `I've just read your article "${topic}" and I'd like to discuss it.`
+                        : `I'd like to learn more about the ${topic} project.`);
                 pendingAutoMessageRef.current = startMsg;
             }
         }
