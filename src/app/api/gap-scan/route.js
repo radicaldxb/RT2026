@@ -81,7 +81,7 @@ export async function POST(req) {
   try {
     const response = await anthropic.messages.create({
       model: MODEL,
-      max_tokens: 900,
+      max_tokens: 1200,
       system: GAP_SCAN_SYSTEM_PROMPT,
       messages: [{ role: "user", content: buildScanUserMessage(intent, facts) }],
     });

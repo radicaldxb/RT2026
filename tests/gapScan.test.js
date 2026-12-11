@@ -105,6 +105,16 @@ describe("parseScanResult", () => {
     expect(result.legs.map((l) => l.rating)).toEqual(["developing", "gap", "strong"]);
   });
 
+  it("strips em dashes and markdown, and trims long fields at a sentence", () => {
+    const data = JSON.parse(MODEL_JSON);
+    data.headline = "Lots of services—no single reason to *download* it.";
+    data.legs[0].evidence = `${"Short sentence here. ".repeat(40)}`;
+    const result = parseScanResult(JSON.stringify(data));
+    expect(result.headline).toBe("Lots of services, no single reason to download it.");
+    expect(result.legs[0].evidence.length).toBeLessThanOrEqual(500);
+    expect(result.legs[0].evidence.endsWith(".")).toBe(true);
+  });
+
   it("rejects output missing a leg", () => {
     const broken = JSON.parse(MODEL_JSON);
     broken.legs.pop();

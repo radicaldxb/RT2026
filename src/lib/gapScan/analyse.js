@@ -16,7 +16,8 @@ Rules:
 - If the page text is nearly empty because it is rendered with JavaScript, say so plainly: customers with a browser may see more, but search engines and AI assistants may not. Treat that as a Technology finding and keep Creative/Experience modest.
 - Tone: direct, specific, constructive, senior. Never mocking, never salesy, no hype words. British English. No em dashes; use commas or full stops.
 - Speak to the person who submitted the scan: "your homepage", "you say", "your visitors". Never refer to them in the third person ("the studio", "the company", "they").
-- Keep every text field short: one or two sentences.
+- Keep every text field short: one or two sentences, under 300 characters. Plain text only, no markdown.
+- Ignore cookie banners, consent buttons and sign-in links when judging the page's calls to action.
 
 Respond with JSON only, no prose around it, in exactly this shape:
 {
@@ -39,8 +40,17 @@ HOMEPAGE FACTS (server HTML, as a crawler sees it):
 ${JSON.stringify(facts, null, 2)}`;
 }
 
-function text(value, max = 400) {
-  return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "";
+function text(value, max = 500) {
+  if (typeof value !== "string") return "";
+  const clean = value
+    .replace(/\s*[—–]\s*/g, ", ")
+    .replace(/\*\*?([^*]+)\*\*?/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const lastStop = cut.lastIndexOf(". ");
+  return lastStop > max * 0.5 ? cut.slice(0, lastStop + 1) : `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
 /** Extracts and validates the model's JSON; returns null when unusable. */
@@ -63,7 +73,7 @@ export function parseScanResult(raw) {
       leg,
       rating: RATINGS.has(item.rating) ? item.rating : "developing",
       finding: text(item.finding),
-      evidence: text(item.evidence, 300),
+      evidence: text(item.evidence),
     };
   });
   if (legs.some((l) => !l || !l.finding)) return null;
