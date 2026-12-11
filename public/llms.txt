@@ -1,6 +1,6 @@
 # Radical Thinking
 
-> Radical Thinking is a partner for organisations working on bold ideas, founded in 2009 by Stephan van Wijk and based in Dubai, UAE. Guided by BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²), it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
+> Radical Thinking is a strategy, experience and AI studio in Dubai, UAE, founded in 2009 by Stephan van Wijk, for organisations working on bold ideas. Guided by BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²), it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
 
 Full knowledge file: https://radical-thinking.net/llms-full.txt
 Human + machine FAQ: https://radical-thinking.net/intelligence

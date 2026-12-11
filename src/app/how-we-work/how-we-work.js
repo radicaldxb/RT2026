@@ -1,11 +1,12 @@
 "use client";
 
+import JsonLd from "@/components/JsonLd";
+import { ORG_REF } from "@/lib/siteEntity";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SoftBackground from "@/components/SoftBackground";
-import Script from "next/script";
 import { robotoSlab, serif } from "@/lib/fonts";
 
 const E = [0.16, 1, 0.3, 1];
@@ -141,11 +142,7 @@ const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "How Radical Thinking Works",
-  provider: {
-    "@type": "Organization",
-    name: "Radical Thinking",
-    url: "https://radical-thinking.net",
-  },
+  provider: ORG_REF,
   description:
     "Three engagement types: The Pulse, The Bridge, and The Navigator. From understanding where you are to keeping your direction true.",
   serviceType: "Business Strategy and Implementation",
@@ -184,12 +181,8 @@ export default function HowWeWork() {
   return (
     <section className="relative w-full min-h-screen flex flex-col overflow-x-hidden">
       <span className={robotoSlab.className} hidden aria-hidden />
-      <Script id="faq-schema" type="application/ld+json">
-        {JSON.stringify(faqSchema)}
-      </Script>
-      <Script id="service-schema" type="application/ld+json">
-        {JSON.stringify(serviceSchema)}
-      </Script>
+      <JsonLd data={faqSchema} />
+      <JsonLd data={serviceSchema} />
 
       <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
         <SoftBackground />

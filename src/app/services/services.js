@@ -1,12 +1,13 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
+import JsonLd from "@/components/JsonLd";
+import { ORG_REF } from "@/lib/siteEntity";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import SoftBackground from "@/components/SoftBackground";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Script from "next/script";
 import { robotoSlab, serif } from "@/lib/fonts";
 
 const E = [0.16, 1, 0.3, 1];
@@ -99,15 +100,28 @@ const safetyItems = [
 ];
 
 export default function Services() {
-  const faqSchema = {
+  const serviceSchema = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: services.map((service) => ({
-      "@type": "Question",
-      name: service.title,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `${service.body} What we work on: ${service.workOn.join(", ")}. When to hire us: ${service.when}`,
+    "@type": "ItemList",
+    name: "Radical Thinking services",
+    itemListElement: services.map((service, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: `${service.eyebrow}: ${service.title}`,
+        serviceType: service.title,
+        description: `${service.body} When to hire us: ${service.when}`,
+        provider: ORG_REF,
+        areaServed: ["AE", "Global"],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: `${service.title} work`,
+          itemListElement: service.workOn.map((name) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name },
+          })),
+        },
       },
     })),
   };
@@ -116,9 +130,7 @@ export default function Services() {
     <main className="relative flex flex-col w-full min-h-screen overflow-x-clip">
       <span className={robotoSlab.className} hidden aria-hidden />
 
-      <Script id="faq-schema" type="application/ld+json">
-        {JSON.stringify(faqSchema)}
-      </Script>
+      <JsonLd data={serviceSchema} />
 
       <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
         <SoftBackground />

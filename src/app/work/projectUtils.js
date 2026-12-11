@@ -86,6 +86,12 @@ export function buildWorkProjectMetadata(project) {
           ]
         : undefined,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | Radical Thinking`,
+      description: project.description,
+      images: imageUrl ? [imageUrl] : undefined,
+    },
   };
 }
 
@@ -97,14 +103,11 @@ export function buildWorkProjectJsonLd(project) {
     "@type": "CreativeWork",
     name: project.title,
     description: project.description,
-    author: {
-      "@type": "Organization",
-      name: "Radical Thinking",
-      url: BASE_URL,
-    },
+    creator: { "@id": `${BASE_URL}/#organization` },
+    url: `${BASE_URL}/work/${project.slug}`,
     ...(image ? { image } : {}),
     ...(project.live
-      ? { url: project.live.startsWith("http") ? project.live : `https://${project.live}` }
-      : { url: `${BASE_URL}/work/${project.slug}` }),
+      ? { sameAs: project.live.startsWith("http") ? project.live : `https://${project.live}` }
+      : {}),
   };
 }

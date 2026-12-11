@@ -1,17 +1,20 @@
+import JsonLd from "@/components/JsonLd";
+import { ORG_REF } from "@/lib/siteEntity";
 import About from "./about";
-import Script from "next/script";
+
+const TITLE = "About Radical Thinking | Dubai AI Studio Since 2009";
+const DESCRIPTION =
+  "Founded in 2009 by Stephan van Wijk, Radical Thinking is a Dubai strategy, experience and AI studio. Licensed in Dubai since 2014 (DET 714580).";
 
 export const metadata = {
-  title: "About | Radical Thinking",
-  description:
-    "Radical Thinking is a UAE-based partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk. 20+ years of senior digital work.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "https://radical-thinking.net/about",
   },
   openGraph: {
-    title: "About | Radical Thinking",
-    description:
-      "A UAE-based partner for organisations working on bold ideas. 20+ years of senior digital work across the region.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://radical-thinking.net/about",
     siteName: "Radical Thinking",
     images: [
@@ -25,9 +28,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "About | Radical Thinking",
-    description:
-      "Radical Thinking. A partner for organisations working on bold ideas. Founded 2009. Based in Dubai, UAE.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["https://radical-thinking.net/Images/OG/OG-About.webp"],
   },
 };
@@ -37,31 +39,15 @@ export default function AboutPage() {
     <>
       <About />
 
-      <Script id="ld-json-about" type="application/ld+json">
-        {JSON.stringify({
+      <JsonLd data={{
           "@context": "https://schema.org",
           "@type": "AboutPage",
-          mainEntity: {
-            "@type": "Organization",
-            name: "Radical Thinking",
-            description:
-              "A UAE-based partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk. 20+ years of senior digital work.",
-            foundingLocation: "Dubai, UAE",
-            founder: {
-              "@type": "Person",
-              name: "Stephan van Wijk",
-              jobTitle: "Founder",
-              image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
-              url: "https://radical-thinking.net/about",
-              sameAs: ["https://www.linkedin.com/in/stephanvanwijk"],
-            },
-            url: "https://radical-thinking.net",
-          },
-        })}
-      </Script>
+          url: "https://radical-thinking.net/about",
+          name: TITLE,
+          mainEntity: ORG_REF,
+        }} />
 
-      <Script id="ld-json-faq-about" type="application/ld+json">
-        {JSON.stringify({
+      <JsonLd data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: [
@@ -70,7 +56,7 @@ export default function AboutPage() {
               name: "When was Radical Thinking founded?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Radical Thinking was founded in 2009 in Dubai, UAE.",
+                text: "Radical Thinking was founded in 2009 by Stephan van Wijk. It has been licensed in Dubai as Radical Thinking Web Design L.L.C (DET Commercial Licence 714580) since 2014.",
               },
             },
             {
@@ -86,7 +72,7 @@ export default function AboutPage() {
               name: "Where is Radical Thinking based?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Radical Thinking is based in the UAE and works with clients globally.",
+                text: "Radical Thinking is based in Dubai, United Arab Emirates, and works with clients globally.",
               },
             },
             {
@@ -94,7 +80,7 @@ export default function AboutPage() {
               name: "What does Radical Thinking do?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Radical Thinking is a partner for organisations working on bold ideas. It helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.",
+                text: "Radical Thinking is a strategy, experience and AI studio. It helps organisations define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.",
               },
             },
             {
@@ -106,8 +92,7 @@ export default function AboutPage() {
               },
             },
           ],
-        })}
-      </Script>
+        }} />
     </>
   );
 }

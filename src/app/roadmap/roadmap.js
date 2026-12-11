@@ -1,13 +1,13 @@
 // src/app/roadmap/roadmap.js
 "use client";
 
+import JsonLd from "@/components/JsonLd";
 import React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SoftBackground from "@/components/SoftBackground";
-import Script from "next/script";
 
 const E = [0.16, 1, 0.3, 1];
 const VP = { once: true, margin: "0px 0px -80px 0px" };
@@ -102,9 +102,7 @@ const steps = [
 export default function RoadmapClient() {
   return (
     <section className="relative w-full min-h-screen flex flex-col overflow-x-hidden">
-      <Script id="faq-schema-roadmap" type="application/ld+json">
-        {JSON.stringify(faqSchema)}
-      </Script>
+      <JsonLd data={faqSchema} />
 
       <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
         <SoftBackground />

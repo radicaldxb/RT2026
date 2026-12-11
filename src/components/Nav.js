@@ -94,10 +94,11 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           {!isChatPage && (
             <Link
-              href="/#agent"
-              className="hidden md:inline-flex items-center gap-2 bg-black text-white px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-80 transition-opacity"
+              href="/chat?ref=nav&source=nav"
+              className="inline-flex items-center gap-2 bg-black text-white px-4 py-2.5 md:px-5 rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-80 transition-opacity"
             >
-              Start a conversation
+              <span className="md:hidden">Chat</span>
+              <span className="hidden md:inline">Start a conversation</span>
               <span className="w-1.5 h-1.5 rounded-full bg-white" />
             </Link>
           )}

@@ -1,5 +1,6 @@
+import JsonLd from "@/components/JsonLd";
+import { FOUNDER_REF, ORG_REF } from "@/lib/siteEntity";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import { articles } from "@/app/insights/articles";
 import InsightArticleLayout from "../InsightArticleLayout";
 
@@ -18,20 +19,19 @@ export async function generateMetadata({ params }) {
 
   const pageUrl = `${baseUrl}/insights/${article.slug}`;
 
+  const title = article.seoTitle || `${article.title} | Radical Thinking Insights`;
+  const description = article.seoDescription || article.description;
+
   return {
-    title: `${article.title} | Radical Thinking Insights`,
-    description: article.description,
-    robots: {
-      index: true,
-      follow: true,
-    },
+    title,
+    description,
     alternates: {
       canonical: pageUrl,
     },
     openGraph: {
       type: "article",
       title: article.title,
-      description: article.description,
+      description,
       url: pageUrl,
       siteName: "Radical Thinking",
       publishedTime: article.publishedDate,
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }) {
     twitter: {
       card: "summary_large_image",
       title: article.title,
-      description: article.description,
+      description,
       images: [imageUrl],
     },
   };
@@ -97,21 +97,11 @@ export default async function InsightArticlePage({ params }) {
     description: article.description,
     image: imageUrl,
     datePublished: article.publishedDate,
-    dateModified: article.publishedDate,
-    author: {
-      "@type": "Person",
-      name: article.author,
-      url: "https://radical-thinking.net/about",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Radical Thinking",
-      url: "https://radical-thinking.net",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://radical-thinking.net/logos/RT-Logo-New.svg",
-      },
-    },
+    dateModified: article.updatedDate || article.publishedDate,
+    author: article.author === "Stephan van Wijk"
+      ? FOUNDER_REF
+      : { "@type": "Person", name: article.author, url: "https://radical-thinking.net/about" },
+    publisher: ORG_REF,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": pageUrl,
@@ -121,9 +111,7 @@ export default async function InsightArticlePage({ params }) {
 
   return (
     <>
-      <Script id={`ld-json-insight-${slug}`} type="application/ld+json">
-        {JSON.stringify(jsonLd)}
-      </Script>
+      <JsonLd data={jsonLd} />
       <InsightArticleLayout article={article} relatedArticles={relatedArticles} />
     </>
   );

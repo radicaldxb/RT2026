@@ -2,19 +2,16 @@ import { articles } from "@/app/insights/articles";
 import InsightsList from "./InsightsList";
 
 export const metadata = {
-  title: "Insights | Radical Thinking",
+  title: "Insights on AI, Strategy & Experience | Radical Thinking",
   description:
-    "Articles and insights on AI, technology, and strategy from Radical Thinking.",
-  robots: {
-    index: true,
-    follow: true,
-  },
+    "Essays by Stephan van Wijk on AI adoption, strategy and why most AI rollouts fail. Practical thinking from a Dubai strategy, experience and AI studio.",
   alternates: {
     canonical: "https://radical-thinking.net/insights",
   },
   openGraph: {
-    title: "Insights | Radical Thinking",
-    description: "Articles and insights on AI, technology, and strategy.",
+    title: "Insights on AI, Strategy & Experience | Radical Thinking",
+    description:
+      "Essays by Stephan van Wijk on AI adoption, strategy and why most AI rollouts fail. Practical thinking from a Dubai strategy, experience and AI studio.",
     url: "https://radical-thinking.net/insights",
     siteName: "Radical Thinking",
     images: [
@@ -25,6 +22,13 @@ export const metadata = {
         alt: "Radical Thinking Insights",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Insights on AI, Strategy & Experience | Radical Thinking",
+    description:
+      "Essays by Stephan van Wijk on AI adoption, strategy and why most AI rollouts fail. Practical thinking from a Dubai strategy, experience and AI studio.",
+    images: ["https://radical-thinking.net/Images/OG/OG-Insights.webp"],
   },
 };
 

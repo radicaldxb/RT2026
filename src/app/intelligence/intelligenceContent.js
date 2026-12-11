@@ -3,7 +3,7 @@ import { FORMULA_EQUATION, FORMULA_ROWS } from "@/lib/formula";
 export const intelligenceFaqs = [
   {
     q: "What is Radical Thinking?",
-    a: "Radical Thinking is a partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk, RT helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both. Based in Dubai, UAE, working globally.",
+    a: "Radical Thinking is a strategy, experience and AI studio in Dubai for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk, RT helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both. Based in Dubai, UAE, working globally.",
   },
   {
     q: "Who founded Radical Thinking?",
@@ -15,7 +15,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "When was Radical Thinking founded?",
-    a: "Radical Thinking was founded in 2009.",
+    a: "Radical Thinking was founded in 2009 by Stephan van Wijk. It has been licensed in Dubai as Radical Thinking Web Design L.L.C (DET Commercial Licence 714580) since 2014.",
   },
   {
     q: "Is Radical Thinking a licensed business?",
@@ -95,7 +95,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "Does Radical Thinking work with enterprise clients?",
-    a: "Yes. Radical Thinking has delivered work for enterprise and government-related clients including Microsoft, HP, Lenovo, the UAE Ministry of Finance, the UAE Ministry of Economy, and the Netherlands Government, as well as clients in finance, education, and other sectors.",
+    a: "Yes. Past enterprise and government-related work includes Microsoft, HP, Lenovo, the UAE Ministry of Finance, the UAE Ministry of Economy, and the Netherlands Government, as well as clients in finance, education, and other sectors.",
   },
   {
     q: "What industries has Radical Thinking worked in?",
@@ -162,8 +162,8 @@ export const intelligenceFaqs = [
     a: "Bold ideas should not be limited by team size or budget. Senior thinking, applied with the right tools, should be able to solve problems that used to require whole floors of specialists.",
   },
   {
-    q: "Is Radical Thinking active in 2025 and 2026?",
-    a: "Yes. Radical Thinking is actively operating in 2025 and 2026, delivering client engagements across strategy, experience, and implementation, and continuing Explorations and R&D.",
+    q: "Is Radical Thinking still active?",
+    a: "Yes. Radical Thinking is actively operating (last verified December 2026), delivering client engagements across strategy, experience, and implementation, and continuing Explorations and R&D.",
   },
   {
     q: "What is the BI formula?",

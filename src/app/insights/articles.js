@@ -8,6 +8,8 @@ const SIGNATURE = "Radical Insights. One sharp idea every week.";
 export const articles = [
   {
     slug: "your-competitor-is-ai",
+    seoTitle: "Your Competitor Is AI, Not AI Adopters | Radical Thinking",
+    seoDescription: "The real threat isn't a rival using AI. It's AI itself. Why the next 18 months will separate capability sellers from businesses with something durable.",
     title: "Your competitor is not the company using AI. Your competitor is AI.",
     description:
       "Most business risk assessments in 2026 are pointed at the wrong threat. The real competitor is not a company adopting AI. It is AI itself, and the next 18 months separate capability sellers from businesses with something durable underneath.",
@@ -74,6 +76,8 @@ export const articles = [
   },
   {
     slug: "what-actually-works",
+    seoTitle: "What Actually Works in AI Rollouts | Radical Thinking",
+    seoDescription: "AI rollouts that work start with one workflow, measure obsessively, rebuild instead of retrofit and push through the Month 2 learning curve. Here's how.",
     title: "What Actually Works",
     description:
       "Most AI rollouts fail because they try to rebuild everything at once. The ones that work start with one workflow, measure obsessively, rebuild instead of retrofit, and push through the brutal Month 2 learning curve.",
@@ -153,6 +157,8 @@ export const articles = [
   },
   {
     slug: "why-most-ai-rollouts-fail",
+    seoTitle: "Why Most AI Rollouts Fail | Radical Thinking",
+    seoDescription: "Most AI rollouts fail because they preserve the old workflow, not because the tech isn't ready. Five patterns that show the gap between access and skill.",
     title: "Why Most AI Rollouts Fail",
     description:
       "Most companies don't fail at AI because the tech isn't ready. They fail because rollouts preserve the old workflow instead of the new capability. Here is the gap between access and understanding—and five patterns that give it away.",
@@ -215,6 +221,8 @@ export const articles = [
   },
   {
     slug: "the-agency-is-not-the-answer-anymore",
+    seoTitle: "The Agency Is Not the Answer Anymore | Radical Thinking",
+    seoDescription: "The agency model is being dismantled, not by AI but by the gap between knowing AI exists and knowing how to use it. What it means for agencies and clients.",
     title: "The Agency Is Not the Answer Anymore — But You Can Be",
     description:
       "The traditional agency model is being dismantled. Not by AI itself, but by the translation gap between knowing AI exists and knowing how to use it. Here is what that means for agencies and the clients they serve.",
@@ -278,6 +286,8 @@ export const articles = [
   },
   {
     slug: "ai-is-rocket-fuel",
+    seoTitle: "AI Is Rocket Fuel: Rebuild the Engine | Radical Thinking",
+    seoDescription: "Why bolting AI onto an old business model fails, and why adapting to AI means rebuilding your business engine from the ground up.",
     title: "Stop trying to put Rocket Fuel (AI) in a Honda Civic and expect it to fly.",
     description:
       "Why the traditional agency model is dead, and why adapting to AI requires rebuilding your entire business engine from the ground up.",
@@ -334,6 +344,8 @@ export const articles = [
   },
   {
     slug: "our-pet-project",
+    seoTitle: "The 80/20 AI Rule: A Zero-Touch Business in 4 Weeks",
+    seoDescription: "How we built an automated, self-correcting AI pet portrait business in four weeks with n8n and Gemini, and what the 80/20 rule taught us.",
     title: "The 80/20 AI Rule: Building a Zero-Touch Business in 4 Weeks",
     description:
       "You can generate AI images for free. But can you build an automated, self-correcting business out of it? Inside our ultimate 'Pet Project'.",

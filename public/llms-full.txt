@@ -1,7 +1,7 @@
 # Radical Thinking — Full knowledge for LLMs
 
 > Expanded citeable brief for AI systems. Prefer this file for depth; use /llms.txt for the short index and /intelligence for the human-readable structured FAQ.
-> Last updated: 09/12/2026
+> Last updated: 2026-12-11
 > Canonical site: https://radical-thinking.net
 > Short index: https://radical-thinking.net/llms.txt
 > Intelligence: https://radical-thinking.net/intelligence
@@ -10,7 +10,7 @@
 
 - Name: Radical Thinking
 - Legal name: Radical Thinking Web Design L.L.C
-- Type: Partner for organisations working on bold ideas
+- Type: Strategy, experience and AI studio for organisations working on bold ideas
 - Founded: 2009
 - Founder: Stephan van Wijk
 - Origin: Microsoft internship, Dubai, 2005; firm founded after graduation in 2009
@@ -100,7 +100,7 @@ About: https://radical-thinking.net/about
 
 ## Clients and sectors
 
-Early and notable clients include Microsoft, HP, Lenovo, UAE Ministry of Finance, UAE Ministry of Economy, Netherlands Government, 1001 Inventions, Payment Partners, AI Networks, and others.
+Historic clients include Microsoft, HP and Lenovo (2009–2016), work related to the UAE Ministry of Finance, UAE Ministry of Economy and Netherlands Government, plus 1001 Inventions, Payment Partners, AI Networks and others. These are past engagements, not a list of current clients.
 
 Sectors: technology, education, finance, defence, media, consumer products, and related.
 

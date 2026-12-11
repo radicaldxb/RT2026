@@ -1,16 +1,18 @@
 import Services from "./services";
 
+const TITLE = "Strategy, Experience & AI Services | Radical Thinking";
+const DESCRIPTION =
+  "Creative strategy and positioning, experience design, and technology and AI implementation from one senior Dubai studio. See what we do and when.";
+
 export const metadata = {
-  title: "Services | Radical Thinking",
-  description:
-    "Radical Thinking helps organisations turn bold ideas into results. Three services aligned to the formula: Ideas and Positioning, Experience and Design, Implementation and Technology.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "https://radical-thinking.net/services",
   },
   openGraph: {
-    title: "Services | Radical Thinking",
-    description:
-      "Three services aligned to the formula: Ideas and Positioning, Experience and Design, Implementation and Technology.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://radical-thinking.net/services",
     siteName: "Radical Thinking",
     images: [
@@ -24,9 +26,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Services | Radical Thinking",
-    description:
-      "Radical Thinking services. Ideas and Positioning, Experience and Design, Implementation and Technology.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["https://radical-thinking.net/Images/OG/OG-Services.webp"],
   },
 };

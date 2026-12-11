@@ -16,7 +16,7 @@ const KEY_FACTS = [
   { label: "Founder", value: "Stephan van Wijk" },
   { label: "Location", value: "Dubai, United Arab Emirates. Working globally." },
   {
-    label: "Selected clients",
+    label: "Clients over the years",
     value:
       "Microsoft, HP, Lenovo, UAE Ministry of Finance, UAE Ministry of Economy, Netherlands Government, 1001 Inventions, Payment Partners, AI Networks, and others.",
   },
@@ -218,7 +218,7 @@ export default function About() {
                 <div
                   key={fact.label}
                   className={
-                    fact.label === "Selected clients" || fact.label === "Services"
+                    fact.label === "Clients over the years" || fact.label === "Services"
                       ? "sm:col-span-2"
                       : undefined
                   }

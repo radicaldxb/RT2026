@@ -1,36 +1,15 @@
 export default function robots() {
   const baseUrl = "https://radical-thinking.net";
 
+  // Noindexed pages (/landing, /profile, /unsubscribe) stay crawlable so their noindex tag is seen.
   return {
     rules: [
       {
         userAgent: "*",
-        allow: [
-          "/",
-          "/how-we-work",
-          "/services",
-          "/work",
-          "/work/",
-          "/about",
-          "/insights",
-          "/insights/",
-          "/intelligence",
-          "/chat",
-          "/llms.txt",
-          "/llms-full.txt",
-        ],
-        disallow: [
-          "/api/",
-          "/brief/",
-          "/landing",
-          "/profile",
-          "/unsubscribe",
-          "/roadmap",
-          "/ops",
-        ],
+        allow: "/",
+        disallow: ["/api/", "/brief/", "/ops"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
   };
 }

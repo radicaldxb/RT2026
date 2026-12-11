@@ -56,7 +56,14 @@ export default function Footer() {
         <hr className="border-t border-black my-6" />
 
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={!isChat ? { opacity: 1, y: 0 } : undefined} animate={isChat ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.6, delay: 0.6 }} className="flex justify-between items-center text-sm md:text-base">
-          <p className="text-black">RADICAL THINKING © 2026</p>
+          <div className="text-black">
+            <p>RADICAL THINKING © 2026</p>
+            <p className="mt-1 text-xs text-gray-600 leading-relaxed">
+              Radical Thinking Web Design L.L.C · DET Licence 714580 · Dubai, UAE ·{" "}
+              <a href="mailto:hello@radical-thinking.net" className="underline underline-offset-2">hello@radical-thinking.net</a> ·{" "}
+              <a href="https://www.linkedin.com/company/radicalthinking" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">LinkedIn</a>
+            </p>
+          </div>
           <div className="flex justify-center">
             <Link href="/" className="cursor-pointer">
               <Image src="/logos/RT-Logo-New.svg" alt="RT Logo" width={40} height={40} className="w-10 h-10" />

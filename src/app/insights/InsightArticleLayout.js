@@ -60,8 +60,13 @@ export default function InsightArticleLayout({ article, relatedArticles = [] }) 
                 {article.description}
               </p>
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#8a8780] mt-4">
-                {article.readTime} · {formatDateDDMMYYYY(article.publishedDate)}
-                {article.author ? ` · ${article.author}` : ""}
+                {article.readTime} · <time dateTime={article.publishedDate}>{formatDateDDMMYYYY(article.publishedDate)}</time>
+                {article.author ? (
+                  <>
+                    {" · "}
+                    <Link href="/about" rel="author" className="hover:text-black transition-colors">{article.author}</Link>
+                  </>
+                ) : null}
               </p>
               {(article.tags || []).length > 0 ? (
                 <div className="flex flex-wrap gap-2 mt-5">
@@ -89,7 +94,7 @@ export default function InsightArticleLayout({ article, relatedArticles = [] }) 
             >
               <Image
                 src={article.image}
-                alt=""
+                alt={article.title}
                 fill
                 className={`object-cover ${article.imageFrame?.objectPosition || ""}`}
                 sizes="(max-width: 768px) 100vw, 768px"

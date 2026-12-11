@@ -2,31 +2,35 @@
 import "./globals.css";
 import Script from "next/script";
 import { roboto, robotoSlab } from "@/lib/fonts";
+import JsonLd from "@/components/JsonLd";
 import LegacyServiceWorkerCleanup from "@/components/LegacyServiceWorkerCleanup";
 import VisitTracker from "@/components/VisitTracker";
 import MotionProvider from "@/components/MotionProvider";
+import { ENTITY_SUMMARY, FOUNDER_ID, FOUNDER_REF, ORG_ID, ORG_REF, SITE_URL, WEBSITE_ID } from "@/lib/siteEntity";
 
 const GTM_ID = "GTM-W67J42";
 
+const SITE_TITLE = "Radical Thinking | Strategy, Experience & AI Studio, Dubai";
+const SITE_DESCRIPTION =
+  "Dubai strategy, experience and AI studio, founded 2009. We turn bold ideas into business impact: Creative + Experience × Technology². Start a conversation.";
+
 export const metadata = {
-  title: "Radical Thinking | Creative + Experience × Technology²",
-  description:
-    "Dubai-based partner for organisations working on bold ideas. Creative finds what is worth building, experience makes it land, technology and AI amplify both.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   authors: [{ name: "Radical Thinking" }, { name: "Stephan van Wijk" }],
   creator: "Radical Thinking",
   publisher: "Radical Thinking",
-  metadataBase: new URL("https://radical-thinking.net"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     type: "website",
-    url: "https://radical-thinking.net",
-    title: "Radical Thinking | Creative + Experience × Technology²",
-    description:
-      "Dubai-based partner for organisations working on bold ideas. Creative, experience, technology, and AI in the right ratio.",
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     siteName: "Radical Thinking",
     locale: "en_AE",
     images: [
       {
-        url: "https://radical-thinking.net/Images/OG/OG-Homepage.webp",
+        url: `${SITE_URL}/Images/OG/OG-Homepage.webp`,
         width: 1200,
         height: 630,
         alt: "Radical Thinking — Creative + Experience × Technology²",
@@ -35,22 +39,91 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Radical Thinking | Creative + Experience × Technology²",
-    description:
-      "Dubai-based partner for bold ideas. Creative, experience, technology, and AI in the right ratio.",
-    images: ["https://radical-thinking.net/Images/OG/OG-Homepage.webp"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [`${SITE_URL}/Images/OG/OG-Homepage.webp`],
   },
   icons: {
     icon: "/favicon-light.svg",
     apple: "/favicon-light.svg",
   },
-  alternates: {
-    canonical: "https://radical-thinking.net",
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: "Radical Thinking",
+  legalName: "Radical Thinking Web Design L.L.C",
+  url: SITE_URL,
+  logo: `${SITE_URL}/icons/icon-512.png`,
+  image: `${SITE_URL}/Images/OG/OG-Homepage.webp`,
+  description: `${ENTITY_SUMMARY} We help organisations close the gap between bold ideas and real business impact, guided by BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²).`,
+  slogan: "Bold Ideas = Creative + Experience × Technology²",
+  foundingDate: "2009",
+  foundingLocation: { "@type": "Place", name: "Dubai, United Arab Emirates" },
+  founder: FOUNDER_REF,
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "Dubai DET Commercial Licence",
+    value: "714580",
   },
-  robots: {
-    index: true,
-    follow: true,
+  email: "hello@radical-thinking.net",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
   },
+  areaServed: ["AE", "Global"],
+  knowsAbout: [
+    "Creative strategy and positioning",
+    "Experience design",
+    "AI and technology implementation",
+    "AI adoption strategy",
+    "BI = C + Ex × T²",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: "hello@radical-thinking.net",
+    url: `${SITE_URL}/chat`,
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/radicalthinking",
+    "https://www.instagram.com/radicalthinking",
+  ],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  name: "Radical Thinking",
+  url: SITE_URL,
+  description: ENTITY_SUMMARY,
+  publisher: ORG_REF,
+  inLanguage: "en",
+};
+
+const founderSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": FOUNDER_ID,
+  name: "Stephan van Wijk",
+  jobTitle: "Founder",
+  description:
+    "Founder of Radical Thinking. Built relationships in Dubai from a Microsoft internship in 2005, founded the firm in 2009, and leads strategy across creative, experience, and technology.",
+  image: `${SITE_URL}/Images/Stephanvanwijk.webp`,
+  worksFor: ORG_REF,
+  homeLocation: { "@type": "Place", name: "Dubai, United Arab Emirates" },
+  knowsAbout: [
+    "Creative strategy",
+    "Experience design",
+    "AI and technology implementation",
+    "BI = C + Ex × T²",
+  ],
+  url: `${SITE_URL}/about`,
+  sameAs: ["https://www.linkedin.com/in/stephanvanwijk"],
 };
 
 export default function RootLayout({ children }) {
@@ -90,151 +163,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <VisitTracker />
         <MotionProvider>{children}</MotionProvider>
 
-        {/*  Global Structured Data (Organization + hasPart pages) */}
-        <Script id="ld-json-org" type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": ["Organization", "ProfessionalService"],
-            name: "Radical Thinking",
-            legalName: "Radical Thinking Web Design L.L.C",
-            url: "https://radical-thinking.net",
-            logo: "https://radical-thinking.net/logos/RT-Logo-New.svg",
-            foundingDate: "2009",
-            email: "hello@radical-thinking.net",
-            founder: {
-              "@type": "Person",
-              name: "Stephan van Wijk",
-              jobTitle: "Founder",
-              image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
-              url: "https://radical-thinking.net/about",
-              sameAs: ["https://www.linkedin.com/in/stephanvanwijk"],
-            },
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Dubai",
-              addressCountry: "AE",
-            },
-            areaServed: ["AE", "Global"],
-            knowsAbout: [
-              "Bold Ideas",
-              "Creative strategy",
-              "Experience design",
-              "AI and technology implementation",
-              "BI = C + Ex × T²",
-            ],
-            description:
-              "A Dubai-based partner for organisations working on bold ideas, guided by BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²).",
-            contactPoint: {
-              "@type": "ContactPoint",
-              contactType: "customer support",
-              email: "hello@radical-thinking.net",
-              url: "https://radical-thinking.net/chat",
-            },
-            sameAs: [
-              "https://www.linkedin.com/company/radicalthinking",
-              "https://www.instagram.com/radicalthinking",
-            ],
-            mainEntityOfPage: {
-              "@type": "WebPage",
-              "@id": "https://radical-thinking.net",
-            },
-            hasPart: [
-              {
-                "@type": "WebPage",
-                name: "Start a conversation",
-                url: "https://radical-thinking.net/chat",
-                description:
-                  "Ask anything. The Radical Thinking assistant knows the work, the story, and the thinking.",
-              },
-              {
-                "@type": "WebPage",
-                name: "About",
-                url: "https://radical-thinking.net/about",
-                description:
-                  "Radical Thinking is a Dubai-based partner for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk.",
-              },
-              {
-                "@type": "WebPage",
-                name: "Services",
-                url: "https://radical-thinking.net/services",
-                description:
-                  "Ideas and Positioning, Experience and Design, and Implementation and Technology. Services aligned to the formula.",
-              },
-              {
-                "@type": "WebPage",
-                name: "How We Work",
-                url: "https://radical-thinking.net/how-we-work",
-                description:
-                  "How Radical Thinking works: The Pulse finds where you are, The Bridge closes the gap, The Navigator keeps the direction true.",
-              },
-              {
-                "@type": "WebPage",
-                name: "Work",
-                url: "https://radical-thinking.net/work",
-                description:
-                  "Client engagements and self-initiated experiments across strategy, experience, and implementation.",
-              },
-              {
-                "@type": "WebPage",
-                name: "Radical Insights",
-                url: "https://radical-thinking.net/insights",
-                description:
-                  "Articles and insights on AI, technology, and strategy from Radical Thinking.",
-              },
-              {
-                "@type": "WebPage",
-                name: "Intelligence",
-                url: "https://radical-thinking.net/intelligence",
-                description:
-                  "Structured FAQ and entity knowledge about Radical Thinking for humans and AI systems.",
-              },
-              {
-                "@type": "WebPage",
-                name: "Privacy Policy",
-                url: "https://radical-thinking.net/privacy-policy",
-                description:
-                  "How we collect, use, and protect your data when you interact with our website and AI assistant.",
-              },
-              {
-                "@type": "WebPage",
-                name: "Terms of Use",
-                url: "https://radical-thinking.net/terms-of-use",
-                description:
-                  "Official terms governing your access to and use of the Radical Thinking website, AI assistant, and other services.",
-              },
-            ],
-          })}
-        </Script>
-
-        <Script id="ld-json-person" type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Stephan van Wijk",
-            jobTitle: "Founder",
-            description:
-              "Founder of Radical Thinking. Built relationships in Dubai from a Microsoft internship in 2005, founded the firm in 2009, and leads strategy across creative, experience, and technology.",
-            image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
-            worksFor: {
-              "@type": "Organization",
-              name: "Radical Thinking",
-              url: "https://radical-thinking.net",
-            },
-            homeLocation: {
-              "@type": "Place",
-              name: "Dubai, United Arab Emirates",
-            },
-            knowsAbout: [
-              "Bold Ideas",
-              "Creative strategy",
-              "Experience design",
-              "AI and technology implementation",
-              "BI = C + Ex × T²",
-            ],
-            url: "https://radical-thinking.net/about",
-            sameAs: ["https://www.linkedin.com/in/stephanvanwijk"],
-          })}
-        </Script>
+        <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
+        <JsonLd data={founderSchema} />
       </body>
     </html>
   );

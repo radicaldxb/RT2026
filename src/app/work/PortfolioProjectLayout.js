@@ -35,9 +35,9 @@ function StoryBlock({ section, body, index, showWhenEmpty = false }) {
         {section.num}
       </p>
       <div className="pt-0.5 md:pt-1">
-        <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-3">
+        <h2 className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-3">
           {section.eyebrow}
-        </p>
+        </h2>
         <p
           className={`text-sm md:text-base leading-relaxed${isPending ? " text-[#8a8780] italic" : " text-gray-600"}`}
         >

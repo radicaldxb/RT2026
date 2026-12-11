@@ -1,16 +1,17 @@
-import Script from "next/script";
+import JsonLd from "@/components/JsonLd";
+import { ORG_REF } from "@/lib/siteEntity";
 import Intelligence from "./intelligence";
 import { intelligenceFaqs } from "./intelligenceContent";
 
 export const metadata = {
-  title: "Intelligence | Radical Thinking",
+  title: "Radical Thinking Facts & FAQ | Intelligence Brief",
   description:
-    "Structured knowledge about Radical Thinking. A partner for organisations working on bold ideas. Entity, formula, services, methodology, and FAQ for humans and AI systems.",
+    "Verified facts about Radical Thinking: founded 2009, Dubai DET licence 714580, founder Stephan van Wijk, services, engagements and 40+ answered questions.",
   alternates: {
     canonical: "https://radical-thinking.net/intelligence",
   },
   openGraph: {
-    title: "Intelligence | Radical Thinking",
+    title: "Radical Thinking Facts & FAQ | Intelligence Brief",
     description:
       "Entity, formula, services, methodology, and Q&A. Structured for humans and AI systems.",
     url: "https://radical-thinking.net/intelligence",
@@ -26,7 +27,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Intelligence | Radical Thinking",
+    title: "Radical Thinking Facts & FAQ | Intelligence Brief",
     description:
       "Entity, formula, services, methodology, and Q&A. Structured for humans and AI systems.",
     images: ["https://radical-thinking.net/Images/OG/OG-Intelligence.webp"],
@@ -48,50 +49,17 @@ const aboutPageSchema = {
   "@type": "AboutPage",
   name: "Radical Thinking Intelligence Brief",
   description:
-    "Structured knowledge about Radical Thinking, a partner for organisations working on bold ideas.",
+    "Verified facts and answered questions about Radical Thinking, a strategy, experience and AI studio in Dubai.",
   url: "https://radical-thinking.net/intelligence",
-  mainEntity: {
-    "@type": ["Organization", "ProfessionalService"],
-    name: "Radical Thinking",
-    legalName: "Radical Thinking Web Design L.L.C",
-    url: "https://radical-thinking.net",
-    foundingDate: "2009",
-    email: "hello@radical-thinking.net",
-    founder: {
-      "@type": "Person",
-      name: "Stephan van Wijk",
-      jobTitle: "Founder",
-      image: "https://radical-thinking.net/Images/Stephanvanwijk.webp",
-      url: "https://radical-thinking.net/about",
-      sameAs: ["https://www.linkedin.com/in/stephanvanwijk"],
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Dubai",
-      addressCountry: "AE",
-    },
-    areaServed: ["AE", "Global"],
-    sameAs: ["https://www.linkedin.com/company/radicalthinking"],
-    knowsAbout: [
-      "Bold Ideas",
-      "Creative strategy",
-      "Experience design",
-      "AI and technology implementation",
-      "BI = C + Ex × T²",
-    ],
-  },
+  mainEntity: ORG_REF,
 };
 
 export default function IntelligencePage() {
   return (
     <>
       <Intelligence />
-      <Script id="ld-json-intelligence-faq" type="application/ld+json">
-        {JSON.stringify(faqSchema)}
-      </Script>
-      <Script id="ld-json-intelligence-about" type="application/ld+json">
-        {JSON.stringify(aboutPageSchema)}
-      </Script>
+      <JsonLd data={faqSchema} />
+      <JsonLd data={aboutPageSchema} />
     </>
   );
 }

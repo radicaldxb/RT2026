@@ -1,5 +1,5 @@
+import JsonLd from "@/components/JsonLd";
 import { notFound } from "next/navigation";
-import Script from "next/script";
 import PortfolioProjectLayout from "../PortfolioProjectLayout";
 import {
   buildWorkProjectJsonLd,
@@ -45,9 +45,7 @@ export default async function WorkProjectPage({ params }) {
         chatRef={slug}
         project={enrichedProject}
       />
-      <Script id={`ld-json-work-${slug}`} type="application/ld+json">
-        {JSON.stringify(buildWorkProjectJsonLd(project))}
-      </Script>
+      <JsonLd data={buildWorkProjectJsonLd(project)} />
     </>
   );
 }

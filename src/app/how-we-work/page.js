@@ -1,16 +1,18 @@
 import HowWeWork from "./how-we-work";
 
+const TITLE = "How We Work: Pulse, Bridge, Navigator | Radical Thinking";
+const DESCRIPTION =
+  "The Pulse (5-10 day diagnostic), The Bridge (30-day fixed-price build) and The Navigator (monthly partnership). How Radical Thinking engages, step by step.";
+
 export const metadata = {
-  title: "How We Work | Radical Thinking",
-  description:
-    "How Radical Thinking works. Three engagement types. The Pulse, The Bridge, and The Navigator. From understanding where you are to keeping your direction true.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "https://radical-thinking.net/how-we-work",
   },
   openGraph: {
-    title: "How We Work | Radical Thinking",
-    description:
-      "Three engagement types. The Pulse, The Bridge, and The Navigator. From understanding where you are to keeping your direction true.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://radical-thinking.net/how-we-work",
     siteName: "Radical Thinking",
     images: [
@@ -24,9 +26,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "How We Work | Radical Thinking",
-    description:
-      "Radical Thinking. How we work with clients: from taking your Pulse to building the Bridge to being your Navigator.",
+    title: TITLE,
+    description: DESCRIPTION,
     images: ["https://radical-thinking.net/Images/OG/OG-Playbook.webp"],
   },
 };
