@@ -17,6 +17,9 @@ export const FUNNEL_STEPS = [
   { id: "session_cap_hit", label: "Hit per-conversation cap" },
   { id: "ip_cap_hit", label: "Hit per-visitor daily cap" },
   { id: "budget_hit", label: "Hit site-wide daily budget" },
+  { id: "gap_scan_run", label: "Gap scan: started" },
+  { id: "gap_scan_done", label: "Gap scan: result shown" },
+  { id: "gap_scan_unreadable", label: "Gap scan: site could not be read" },
 ];
 
 const STEP_IDS = new Set(FUNNEL_STEPS.map((s) => s.id));

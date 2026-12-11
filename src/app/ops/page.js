@@ -5,6 +5,7 @@ import { dailyModelCallLimit, readModelCallsToday } from "@/lib/chatBudget";
 import { getSupabase } from "@/lib/rtbot/conversations";
 import { isOpsAuthorized } from "@/lib/opsAuth";
 import { stripSystemNote } from "@/lib/rtbot/scorer";
+import { readRecentScans } from "@/lib/gapScan/recent";
 
 export const dynamic = "force-dynamic";
 
@@ -64,10 +65,11 @@ const td = "px-3 py-2 align-top border-t border-gray-100";
 export default async function OpsPage() {
   if (!isOpsAuthorized((await headers()).get("authorization"))) notFound();
 
-  const [days, callsToday, recent] = await Promise.all([
+  const [days, callsToday, recent, scans] = await Promise.all([
     readFunnel(30).catch(() => []),
     readModelCallsToday(),
     loadRecentConversations(),
+    readRecentScans(25),
   ]);
 
   const today = days[0]?.counts || {};
@@ -213,6 +215,44 @@ export default async function OpsPage() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold mb-3">Recent gap scans (pilot)</h2>
+          {scans.length === 0 ? (
+            <p className="text-gray-600">No scans yet.</p>
+          ) : (
+            <div className="overflow-x-auto bg-white rounded-lg shadow-sm">
+              <table className="w-full">
+                <thead>
+                  <tr>
+                    <th className={th}>When</th>
+                    <th className={th}>Website</th>
+                    <th className={th}>Intention</th>
+                    <th className={th}>C / Ex / T</th>
+                    <th className={th}>Main gap</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {scans.map((scan, i) => (
+                    <tr key={`${scan.at}-${i}`}>
+                      <td className={`${td} whitespace-nowrap`}>{formatTime(scan.at)}</td>
+                      <td className={`${td} max-w-[14rem] break-all`}>{scan.url}</td>
+                      <td className={`${td} max-w-xs`}>{scan.intent}</td>
+                      <td className={`${td} whitespace-nowrap`}>
+                        {scan.ratings
+                          ? [scan.ratings.creative, scan.ratings.experience, scan.ratings.technology].join(" / ")
+                          : ""}
+                      </td>
+                      <td className={`${td} max-w-md`}>
+                        {scan.error ? <span className="text-red-700">Failed: {scan.error}</span> : scan.headline}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
       </div>
     </main>
