@@ -8,6 +8,138 @@ import SoftBackground from "@/components/SoftBackground";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import ShareButtons from "@/components/ShareButtons";
+import { trackAttrs } from "@/lib/trackAttrs";
+import { FORMULA_STORY, PROJECT_META } from "./projectMeta";
+import { SERVICES } from "@/lib/offer";
+
+const FORMULA_PARTS = [
+  { key: "creative", label: "C · Creative", color: "#1ACDEB" },
+  { key: "experience", label: "Ex · Experience", color: "#E18949" },
+  { key: "technology", label: "T² · Technology", color: "#6B17DA" },
+  { key: "result", label: "BI · Bold idea", color: "#0a0a0a" },
+];
+
+function FormulaStory({ slug }) {
+  const story = FORMULA_STORY[slug];
+  if (!story) return null;
+  const parts = FORMULA_PARTS.filter((part) => story[part.key]);
+  if (parts.length === 0) return null;
+  const services = (PROJECT_META[slug]?.services || [])
+    .map((id) => SERVICES.find((service) => service.id === id))
+    .filter(Boolean);
+
+  return (
+    <section className="mb-10 md:mb-12" aria-labelledby="formula-story-heading">
+      <h2
+        id="formula-story-heading"
+        className="text-[clamp(1.35rem,2.5vw,1.75rem)] font-bold text-black leading-snug mb-2"
+        style={serif}
+      >
+        How the idea came to life
+      </h2>
+      <p className="text-sm text-[#8a8780] mb-6">BI = C + Ex × T²</p>
+      <dl>
+        {parts.map((part, index) => (
+          <div
+            key={part.key}
+            className={`grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 py-5${index > 0 ? " border-t border-[#e8e4dc]/90" : ""}`}
+          >
+            <dt className="text-sm font-semibold" style={{ color: part.color }}>
+              {part.label}
+            </dt>
+            <dd className="text-sm md:text-base text-gray-600 leading-relaxed">{story[part.key]}</dd>
+          </div>
+        ))}
+      </dl>
+      {services.length > 0 ? (
+        <p className="mt-4 text-sm text-gray-600">
+          Related {services.length > 1 ? "services" : "service"}:{" "}
+          {services.map((service, index) => (
+            <span key={service.id}>
+              {index > 0 ? ", " : ""}
+              <Link href={service.href} className="text-black underline underline-offset-4">
+                {service.name}
+              </Link>
+            </span>
+          ))}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+function AgentDetails({ project }) {
+  const process = project.process || [];
+  const limitations = project.limitations || [];
+  if (!process.length && !limitations.length) return null;
+  return (
+    <div className="mb-10 space-y-8">
+      {process.length ? (
+        <section aria-labelledby="process-heading">
+          <h2 id="process-heading" className="text-lg font-bold text-black mb-3" style={serif}>
+            How an enquiry moves
+          </h2>
+          <ol className="list-decimal pl-5 space-y-2 text-sm md:text-base text-gray-600 leading-relaxed">
+            {process.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+          <Link
+            href="/chat?ref=rt-agent-case&source=work"
+            className="mt-5 inline-flex items-center justify-center px-7 py-3 bg-black text-white rounded-full text-xs font-semibold uppercase tracking-widest"
+            {...trackAttrs("agent_start", { project: "rt-agent", entry: "rt-agent-case" })}
+          >
+            Try the RT Agent
+          </Link>
+        </section>
+      ) : null}
+      {limitations.length ? (
+        <section aria-labelledby="limitations-heading">
+          <h2 id="limitations-heading" className="text-lg font-bold text-black mb-3" style={serif}>
+            Known limitations
+          </h2>
+          <ul className="list-disc pl-5 space-y-2 text-sm md:text-base text-gray-600 leading-relaxed">
+            {limitations.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+function RelatedProjects({ slug }) {
+  const groups = {
+    "austability-branding": ["austability-web", "austability-video"],
+    "austability-web": ["austability-branding", "austability-video"],
+    "austability-video": ["austability-branding", "austability-web"],
+  };
+  const labels = {
+    "austability-branding": "Austability identity",
+    "austability-web": "Austability website",
+    "austability-video": "Austability film",
+  };
+  const related = groups[slug];
+  if (!related) return null;
+  return (
+    <p className="mb-10 text-sm text-gray-600">
+      Austability is one client story:{" "}
+      {related.map((item, index) => (
+        <span key={item}>
+          {index > 0 ? " · " : ""}
+          <Link
+            href={`/work/${item}`}
+            className="text-black underline underline-offset-4"
+            {...trackAttrs("case_study_click", { project: item, entry: slug })}
+          >
+            {labels[item]}
+          </Link>
+        </span>
+      ))}
+    </p>
+  );
+}
 
 const E = [0.16, 1, 0.3, 1];
 const VP = { once: true, margin: "0px 0px -100px 0px" };
@@ -95,11 +227,12 @@ export function PortfolioProjectCTA({ projectName, chatRef }) {
         Curious about {projectName}?
       </h2>
       <p className="text-sm text-gray-600 leading-relaxed mb-6 max-w-md mx-auto">
-        Our agent has full access to this case study, technical architecture, and impact metrics.
+        Ask the assistant about this project, or tell us about something similar you want to work on.
       </p>
       <Link
         href={`/chat?ref=${chatRef}&source=portfolio`}
         className="inline-flex items-center justify-center px-8 py-3.5 bg-black text-white rounded-full text-xs font-semibold uppercase tracking-widest hover:opacity-85 transition-opacity"
+        {...trackAttrs("agent_start", { project: chatRef, entry: "case-study" })}
       >
         Start a conversation
       </Link>
@@ -150,7 +283,13 @@ export default function PortfolioProjectLayout({
               ← Back to work
             </Link>
 
-            {eyebrow ? (
+            {PROJECT_META[slug]?.label ? (
+              <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-2">
+                {PROJECT_META[slug].label}
+              </span>
+            ) : null}
+
+            {eyebrow && eyebrow !== PROJECT_META[slug]?.label ? (
               <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-2">
                 {eyebrow}
               </span>
@@ -207,6 +346,10 @@ export default function PortfolioProjectLayout({
               {overview}
             </motion.p>
           ) : null}
+
+          <FormulaStory slug={slug} />
+          <RelatedProjects slug={slug} />
+          <AgentDetails project={projectData} />
 
           <div className="mb-10 md:mb-12">
             {STORY_SECTIONS.map((section, index) => (

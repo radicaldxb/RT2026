@@ -1,8 +1,8 @@
 import Services from "./services";
 
-const TITLE = "Strategy, Experience & AI Services | Radical Thinking";
+const TITLE = "Brand Strategy, Digital Experiences & AI Pilots | Radical Thinking";
 const DESCRIPTION =
-  "Creative strategy and positioning, experience design, and technology and AI implementation from one senior Dubai studio. See what we do and when.";
+  "Brand strategy and identity, websites and digital experiences, and AI pilots and workflow automation from Radical Thinking in Dubai. See typical outputs and related work.";
 
 export const metadata = {
   title: TITLE,

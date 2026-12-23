@@ -1,8 +1,8 @@
 import HowWeWork from "./how-we-work";
 
-const TITLE = "How We Work: Pulse, Bridge, Navigator | Radical Thinking";
+const TITLE = "How we work with you | Radical Thinking";
 const DESCRIPTION =
-  "The Pulse (5-10 day diagnostic), The Bridge (30-day fixed-price build) and The Navigator (monthly partnership). How Radical Thinking engages, step by step.";
+  "Bring us an idea, a business challenge or a ready brief. See how Radical Thinking works with clients on brand, digital products and AI, from advice to delivery.";
 
 export const metadata = {
   title: TITLE,

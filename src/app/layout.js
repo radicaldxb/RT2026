@@ -5,6 +5,7 @@ import { roboto, robotoSlab } from "@/lib/fonts";
 import JsonLd from "@/components/JsonLd";
 import LegacyServiceWorkerCleanup from "@/components/LegacyServiceWorkerCleanup";
 import VisitTracker from "@/components/VisitTracker";
+import ClickTracker from "@/components/ClickTracker";
 import MotionProvider from "@/components/MotionProvider";
 import { ENTITY_SUMMARY, FOUNDER_ID, FOUNDER_REF, ORG_ID, ORG_REF, SITE_URL, WEBSITE_ID } from "@/lib/siteEntity";
 
@@ -12,7 +13,7 @@ const GTM_ID = "GTM-W67J42";
 
 const SITE_TITLE = "Radical Thinking | Strategy, Experience & AI Studio, Dubai";
 const SITE_DESCRIPTION =
-  "Dubai strategy, experience and AI studio, founded 2009. We turn bold ideas into business impact: Creative + Experience × Technology². Start a conversation.";
+  "Radical Thinking helps businesses clarify their brand, build digital experiences and test where AI can improve the way they work. Studio in Dubai, founded 2009. BI = C + Ex × T².";
 
 export const metadata = {
   title: SITE_TITLE,
@@ -155,10 +156,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
             title="Google Tag Manager"
           />
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <span className={robotoSlab.className} hidden aria-hidden />
         <LegacyServiceWorkerCleanup />
         <VisitTracker />
+        <ClickTracker />
         <MotionProvider>{children}</MotionProvider>
 
         <JsonLd data={organizationSchema} />

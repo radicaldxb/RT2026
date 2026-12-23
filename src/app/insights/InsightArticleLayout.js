@@ -10,6 +10,50 @@ import Nav from "@/components/Nav";
 import ShareButtons from "@/components/ShareButtons";
 import InsightMarkdownBody from "./InsightMarkdownBody";
 import InsightStructuredBody from "./InsightStructuredBody";
+import { SERVICES } from "@/lib/offer";
+import { portfolio } from "@/app/work/projects";
+import { trackAttrs } from "@/lib/trackAttrs";
+
+/** Editorial links chosen per article. Articles without an entry show nothing. */
+function ArticleConnections({ article }) {
+  const links = article.explore;
+  if (!links) return null;
+  const service = SERVICES.find((item) => item.id === links.service);
+  const project = portfolio.find((item) => item.slug === links.project);
+  if (!service && !project && !links.formula) return null;
+  return (
+    <section className="mt-10 pt-8 border-t border-[#e8e4dc]/90" aria-labelledby="explore-heading">
+      <h2 id="explore-heading" className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-3">
+        Explore further
+      </h2>
+      {links.formula ? <p className="text-sm text-gray-600 mb-3">Part of the formula explored here: {links.formula}</p> : null}
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {service ? (
+          <li>
+            <Link
+              href={service.href}
+              className="text-black underline underline-offset-4"
+              {...trackAttrs("service_select", { service: service.id, entry: `insight-${article.slug}` })}
+            >
+              {service.name} →
+            </Link>
+          </li>
+        ) : null}
+        {project ? (
+          <li>
+            <Link
+              href={`/work/${project.slug}`}
+              className="text-black underline underline-offset-4"
+              {...trackAttrs("case_study_click", { project: project.slug, entry: `insight-${article.slug}` })}
+            >
+              {project.title} case study →
+            </Link>
+          </li>
+        ) : null}
+      </ul>
+    </section>
+  );
+}
 
 const E = [0.16, 1, 0.3, 1];
 
@@ -117,6 +161,8 @@ export default function InsightArticleLayout({ article, relatedArticles = [] }) 
           )}
 
           <ShareButtons title={article.title} slug={article.slug} />
+
+          <ArticleConnections article={article} />
 
           {Array.isArray(relatedArticles) && relatedArticles.length > 0 ? (
             <motion.section

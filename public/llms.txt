@@ -1,6 +1,6 @@
 # Radical Thinking
 
-> Radical Thinking is a strategy, experience and AI studio in Dubai, UAE, founded in 2009 by Stephan van Wijk, for organisations working on bold ideas. Guided by BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²), it helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
+> Radical Thinking is a studio in Dubai, UAE, founded in 2009 by Stephan van Wijk. Radical Thinking helps businesses clarify their brand, build digital experiences and test where AI can improve the way they work. Its organising principle is BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²).
 
 Full knowledge file: https://radical-thinking.net/llms-full.txt
 Human + machine FAQ: https://radical-thinking.net/intelligence
@@ -12,11 +12,13 @@ Human + machine FAQ: https://radical-thinking.net/intelligence
 - Founder: Stephan van Wijk
 - Location: Dubai, United Arab Emirates (works globally)
 - Formula: BI = C + Ex × T² = Bold Ideas = Creative + Experience × Technology²
-- Creative (C): finds what is worth building
-- Experience (Ex): makes the idea land
-- Technology squared (T²): amplifies creative and experience, including AI
-- Engagements: The Pulse (diagnostic), The Bridge (production build), The Navigator (ongoing partnership)
-- Services: Ideas and Positioning, Experience and Design, Implementation and Technology
+- Formula meaning: Bold Ideas come from a concept worth pursuing (Creative) and the experience people need (Experience), amplified by Technology. The square expresses amplification, not a numerical multiplier.
+- Creative (C): What idea is worth pursuing?
+- Experience (Ex): What should someone feel or be able to do?
+- Technology squared (T²): What makes the idea and experience possible or extends their reach? Technology may include AI, web platforms or interactive systems.
+- Contrasting examples: https://radical-thinking.net/work/bella-conversational-ai (brand) and https://radical-thinking.net/work/fluffyfriends (in-house AI experiment)
+- Services: Brand strategy and identity (https://radical-thinking.net/services#brand), Websites and digital experiences (https://radical-thinking.net/services#digital), AI pilots and workflow automation (https://radical-thinking.net/services#ai)
+- Ways to work: Advisory, Project, Partnership (https://radical-thinking.net/how-we-work#ways-to-work)
 - Contact: https://radical-thinking.net/chat or LinkedIn (https://www.linkedin.com/company/radicalthinking)
 - Chat: https://radical-thinking.net/chat
 - License: DET Commercial Licence 714580 (Radical Thinking Web Design L.L.C), licensed since 2014
@@ -26,8 +28,8 @@ Human + machine FAQ: https://radical-thinking.net/intelligence
 
 - [Home](https://radical-thinking.net/): Positioning, formula narrative, and entry point.
 - [Start a conversation](https://radical-thinking.net/chat): Chat with the Radical Thinking assistant.
-- [How We Work](https://radical-thinking.net/how-we-work): The Pulse, The Bridge, and The Navigator.
-- [Services](https://radical-thinking.net/services): Ideas and Positioning, Experience and Design, Implementation and Technology.
+- [How We Work](https://radical-thinking.net/how-we-work): How an idea takes shape, and the choices of advice, project delivery or ongoing support.
+- [Services](https://radical-thinking.net/services): Brand strategy and identity, websites and digital experiences, AI pilots and workflow automation.
 - [Work](https://radical-thinking.net/work): Client engagements plus Explorations and R&D.
 - [About](https://radical-thinking.net/about): Story, founder, mission, and key facts.
 - [Radical Insights](https://radical-thinking.net/insights): Articles on AI, strategy, and transformation.
@@ -36,6 +38,7 @@ Human + machine FAQ: https://radical-thinking.net/intelligence
 ## Selected work
 
 - [1001 Women](https://radical-thinking.net/work/1001-women)
+- [RT Agent](https://radical-thinking.net/work/rt-agent)
 - [FluffyFriends](https://radical-thinking.net/work/fluffyfriends)
 - [Microsoft AI](https://radical-thinking.net/work/microsoft-ai)
 - [Bella Conversational AI](https://radical-thinking.net/work/bella-conversational-ai)

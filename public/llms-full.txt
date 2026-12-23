@@ -1,7 +1,7 @@
 # Radical Thinking — Full knowledge for LLMs
 
 > Expanded citeable brief for AI systems. Prefer this file for depth; use /llms.txt for the short index and /intelligence for the human-readable structured FAQ.
-> Last updated: 2026-12-11
+> Last updated: 2026-12-22
 > Canonical site: https://radical-thinking.net
 > Short index: https://radical-thinking.net/llms.txt
 > Intelligence: https://radical-thinking.net/intelligence
@@ -10,7 +10,7 @@
 
 - Name: Radical Thinking
 - Legal name: Radical Thinking Web Design L.L.C
-- Type: Strategy, experience and AI studio for organisations working on bold ideas
+- Type: Studio for brand strategy and identity, websites and digital experiences, and AI pilots and workflow automation
 - Founded: 2009
 - Founder: Stephan van Wijk
 - Origin: Microsoft internship, Dubai, 2005; firm founded after graduation in 2009
@@ -25,7 +25,7 @@
 
 ## Positioning
 
-Radical Thinking helps organisations turn bold ideas into real business impact. It is not an AI-first firm. Creative and Experience carry the weight; Technology, including AI, amplifies both.
+Radical Thinking helps businesses clarify their brand, build digital experiences and test where AI can improve the way they work. It is not an AI-first firm. Creative and Experience carry the weight; Technology, including AI, amplifies both.
 
 Mission: Help organisations turn bold ideas into real business impact. Find what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
 
@@ -37,61 +37,60 @@ What makes it different: Lean by design. Clients work with senior operators and 
 
 BI = C + Ex × T² means Bold Ideas = Creative + Experience × Technology².
 
-- Creative (C): finds what is worth building. The human soul of the idea. AI generates volume; humans generate meaning.
-- Experience (Ex): makes the idea land. The feeling left after every interaction.
-- Technology squared (T²): amplifies Creative and Experience, including AI, automation, and production systems.
+- Creative (C): What idea is worth pursuing? Shown as a specific concept or positioning decision.
+- Experience (Ex): What should someone feel or be able to do? Shown as a customer action, interaction or change in perception.
+- Technology squared (T²): What makes the idea and experience possible or extends their reach? Shown as the mechanism and what it enabled. Technology may include AI, web platforms or interactive systems.
+- Bold Ideas (BI): What those choices produced together: the resulting product, service or experience.
 
-Every Radical Thinking engagement applies this formula so bold ideas become real business impact.
+The square expresses amplification. It is not a numerical multiplier.
 
-A bold idea is a business intention worth building — something founders, executives, or leadership held in mind before reality arrived. Most organisations lose value in the gap between that intention and what customers actually experience. Radical Thinking closes that gap.
+Contrasting examples:
+- Bella: positioning and identity for an educational AI assistant. Radical Thinking's work was the brand. https://radical-thinking.net/work/bella-conversational-ai
+- FluffyFriends: a completed in-house experiment in which pet owners could create artwork featuring their own pets, using n8n and Google Gemini. https://radical-thinking.net/work/fluffyfriends
 
 ## Services
 
-Three services aligned to the formula. Each can be delivered as The Pulse, The Bridge, or The Navigator.
-
-### Ideas and Positioning (Creative)
-For organisations with a bold idea that needs to become a real business outcome.
-Typical work: strategic positioning, brand narrative, market entry strategy, product launch strategy, campaign strategy.
-When: new product, capability, or brand that must land; story that has not caught up with what the business now does; AI or another technology changed the offer and narrative must catch up.
 URL: https://radical-thinking.net/services
 
-### Experience and Design (Experience)
-For organisations whose bold idea needs to feel right when people encounter it.
-Typical work: brand identity and design systems, user and customer experience design, product and interface design, content systems and production, motion, video, and immersive experiences.
-When: customer experience has fallen behind brand promise; a launch must be felt, not only understood; touchpoints do not reflect what the business wants to be.
-URL: https://radical-thinking.net/services
+A service is a way into the formula. A project may draw on several elements, and a client can commission just one.
 
-### Implementation and Technology (Technology)
-For organisations that need technology and AI infrastructure to make the bold idea work at scale.
-Typical work: AI implementation and integration, digital platforms and web systems, workflow automation, data and content pipelines, product engineering.
-When: strategy requires working technology; AI capability needs to be productionised; operations need to be reimagined around AI and automation.
-URL: https://radical-thinking.net/services
+### C · Brand strategy and identity
+URL: https://radical-thinking.net/services#brand
+"People still think we do what we did five years ago."
+We work with your leadership team to agree who the business is for, what makes it different and how to explain it. We translate that into a message and identity your team can use across sales materials, campaigns and the website.
+Typical outputs: positioning statement, messaging hierarchy, identity system and usage guide.
+Proof: https://radical-thinking.net/work/austability-branding and https://radical-thinking.net/work/bella-conversational-ai (positioning and identity for an educational AI assistant).
 
-### Capabilities mobilised across engagements
-- AI and automation (agents, LLMs, RAG systems, workflow automation)
-- Digital platforms (web, mobile, e-commerce, integrations)
-- Brand and experience design (identity, UI/UX, motion, AI personas)
-- Content and media (video, podcast, immersive experiences)
+### Ex · Websites and digital experiences
+URL: https://radical-thinking.net/services#digital
+"Customers understand our offer, but getting started is difficult."
+We trace the steps a customer takes, identify where the experience breaks down, and design and build a clearer route from first visit to enquiry, registration or purchase.
+Typical outputs: journey map, working prototype, website or digital platform and measurement plan.
+Proof: https://radical-thinking.net/work/austability-web and https://radical-thinking.net/work/webinarlife.
 
-## How we work (engagement types)
+### T² · AI pilots and workflow automation
+URL: https://radical-thinking.net/services#ai
+"We have AI tools. Which task should we tackle first?"
+We choose one repetitive task, map how it works today and build a small pilot. Together we compare the result with the existing process and decide whether to expand, revise or stop.
+Typical outputs: workflow map, pilot, human review points and a decision based on time, cost and quality. The scope of any production integration is defined before it is promised.
+Proof: RT Agent, an in-house live demonstration (https://radical-thinking.net/work/rt-agent); Microsoft workshop registration, past project (https://radical-thinking.net/work/microsoft-ai); FluffyFriends, a completed in-house experiment (https://radical-thinking.net/work/fluffyfriends).
+
+## How we work
 
 URL: https://radical-thinking.net/how-we-work
 
-### The Pulse
-Diagnostic engagement. Typically 5 to 10 working days, fixed price.
-Maps the gap between what the business intends to deliver and what the customer actually experiences.
-Ends with a prioritised recommendation on what to close first.
+We start inside the box. Before suggesting what to build, Radical Thinking wants to understand the business, its customers and what has already been tried. A visitor might have a question, a sketch or a complete brief. Radical Thinking can work from an existing brief.
 
-### The Bridge
-Production build. Typically 30 days, fixed price.
-Closes the gap identified in The Pulse by bringing creative, experience, and technology together into working business impact.
+### Ways to work together
+URL: https://radical-thinking.net/how-we-work#ways-to-work
+- Advisory: Need a second opinion? Bring a question, a proposal or a decision. We’ll review the options and recommend a way forward. Your team can take it from there.
+- Project: Have a specific outcome in mind? We agree on the scope, responsibilities and handover, then work with you to deliver it.
+- Partnership: Need ongoing support? We agree on priorities, decide how often to meet and review what’s working as your needs change.
 
-### The Navigator
-Ongoing partnership. Monthly commitment, cancel anytime.
-Monthly reviews of market, experience, and AI landscape. Quarterly directional reassessments. Direct access when something changes or breaks.
+Each choice works on its own and is available across all three services.
 
-### Pricing
-No public rate card. The Pulse and The Bridge are fixed-price and sized to scope. The Navigator is monthly with no long-term contract. Start at https://radical-thinking.net/chat for a sense of fit.
+### Timing and fees
+We’ll discuss the work, who’s involved and what needs to be delivered, then agree on timing and fees with you before work begins.
 
 ## Founder
 
@@ -112,8 +111,8 @@ Full index: https://radical-thinking.net/work
 
 ### Client engagements (examples)
 - 1001 Women — https://radical-thinking.net/work/1001-women
-- Microsoft AI — https://radical-thinking.net/work/microsoft-ai
-- Bella Conversational AI — https://radical-thinking.net/work/bella-conversational-ai
+- Microsoft workshop registration, past project with AI Networks — https://radical-thinking.net/work/microsoft-ai
+- Bella Conversational AI, positioning and identity — https://radical-thinking.net/work/bella-conversational-ai
 - Lenovo Campaigns — https://radical-thinking.net/work/lenovo-campaigns
 - 1001 Inventions Games — https://radical-thinking.net/work/1001-inventions-games
 - KFAS 1001 Inventions — https://radical-thinking.net/work/kfas-1001-inventions
@@ -132,7 +131,8 @@ Full index: https://radical-thinking.net/work
 
 ### Explorations and R&D
 Self-initiated experiments that test what technology and AI can do before recommending approaches to clients.
-- FluffyFriends — generative pet portrait studio built with n8n and Google Gemini; closed after commercial validation. https://radical-thinking.net/work/fluffyfriends
+- RT Agent — in-house live demonstration. https://radical-thinking.net/work/rt-agent
+- FluffyFriends — completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini. https://radical-thinking.net/work/fluffyfriends
 - Kahulife — concept for a next-generation pet management platform with AI companion. https://radical-thinking.net/work/kahulife
 - Tommy & Ellie — https://radical-thinking.net/work/tommy-ellie
 - Animal Intelligence — https://radical-thinking.net/work/animal-intelligence
@@ -149,7 +149,7 @@ Used in Radical Thinking builds and experiments where relevant:
 - Hosting: Netlify
 - AI patterns: RAG systems, LangChain-compatible frameworks
 
-Also builds intelligent conversational agents (context-aware, integrated into business logic), AI personas, branding, digital platforms including mobile when required, and video/content when Experience and Design engagements need them.
+Also builds intelligent conversational agents (context-aware, integrated into business logic), AI personas, branding, digital platforms including mobile when required, and video and content when a project needs them.
 
 ## Timeline
 
@@ -166,12 +166,12 @@ Latest: Your competitor is not the company using AI. Your competitor is AI. — 
 
 ## RT agent
 
-The RT agent at https://radical-thinking.net/chat answers questions about Radical Thinking, services, portfolio, and delivery, and can capture project leads. It is informed by site knowledge including this brief and the Intelligence page.
+The RT agent at https://radical-thinking.net/chat lets visitors ask in their own words. It answers from Radical Thinking’s published knowledge about the studio, services, portfolio and delivery. Visitors who want to get in touch can leave contact details for a person to follow up. Case study: https://radical-thinking.net/work/rt-agent. It is informed by site knowledge including this brief and the Intelligence page.
 
 ## FAQ (citeable answers)
 
 Q: What is Radical Thinking?
-A: A strategy, experience and AI studio in Dubai for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk. Helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both. Based in Dubai, UAE, working globally.
+A: A studio in Dubai, founded in 2009 by Stephan van Wijk. Radical Thinking helps businesses clarify their brand, build digital experiences and test where AI can improve the way they work. Based in Dubai, UAE, working globally.
 
 Q: Is Radical Thinking AI-first?
 A: No. Technology alone does not create business impact. The formula BI = C + Ex × T² insists Creative and Experience carry the weight; Technology including AI amplifies both.
@@ -186,10 +186,10 @@ Q: Does Radical Thinking work with startups and enterprises?
 A: Yes. Lean model suits startups and founders; delivery history includes enterprise and government-related clients.
 
 Q: How much does it cost?
-A: No published fixed prices. Pulse and Bridge are fixed-price by scope. Navigator is monthly with no long-term contract.
+A: We’ll discuss the work, who’s involved and what needs to be delivered, then agree on timing and fees with you before work begins.
 
 Q: What is FluffyFriends?
-A: A self-initiated AI product: generative pet portrait studio built end-to-end with n8n and Google Gemini. Closed after commercial validation; documented under Explorations and R&D.
+A: A completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini. Documented under Explorations and R&D.
 
 Q: What is a RAG system in Radical Thinking's work?
 A: Retrieval Augmented Generation — retrieve from a specific knowledge base before generating answers. Used to build agents that answer accurately from a company's own data.

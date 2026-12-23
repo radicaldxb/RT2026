@@ -18,22 +18,22 @@ const RT_PURPLE = "#6B17DA";
 
 const PLAYBOOK_CARDS = [
   {
-    title: "The Pulse",
+    title: "Advisory",
     color: RT_BLUE,
     bg: "rgba(26,205,235,0.08)",
-    body: "Understand where you really are. We map the gap between what the business intends to deliver and what it actually does. Typically 5 to 10 working days, fixed price. Deliverable: a prioritised recommendation on what to close first.",
+    body: "Need a second opinion? Bring a question, a proposal or a decision. We’ll review the options and recommend a way forward. Your team can take it from there.",
   },
   {
-    title: "The Bridge",
+    title: "Project",
     color: RT_AMBER,
     bg: "rgba(225,137,73,0.08)",
-    body: "Close the gap and land the idea. Production-ready work from the Pulse findings. Typically 30 days, fixed price. Creative, experience, and technology brought together as one.",
+    body: "Have a specific outcome in mind? We agree on the scope, responsibilities and handover, then work with you to deliver it.",
   },
   {
-    title: "The Navigator",
+    title: "Partnership",
     color: RT_PURPLE,
     bg: "rgba(107,23,218,0.06)",
-    body: "Keep the direction true. Ongoing partnership. Monthly reviews, quarterly directional reassessment, direct access. Bold ideas do not stand still. This keeps them on course.",
+    body: "Need ongoing support? We agree on priorities, decide how often to meet and review what’s working as your needs change.",
   },
 ];
 
@@ -314,9 +314,8 @@ export default function Profile() {
                 We do not publish fixed prices.
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                The Pulse and The Bridge are fixed-price engagements sized to the specific scope. You
-                know the cost before we start. The Navigator is a monthly commitment with no
-                long-term contract. Partnership terms with agencies and consultancies are discussed
+                We’ll discuss the work, who’s involved and what needs to be delivered, then agree on
+                timing and fees with you before work begins. Partnership terms with agencies and consultancies are discussed
                 per engagement based on model and volume.
               </p>
             </div>

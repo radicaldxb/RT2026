@@ -12,6 +12,12 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+// Netlify sets CONTEXT at build time. Branch deploys and previews must never be indexed.
+// Pages stay crawlable so search engines can see the noindex header.
+if (process.env.CONTEXT && process.env.CONTEXT !== "production") {
+  securityHeaders.push({ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" });
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   turbopack: {
@@ -35,11 +41,11 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      {
-        source: "/about-us",
-        destination: "/about",
-        permanent: true,
-      },
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/about-us/", destination: "/about", permanent: true },
+      { source: "/blog/", destination: "/insights", permanent: true },
+      { source: "/contact/", destination: "/chat", permanent: true },
+      { source: "/our-work/", destination: "/work", permanent: true },
       { source: "/blog", destination: "/insights", permanent: true },
       { source: "/contact", destination: "/chat", permanent: true },
       { source: "/contact-us", destination: "/chat", permanent: true },

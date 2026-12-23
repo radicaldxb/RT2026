@@ -8,6 +8,7 @@ const SIGNATURE = "Radical Insights. One sharp idea every week.";
 export const articles = [
   {
     slug: "your-competitor-is-ai",
+    explore: { service: "ai", formula: "T² · Technology" },
     seoTitle: "Your Competitor Is AI, Not AI Adopters | Radical Thinking",
     seoDescription: "The real threat isn't a rival using AI. It's AI itself. Why the next 18 months will separate capability sellers from businesses with something durable.",
     title: "Your competitor is not the company using AI. Your competitor is AI.",
@@ -76,6 +77,7 @@ export const articles = [
   },
   {
     slug: "what-actually-works",
+    explore: { service: "ai", formula: "T² · Technology" },
     seoTitle: "What Actually Works in AI Rollouts | Radical Thinking",
     seoDescription: "AI rollouts that work start with one workflow, measure obsessively, rebuild instead of retrofit and push through the Month 2 learning curve. Here's how.",
     title: "What Actually Works",
@@ -157,6 +159,7 @@ export const articles = [
   },
   {
     slug: "why-most-ai-rollouts-fail",
+    explore: { service: "ai", formula: "T² · Technology" },
     seoTitle: "Why Most AI Rollouts Fail | Radical Thinking",
     seoDescription: "Most AI rollouts fail because they preserve the old workflow, not because the tech isn't ready. Five patterns that show the gap between access and skill.",
     title: "Why Most AI Rollouts Fail",
@@ -221,6 +224,7 @@ export const articles = [
   },
   {
     slug: "the-agency-is-not-the-answer-anymore",
+    explore: { service: "brand", formula: "C · Creative" },
     seoTitle: "The Agency Is Not the Answer Anymore | Radical Thinking",
     seoDescription: "The agency model is being dismantled, not by AI but by the gap between knowing AI exists and knowing how to use it. What it means for agencies and clients.",
     title: "The Agency Is Not the Answer Anymore — But You Can Be",
@@ -286,6 +290,7 @@ export const articles = [
   },
   {
     slug: "ai-is-rocket-fuel",
+    explore: { service: "ai", formula: "T² · Technology" },
     seoTitle: "AI Is Rocket Fuel: Rebuild the Engine | Radical Thinking",
     seoDescription: "Why bolting AI onto an old business model fails, and why adapting to AI means rebuilding your business engine from the ground up.",
     title: "Stop trying to put Rocket Fuel (AI) in a Honda Civic and expect it to fly.",
@@ -344,6 +349,7 @@ export const articles = [
   },
   {
     slug: "our-pet-project",
+    explore: { service: "ai", project: "fluffyfriends", formula: "T² · Technology" },
     seoTitle: "The 80/20 AI Rule: A Zero-Touch Business in 4 Weeks",
     seoDescription: "How we built an automated, self-correcting AI pet portrait business in four weeks with n8n and Gemini, and what the 80/20 rule taught us.",
     title: "The 80/20 AI Rule: Building a Zero-Touch Business in 4 Weeks",

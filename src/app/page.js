@@ -2,7 +2,7 @@ import Home from "./home";
 
 const TITLE = "Radical Thinking | Strategy, Experience & AI Studio, Dubai";
 const DESCRIPTION =
-  "Dubai strategy, experience and AI studio, founded 2009. We turn bold ideas into business impact: Creative + Experience × Technology². Start a conversation.";
+  "Radical Thinking helps businesses clarify their brand, build digital experiences and test where AI can improve the way they work. We bring bold ideas to life.";
 
 export const metadata = {
   title: TITLE,

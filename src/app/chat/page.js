@@ -5,7 +5,7 @@ import Chat from "./chat";
 
 const TITLE = "Talk to the Radical Thinking AI Agent | Start a Conversation";
 const DESCRIPTION =
-  "Ask the Radical Thinking AI agent about your idea, our services, The Pulse, The Bridge or past work. Instant answers, plus a human follow-up if useful.";
+  "Ask the Radical Thinking AI agent about your idea, a ready brief, our services or past work. You can also ask to get in touch with a person.";
 
 export const metadata = {
   title: TITLE,
@@ -37,7 +37,7 @@ export const metadata = {
 
 const STARTERS = [
   "Where should we start with AI?",
-  "What is The Pulse?",
+  "Can you work from an existing brief?",
   "Help us sharpen our positioning",
   "I just want to get in touch",
 ];
@@ -64,7 +64,7 @@ function ChatFallback() {
             {STARTERS.map((q) => (
               <li key={q}>
                 <Link
-                  href={`/chat?message=${encodeURIComponent(q)}&ref=chat-fallback&source=chat`}
+                  href={`/chat?ref=chat-fallback&source=chat`}
                   className="inline-block px-4 py-1.5 text-xs rounded-full border border-black/10 bg-white/70"
                 >
                   {q}

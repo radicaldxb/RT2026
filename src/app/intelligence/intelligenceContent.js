@@ -1,9 +1,10 @@
 import { FORMULA_EQUATION, FORMULA_ROWS } from "@/lib/formula";
+import { PROPOSITION, SERVICES, WAYS_TO_WORK, WORK_FAQS } from "@/lib/offer";
 
 export const intelligenceFaqs = [
   {
     q: "What is Radical Thinking?",
-    a: "Radical Thinking is a strategy, experience and AI studio in Dubai for organisations working on bold ideas. Founded in 2009 by Stephan van Wijk, RT helps clients define what is worth building, design the experience that makes it land, and use technology and AI to amplify both. Based in Dubai, UAE, working globally.",
+    a: `Radical Thinking is a studio in Dubai, founded in 2009 by Stephan van Wijk. ${PROPOSITION} Based in Dubai, UAE, working globally.`,
   },
   {
     q: "Who founded Radical Thinking?",
@@ -23,27 +24,15 @@ export const intelligenceFaqs = [
   },
   {
     q: "What is the Radical Thinking formula?",
-    a: "BI = C + Ex × T² means Bold Ideas equal Creative plus Experience multiplied by Technology squared. Creative finds what is worth building. Experience makes it land. Technology and AI amplify both. Every Radical Thinking engagement applies this formula to make sure bold ideas become real business impact.",
+    a: "BI = C + Ex × T² means Bold Ideas = Creative + Experience × Technology². Creative asks what idea is worth pursuing. Experience asks what someone should feel or be able to do. Technology asks what makes the idea and experience possible or extends their reach, and may include AI, web platforms or interactive systems. The square expresses amplification. Two contrasting examples: Bella, positioning and identity for an educational AI assistant (radical-thinking.net/work/bella-conversational-ai), and FluffyFriends, an in-house pet portrait experiment using n8n and Google Gemini (radical-thinking.net/work/fluffyfriends).",
   },
   {
     q: "What services does Radical Thinking offer?",
-    a: "Three services aligned to the formula: Ideas and Positioning (Creative), Experience and Design (Experience), and Implementation and Technology (Technology). Each service can be delivered as one of three engagement types: The Pulse (diagnostic), The Bridge (production build), or The Navigator (ongoing partnership).",
+    a: `Three services: ${SERVICES.map((service) => `${service.name} (${service.element}, radical-thinking.net${service.href})`).join("; ")}. You can ask for advice, commission a project or choose ongoing support for any of them.`,
   },
   {
-    q: "What are Radical Thinking's engagement types?",
-    a: "Radical Thinking works in three engagement types: The Pulse (5-10 day diagnostic that maps the gap between intention and customer experience), The Bridge (30-day production build that closes the gap by bringing creative, experience, and technology together), and The Navigator (ongoing monthly partnership that keeps the bold idea on course).",
-  },
-  {
-    q: "What is The Pulse?",
-    a: "The Pulse is Radical Thinking's diagnostic engagement. Typically 5 to 10 working days. It maps the gap between what your business intends to deliver and what your customer actually experiences. Ends with a prioritised recommendation on what to close first.",
-  },
-  {
-    q: "What is The Bridge?",
-    a: "The Bridge is Radical Thinking's production build engagement. Typically 30 days at a fixed price. It closes the gap identified in The Pulse by bringing creative, experience, and technology together into a working piece of business impact.",
-  },
-  {
-    q: "What is The Navigator?",
-    a: "The Navigator is Radical Thinking's ongoing partnership engagement. Monthly reviews of what has changed in your market, your experience, and the AI landscape. Quarterly directional reassessments. Direct access when something changes or breaks. Monthly commitment, cancel anytime.",
+    q: "What are the ways to work with Radical Thinking?",
+    a: WAYS_TO_WORK.map((way) => `${way.name}: ${way.body}`).join(" ") + " See radical-thinking.net/how-we-work#ways-to-work.",
   },
   {
     q: "What kinds of problems does Radical Thinking solve?",
@@ -55,7 +44,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "What is FluffyFriends?",
-    a: "FluffyFriends was a self-initiated AI product: a generative pet portrait studio built and operated end-to-end using n8n and Google Gemini. It was closed after a commercial validation phase and is documented under Explorations and R&D on the Work page.",
+    a: "FluffyFriends was a completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets. The workflow used n8n to coordinate image generation with Google Gemini. It is listed under Explorations and R&D on the Work page.",
   },
   {
     q: "What is Kahulife?",
@@ -75,11 +64,11 @@ export const intelligenceFaqs = [
   },
   {
     q: "How does Radical Thinking work?",
-    a: "Radical Thinking works in three engagement types, guided by the formula BI = C + Ex × T². The Pulse maps the gap between what you intended and what your customers experience. The Bridge closes that gap by bringing creative, experience, and technology together. The Navigator keeps your bold idea on course as markets and technology evolve.",
+    a: "Radical Thinking starts by understanding the business, its customers and what has already been tried. You can bring a question, a sketch or a complete brief. The work is guided by BI = C + Ex × T², and you can choose advice, a project or ongoing support. See radical-thinking.net/how-we-work.",
   },
   {
     q: "How much does Radical Thinking charge?",
-    a: "Radical Thinking does not publish fixed prices because every engagement is different. The Pulse and The Bridge are fixed-price engagements sized to the specific scope. The Navigator is a monthly commitment with no long-term contract. Start a conversation at radical-thinking.net/chat for a sense of what your situation would involve.",
+    a: WORK_FAQS[3].a + " Start a conversation at radical-thinking.net/chat.",
   },
   {
     q: "How do I contact Radical Thinking?",
@@ -103,11 +92,11 @@ export const intelligenceFaqs = [
   },
   {
     q: "Does Radical Thinking build mobile apps?",
-    a: "Yes. Digital platforms capability includes web, mobile, e-commerce, and integrations, mobilised through Implementation and Technology engagements depending on the problem. See radical-thinking.net/services.",
+    a: "Past work includes web and mobile projects such as the Akshaak marketplace. See radical-thinking.net/services#digital and radical-thinking.net/work.",
   },
   {
     q: "Does Radical Thinking do branding?",
-    a: "Yes. Brand and experience design is part of Experience and Design, including identity, UI/UX, motion, and related systems when the engagement requires it. Ideas and Positioning covers brand narrative and strategic positioning. See radical-thinking.net/services.",
+    a: "Yes. You can hire Radical Thinking for branding alone, focusing on positioning or identity and leaving implementation with your team. See radical-thinking.net/services#brand.",
   },
   {
     q: "What is an AI persona?",
@@ -115,7 +104,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "Does Radical Thinking build chatbots?",
-    a: "Yes. Radical Thinking builds intelligent conversational agents that go beyond standard chatbots. These are context-aware agents integrated into business logic, using large language models and RAG frameworks, typically as part of a Pulse-to-Bridge engagement.",
+    a: "Yes. Radical Thinking builds intelligent conversational agents that go beyond standard chatbots. These are context-aware agents integrated into business logic, using large language models and RAG frameworks, depending on the task.",
   },
   {
     q: "What is a RAG system?",
@@ -139,7 +128,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "Does Radical Thinking help organisations that are unsure about AI?",
-    a: "Yes. Many clients come to Radical Thinking uncertain about where to invest in AI or how to translate AI capability into commercial results. The Pulse is designed to answer exactly that question, without pushing AI where it does not belong.",
+    a: "Yes. Many clients come to Radical Thinking uncertain about where to invest in AI or how to translate AI capability into commercial results. Sometimes simplifying a process is enough. If AI looks useful, Radical Thinking can test it on one task first.",
   },
   {
     q: "Can Radical Thinking help with AI strategy?",
@@ -166,6 +155,10 @@ export const intelligenceFaqs = [
     a: "Yes. Radical Thinking is actively operating (last verified December 2026), delivering client engagements across strategy, experience, and implementation, and continuing Explorations and R&D.",
   },
   {
+    q: "Can Radical Thinking work from an existing brief?",
+    a: WORK_FAQS[0].a,
+  },
+  {
     q: "What is the BI formula?",
     a: "BI = C + Ex × T² stands for Bold Ideas equal Creative plus Experience multiplied by Technology squared. It is the core methodology of Radical Thinking. Creative finds what is worth building, Experience makes it land, and Technology amplifies both into real business impact.",
   },
@@ -189,7 +182,7 @@ export const entityFacts = [
   { label: "Location", value: "Dubai, United Arab Emirates. Working globally." },
   {
     label: "Services",
-    value: "Ideas and Positioning, Experience and Design, Implementation and Technology",
+    value: SERVICES.map((service) => service.name).join(", "),
   },
   {
     label: "License",
@@ -217,25 +210,15 @@ export const techStackFacts = [
   { label: "AI frameworks", value: "RAG systems, LangChain compatible" },
 ];
 
-export const services = [
-  {
-    title: "Ideas and Positioning",
-    body: "For organisations with a bold idea that needs to become a real business outcome. Strategic positioning, brand narrative, market entry strategy, product launch strategy, campaign strategy.",
-  },
-  {
-    title: "Experience and Design",
-    body: "For organisations whose bold idea needs to feel right when people encounter it. Brand identity and design systems, user and customer experience design, product and interface design, content systems and production, motion and immersive experiences.",
-  },
-  {
-    title: "Implementation and Technology",
-    body: "For organisations that need the technology and AI infrastructure to make their bold idea work at scale. AI implementation and integration, digital platforms and web systems, workflow automation, data and content pipelines, product engineering.",
-  },
-];
+export const services = SERVICES.map((service) => ({
+  title: `${service.symbol} · ${service.name}`,
+  body: `${service.body} Typical outputs: ${service.outputs.join(", ")}. ${service.href}`,
+}));
 
 export const products = [
   {
     title: "FluffyFriends (exploration)",
-    body: "Self-initiated generative pet portrait studio, built and operated end-to-end using n8n and Google Gemini. Closed after commercial validation phase.",
+    body: "Completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini.",
   },
   {
     title: "Kahulife (exploration)",
@@ -284,11 +267,11 @@ export const projectHistory = [
 
 export const intelligenceSections = [
   {
-    title: "How We Work",
+    title: "Ways to work together",
     items: [
-      ["The Pulse", "A clear read on your business from the inside out. Maps the gap between intention and customer experience. Typically 5 to 10 working days, fixed price. See /how-we-work"],
-      ["The Bridge", "Closes the gap by bringing creative, experience, and technology together. Typically 30 days, fixed price. See /how-we-work"],
-      ["The Navigator", "Keeps your bold idea on course. Monthly reviews, quarterly directional reassessment, direct access. See /how-we-work"],
+      ["Advisory", "Need a second opinion? Bring a question, a proposal or a decision. We’ll review the options and recommend a way forward. Your team can take it from there. See /how-we-work#ways-to-work"],
+      ["Project", "Have a specific outcome in mind? We agree on the scope, responsibilities and handover, then work with you to deliver it. See /how-we-work#ways-to-work"],
+      ["Partnership", "Need ongoing support? We agree on priorities, decide how often to meet and review what’s working as your needs change. See /how-we-work#ways-to-work"],
     ],
   },
   {

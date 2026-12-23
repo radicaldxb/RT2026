@@ -10,6 +10,8 @@ import Nav from "@/components/Nav";
 import AskRtButton from "@/components/AskRtButton";
 import SoftBackground from "@/components/SoftBackground";
 import { portfolio } from "./projects";
+import { PROJECT_META, WORK_FILTERS, matchesFilter } from "./projectMeta";
+import { trackAttrs } from "@/lib/trackAttrs";
 
 const E = [0.16, 1, 0.3, 1];
 const VP = { once: true, margin: "0px 0px -100px 0px" };
@@ -36,6 +38,7 @@ const CLIENT_ORDER = [
 ];
 
 const EXPLORATION_ORDER = [
+  "rt-agent",
   "fluffyfriends",
   "kahulife",
   "tommy-ellie",
@@ -44,11 +47,11 @@ const EXPLORATION_ORDER = [
 
 const CARD_COPY = {
   "microsoft-ai":
-    "AI chatbot as the automated registration flow for Microsoft's technical workshops.",
+    "Working with AI Networks, a chatbot that registered developers for Microsoft workshops.",
   "bella-conversational-ai":
     "Brand identity and positioning for an educational AI assistant, developed ahead of the generative AI wave.",
   "lenovo-campaigns":
-    "B2B demand-generation campaigns with regional promotional compliance.",
+    "Past B2B campaigns for Lenovo: campaign creative, registration pages and promotional compliance.",
   "1001-inventions-games":
     "Interactive multi-device installation combining physical creativity with real-time projection mapping.",
   "kfas-1001-inventions":
@@ -79,8 +82,10 @@ const CARD_COPY = {
     "E-commerce brand spin-off transitioning a custom audio shop into a retail business.",
   flexxpay:
     "Animated promotional campaign for a financial wellness platform.",
+  "rt-agent":
+    "The conversational assistant on this website. Visitors ask in their own words, and can ask to speak to a person.",
   fluffyfriends:
-    "Self-initiated AI product. Generative pet portrait studio, built and operated end-to-end using n8n and Google Gemini. Closed after commercial validation phase.",
+    "Completed in-house experiment. A digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini.",
   kahulife:
     "Concept for a next-generation pet management platform combining digital ecosystem and AI companion for pet guardians.",
   "tommy-ellie":
@@ -98,16 +103,6 @@ function projectHref(item) {
 function projectsByOrder(order) {
   const bySlug = new Map(portfolio.map((item) => [item.slug, item]));
   return order.map((slug) => bySlug.get(slug)).filter(Boolean);
-}
-
-/** All first, then balanced split for two centered rows. */
-function splitTagsIntoRows(tags) {
-  const ordered = tags[0] === "All" ? [...tags] : ["All", ...tags];
-  const rest = ordered.slice(1);
-  const rowOneCount = Math.ceil(ordered.length / 2);
-  const rowOne = ["All", ...rest.slice(0, rowOneCount - 1)];
-  const rowTwo = rest.slice(rowOneCount - 1);
-  return rowTwo.length > 0 ? [rowOne, rowTwo] : [rowOne];
 }
 
 function TagButton({ tag, active, onSelect }) {
@@ -141,6 +136,7 @@ function ProjectCard({ item, index }) {
         target={item.link?.startsWith("http") ? "_blank" : undefined}
         rel={item.link?.startsWith("http") ? "noopener noreferrer" : undefined}
         className="block bg-white rounded-2xl overflow-hidden border border-[#e8e4dc]/90 shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_44px_rgba(0,0,0,0.1)] transition-shadow duration-300 h-full"
+        {...trackAttrs("case_study_click", { project: item.slug, entry: "work-index" })}
       >
         {item.image ? (
           <div className="relative w-full overflow-hidden aspect-[16/9] bg-[#f4f2ed]">
@@ -154,6 +150,11 @@ function ProjectCard({ item, index }) {
           </div>
         ) : null}
         <div className="p-5">
+          {PROJECT_META[item.slug]?.label ? (
+            <p className="text-[0.65rem] uppercase tracking-[0.12em] text-[#8a8780] mb-1.5">
+              {PROJECT_META[item.slug].label}
+            </p>
+          ) : null}
           <h3
             className="text-lg font-bold text-black mb-1.5 leading-snug tracking-tight"
             style={serif}
@@ -170,24 +171,19 @@ function ProjectCard({ item, index }) {
 }
 
 export default function Work() {
-  const [activeTag, setActiveTag] = useState("All");
+  const [activeTag, setActiveTag] = useState("all");
 
   const clientProjects = projectsByOrder(CLIENT_ORDER);
   const explorationProjects = projectsByOrder(EXPLORATION_ORDER);
 
-  const allTags = [
-    "All",
-    ...new Set(clientProjects.flatMap((item) => item.tags)),
-  ].sort((a, b) => {
-    if (a === "All") return -1;
-    if (b === "All") return 1;
-    return a.localeCompare(b);
-  });
-  const tagRows = splitTagsIntoRows(allTags);
   const filteredClient =
-    activeTag === "All"
+    activeTag === "all"
       ? clientProjects
-      : clientProjects.filter((item) => item.tags.includes(activeTag));
+      : clientProjects.filter((item) => matchesFilter(item.slug, activeTag));
+  const filteredExploration =
+    activeTag === "all"
+      ? explorationProjects
+      : explorationProjects.filter((item) => matchesFilter(item.slug, activeTag));
 
   return (
     <main className="relative flex flex-col w-full min-h-screen overflow-x-clip">
@@ -212,7 +208,7 @@ export default function Work() {
               style={serif}
             >
               Work
-              <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#8a8780]">Case studies in strategy, experience and AI</span>
+              <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#8a8780]">Case studies in brand, digital experiences and AI</span>
             </h1>
             <p className="text-base text-gray-600 leading-relaxed mt-3 max-w-[560px] mx-auto md:mx-0">
               Client engagements delivered across strategy, experience, and implementation. Plus our
@@ -246,27 +242,25 @@ export default function Work() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: E }}
             >
-              {tagRows.map((row, rowIndex) => (
-                <div
-                  key={rowIndex}
-                  className="flex flex-wrap justify-center gap-2 w-full max-w-3xl mx-auto"
-                >
-                  {row.map((tag) => (
-                    <TagButton
-                      key={tag}
-                      tag={tag}
-                      active={activeTag === tag}
-                      onSelect={setActiveTag}
-                    />
-                  ))}
-                </div>
-              ))}
+              <div className="flex flex-wrap justify-center gap-2 w-full max-w-3xl mx-auto" role="group" aria-label="Filter projects by work delivered">
+                {WORK_FILTERS.map((filter) => (
+                  <TagButton
+                    key={filter.id}
+                    tag={filter.label}
+                    active={activeTag === filter.id}
+                    onSelect={() => setActiveTag(filter.id)}
+                  />
+                ))}
+              </div>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredClient.map((item, i) => (
                 <ProjectCard key={item.slug || item.title} item={item} index={i} />
               ))}
+              {filteredClient.length === 0 ? (
+                <p className="text-sm text-gray-600">No client projects match this filter.</p>
+              ) : null}
             </div>
           </section>
 
@@ -292,9 +286,12 @@ export default function Work() {
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {explorationProjects.map((item, i) => (
+              {filteredExploration.map((item, i) => (
                 <ProjectCard key={item.slug || item.title} item={item} index={i} />
               ))}
+              {filteredExploration.length === 0 ? (
+                <p className="text-sm text-gray-600">No in-house projects match this filter.</p>
+              ) : null}
             </div>
           </section>
 

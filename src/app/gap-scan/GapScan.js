@@ -228,7 +228,7 @@ export default function GapScan() {
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8a8780] mb-2">This is the outside view</p>
                 <p className="text-base text-gray-700 leading-relaxed">
                   {scan.result.insideView || "One page, seen from the outside. The real gap usually sits inside: people, processes and tools."}{" "}
-                  That inside view is what <Link href="/how-we-work" className="underline underline-offset-2">The Pulse</Link> looks at, in 5 to 10 days.
+                  That inside view is something we can look at with you. <Link href="/how-we-work#ways-to-work" className="underline underline-offset-2">See ways to work together</Link>.
                 </p>
                 <div className="mt-5 flex flex-col sm:flex-row gap-3">
                   <Link

@@ -4,13 +4,13 @@ import { articles } from "@/app/insights/articles";
 
 /** Stable content dates — update when the page meaningfully changes. */
 const PAGE_DATES = {
-  home: "2026-08-12",
-  "how-we-work": "2026-08-01",
-  services: "2026-08-01",
-  work: "2026-08-12",
-  about: "2026-08-01",
-  intelligence: "2026-07-01",
-  chat: "2026-08-12",
+  home: "2026-12-22",
+  "how-we-work": "2026-12-22",
+  services: "2026-12-22",
+  work: "2026-12-22",
+  about: "2026-12-22",
+  intelligence: "2026-12-22",
+  chat: "2026-12-22",
   "terms-of-use": "2026-01-01",
   "privacy-policy": "2026-01-01",
 };

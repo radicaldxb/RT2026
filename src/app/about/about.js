@@ -23,15 +23,15 @@ const KEY_FACTS = [
   {
     label: "Services",
     value:
-      "Strategy, experience, and implementation. Powered by creative, design, and technology, including AI.",
+      "Brand strategy and identity, websites and digital experiences, and AI pilots and workflow automation.",
     href: "/services",
     linkLabel: "See services page for detail.",
   },
   {
     label: "How we work",
-    value: "Three engagement types: The Pulse, The Bridge, and The Navigator.",
-    href: "/how-we-work",
-    linkLabel: "See how we work.",
+    value: "You can ask for advice, commission a project or choose ongoing support.",
+    href: "/how-we-work#ways-to-work",
+    linkLabel: "See ways to work together.",
   },
   {
     label: "Selected work",
@@ -76,10 +76,32 @@ export default function About() {
               <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#8a8780]">Strategy, experience and AI studio in Dubai</span>
             </h1>
             <p className="text-base text-gray-600 leading-relaxed mt-4 max-w-[560px]">
-              We help organisations close the gap between bold ideas and real business impact. Founded in
-              2009 by Stephan van Wijk. Based in Dubai, UAE, working globally.
+              Radical Thinking helps businesses clarify their brand, build digital experiences and test where AI can improve the way they work.
+              Founded in 2009 by Stephan van Wijk. Based in Dubai, working globally.
             </p>
           </motion.header>
+
+          <section className="mt-10 mb-10 md:mb-12" aria-labelledby="principle-heading">
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-4">
+              Why we start with the idea
+            </p>
+            <h2 id="principle-heading" className="text-[clamp(1.35rem,2.5vw,1.75rem)] font-bold text-black leading-snug mb-4" style={serif}>
+              BI = C + Ex × T²
+            </h2>
+            <div className="space-y-4 text-base text-gray-600 leading-relaxed">
+              <p>
+                We start with the idea worth pursuing and the experience people need. Technology, including AI, web platforms and interactive systems, comes in to make those choices possible or extend their reach.
+              </p>
+              <p>
+                In past work for{" "}
+                <Link href="/work/microsoft-ai" className="text-black underline underline-offset-4">Microsoft workshop registration</Link>,
+                developers signed up by entering their details in a conversation on the event page.
+                More recently, the{" "}
+                <Link href="/work/rt-agent" className="text-black underline underline-offset-4">RT Agent</Link>{" "}
+                lets visitors ask about Radical Thinking in their own words.
+              </p>
+            </div>
+          </section>
 
           <motion.div
             className="mt-8 md:mt-10 mb-10 md:mb-12"
@@ -238,7 +260,7 @@ export default function About() {
                       >
                         {fact.value}
                       </a>
-                    ) : fact.label === "Services" ? (
+                    ) : fact.label === "Services" || fact.label === "How we work" ? (
                       <>
                         {fact.value}{" "}
                         <Link
