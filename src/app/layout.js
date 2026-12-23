@@ -59,7 +59,7 @@ const organizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/icons/icon-512.png`,
   image: `${SITE_URL}/Images/OG/OG-Homepage.webp`,
-  description: `${ENTITY_SUMMARY} We help organisations close the gap between bold ideas and real business impact, guided by BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²).`,
+  description: `${ENTITY_SUMMARY} Its organising principle is BI = C + Ex × T² (Bold Ideas = Creative + Experience × Technology²).`,
   slogan: "Bold Ideas = Creative + Experience × Technology²",
   foundingDate: "2009",
   foundingLocation: { "@type": "Place", name: "Dubai, United Arab Emirates" },
