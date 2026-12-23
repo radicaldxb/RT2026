@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { robotoSlab, serif } from "@/lib/fonts";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
-import SoftBackground from "@/components/SoftBackground";
 import {
   entityFacts,
   formulaRows,
@@ -26,18 +25,21 @@ import {
 const E = [0.16, 1, 0.3, 1];
 const VP = { once: true, margin: "0px 0px -100px 0px" };
 
+/** The page shows full URLs as facts, but links stay on the current site. */
+const toInternal = (url) => url?.replace(/^https:\/\/radical-thinking\.net(?=\/|$)/, "") || "/";
+
 function FactGrid({ facts }) {
   return (
     <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
       {facts.map((fact) => (
         <div key={fact.label}>
-          <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#8a8780] mb-1">
+          <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#595760] mb-1">
             {fact.label}
           </dt>
           <dd className="text-sm text-gray-600 leading-relaxed">
             {fact.href ? (
               <a
-                href={fact.href}
+                href={toInternal(fact.href)}
                 target={fact.href.startsWith("/") ? undefined : "_blank"}
                 rel={fact.href.startsWith("/") ? undefined : "noopener noreferrer"}
                 className="text-black font-medium hover:opacity-70 transition-opacity"
@@ -64,7 +66,7 @@ function ContentCard({ eyebrow, title, children, delay = 0 }) {
       viewport={VP}
     >
       {eyebrow ? (
-        <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-3">{eyebrow}</p>
+        <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#595760] mb-3">{eyebrow}</p>
       ) : null}
       {title ? (
         <h2 className="text-base md:text-lg font-semibold text-black mb-4 tracking-tight" style={serif}>
@@ -96,7 +98,7 @@ function StoryRow({ row, index }) {
         {row.num}
       </p>
       <div className="pt-0.5 md:pt-1">
-        <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-2">{row.eyebrow}</p>
+        <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#595760] mb-2">{row.eyebrow}</p>
         <h3 className="text-base md:text-lg font-semibold text-black mb-2 tracking-tight" style={serif}>
           {row.title}
         </h3>
@@ -118,7 +120,7 @@ function FaqItem({ faq, index, open, onToggle }) {
         aria-expanded={isOpen}
       >
         <span className="text-sm font-semibold text-black leading-snug">{faq.q}</span>
-        <span className="text-[#8a8780] flex-shrink-0 text-lg leading-none pt-0.5" aria-hidden>
+        <span className="text-[#595760] flex-shrink-0 text-lg leading-none pt-0.5" aria-hidden>
           {isOpen ? "−" : "+"}
         </span>
       </button>
@@ -138,20 +140,18 @@ export default function Intelligence() {
     <main className="relative flex flex-col w-full min-h-screen overflow-x-clip">
       <span className={robotoSlab.className} hidden aria-hidden />
 
-      <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
-        <SoftBackground />
-      </div>
+      <div className="rt-fog" aria-hidden />
 
       <Nav />
 
-      <div className="relative z-10 w-full px-4 py-14 md:py-20 pt-24 md:pt-28">
+      <div className="relative z-10 w-full px-4 py-14 md:py-20 pt-6 md:pt-8">
         <article className="max-w-3xl mx-auto">
           <motion.header
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: E }}
           >
-            <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-2">
+            <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#595760] mb-2">
               Intelligence
             </span>
             <h1
@@ -159,7 +159,7 @@ export default function Intelligence() {
               style={serif}
             >
               Intelligence brief
-              <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#8a8780]">Facts and answers about Radical Thinking</span>
+              <span className="block mt-2 text-[clamp(1.05rem,2vw,1.35rem)] font-semibold tracking-normal text-[#595760]">Facts and answers about Radical Thinking</span>
             </h1>
             <p className="text-base text-gray-600 leading-relaxed mt-4 max-w-[560px]">
               Verified facts about Radical Thinking, a strategy, experience and AI studio in Dubai founded
@@ -203,7 +203,7 @@ export default function Intelligence() {
               </div>
             </ContentCard>
 
-            <ContentCard eyebrow="Explorations and R&D" delay={0.12}>
+            <ContentCard eyebrow="In-house projects" delay={0.12}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {products.map((product) => (
                   <div key={product.title}>
@@ -233,13 +233,13 @@ export default function Intelligence() {
                 <dl className="space-y-4">
                   {section.items.map(([label, value]) => (
                     <div key={label}>
-                      <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#8a8780] mb-1">
+                      <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#595760] mb-1">
                         {label}
                       </dt>
                       <dd className="text-sm text-gray-600 leading-relaxed">
                         {value.startsWith("http") || value.startsWith("/") ? (
                           <a
-                            href={value.startsWith("/") ? value : value}
+                            href={toInternal(value)}
                             className="text-black font-medium hover:opacity-70 transition-opacity"
                             {...(value.startsWith("http")
                               ? { target: "_blank", rel: "noopener noreferrer" }
@@ -263,7 +263,7 @@ export default function Intelligence() {
               transition={{ duration: 0.85, ease: E }}
               viewport={VP}
             >
-              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-4">
+              <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#595760] mb-4">
                 Frequently asked questions
               </p>
               <div className="space-y-3">
@@ -286,7 +286,7 @@ export default function Intelligence() {
               transition={{ duration: 0.9, ease: E }}
               viewport={VP}
             >
-              <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-3">
+              <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#595760] mb-3">
                 Start a conversation
               </span>
               <h2
@@ -307,19 +307,19 @@ export default function Intelligence() {
               <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
                 <Link
                   href="/about"
-                  className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+                  className="text-xs font-semibold uppercase tracking-widest text-[#595760] hover:text-black transition-colors"
                 >
                   About →
                 </Link>
                 <Link
                   href="/work"
-                  className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+                  className="text-xs font-semibold uppercase tracking-widest text-[#595760] hover:text-black transition-colors"
                 >
                   Selected work →
                 </Link>
                 <Link
                   href="/insights"
-                  className="text-xs font-semibold uppercase tracking-widest text-[#8a8780] hover:text-black transition-colors"
+                  className="text-xs font-semibold uppercase tracking-widest text-[#595760] hover:text-black transition-colors"
                 >
                   Insights →
                 </Link>
@@ -330,18 +330,6 @@ export default function Intelligence() {
       </div>
 
       <Footer />
-
-      <div className="fixed bottom-6 right-6 z-50 md:hidden">
-        <Link
-          href="/chat?ref=intelligence&source=intelligence"
-          className="flex items-center justify-center w-14 h-14 bg-black text-white rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.18)] hover:opacity-90 transition-opacity"
-          aria-label="Talk to Agent"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-          </svg>
-        </Link>
-      </div>
     </main>
   );
 }

@@ -1,5 +1,6 @@
 // File: app/layout.js
 import "./globals.css";
+import "./rt.css";
 import Script from "next/script";
 import { roboto, robotoSlab } from "@/lib/fonts";
 import JsonLd from "@/components/JsonLd";
@@ -147,7 +148,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','${GTM_ID}');`}
         </Script>
       </head>
-      <body className={`${roboto.className} antialiased font-light`} suppressHydrationWarning>
+      <body className={`${roboto.className} ${robotoSlab.variable} antialiased font-light`} suppressHydrationWarning>
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -156,7 +157,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             style={{ display: "none", visibility: "hidden" }}
             title="Google Tag Manager"
           />
-          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`.rt-journey,.rt-stage,.rt-deck,.rt-tile{height:auto!important}.rt-stage,.rt-scene,.rt-turn,.rt-face{position:static!important}.rt-scene{opacity:1!important;transform:none!important;padding:12vh 6vw}.rt-tile,.rt-turn,.rt-face{transform:none!important;aspect-ratio:auto}.rt-face::before,.rt-face::after,.rt-controls,.rt-orbit,.rt-canvas,.rt-filters,.rt-footer-buttons,.rt-header button{display:none!important}[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <span className={robotoSlab.className} hidden aria-hidden />
         <LegacyServiceWorkerCleanup />

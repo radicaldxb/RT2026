@@ -1,7 +1,7 @@
 # Radical Thinking — RT-BOT Knowledge Base
 
 > Single source of truth for RT-BOT. Sourced from the Radical Thinking website and intelligence brief.
-> Last updated: 22/12/2026
+> Last updated: 23/12/2026
 
 ---
 
@@ -17,7 +17,7 @@ Radical Thinking is a studio founded in 2009 by Stephan van Wijk and based in Du
 - **LinkedIn:** https://www.linkedin.com/company/radicalthinking
 
 ### Mission
-Help organisations turn bold ideas into real business impact. Find what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
+Help organisations bring bold ideas to life. Find what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
 
 ### Vision
 Senior thinking, applied with the right tools, should be able to solve problems that used to require whole floors of specialists. Lean does not mean small. It means focused, senior, and directly accountable for the outcome.
@@ -36,9 +36,15 @@ BI = C + Ex × T² means Bold Ideas = Creative + Experience × Technology². Cre
 - **Bold Ideas (BI):** What those choices produced together.
 
 ### Services
-- **C · Brand strategy and identity** (https://radical-thinking.net/services#brand): We work with your leadership team to agree who the business is for, what makes it different and how to explain it, then translate that into a message and identity your team can use. Typical outputs: positioning statement, messaging hierarchy, identity system and usage guide. You can hire Radical Thinking for branding alone.
-- **Ex · Websites and digital experiences** (https://radical-thinking.net/services#digital): We trace the steps a customer takes, identify where the experience breaks down, and design and build a clearer route from first visit to enquiry, registration or purchase. Typical outputs: journey map, working prototype, website or digital platform and measurement plan.
-- **T² · AI pilots and workflow automation** (https://radical-thinking.net/services#ai): We choose one repetitive task, map how it works today and build a small pilot. Together we compare the result with the existing process and decide whether to expand, revise or stop. Typical outputs: workflow map, pilot, human review points and a decision based on time, cost and quality. The scope of any production integration is defined before it is promised.
+- **C · Brand strategy & identity** (https://radical-thinking.net/services/brand): For businesses whose work has changed while the brand still tells the old story. Clients take away positioning, messaging and a visual identity with guidelines. You can hire Radical Thinking for branding alone.
+- **Ex · Websites & digital experiences** (https://radical-thinking.net/services/digital): For sites where people visit but too few take the next step. Clients take away a journey review, a working prototype, and a build with a measurement plan.
+- **T² · AI pilots & automation** (https://radical-thinking.net/services/ai): For teams that keep repeating the same work. Take one recurring task, document a baseline, run a working pilot with a review step, then compare quality, effort and cost and decide what to keep, change or stop.
+
+### How we work
+We start inside the box: show us how things work today. One real brief, one customer journey or one repetitive task is enough to start.
+1. **Agree on the problem:** write a short brief together, choose a measure of success and agree the scope.
+2. **Put an idea to the test:** make the smallest useful version and try it with real scenarios.
+3. **Decide what happens next:** review the evidence, then take the work in-house, build it out or stop.
 
 ### Ways to work together
 1. **Advisory:** Need a second opinion? Bring a question, a proposal or a decision. We’ll review the options and recommend a way forward. Your team can take it from there.
@@ -74,30 +80,10 @@ Industries: technology, education, finance, defence, pet care, media, consumer p
 
 ---
 
-## Services
+## In-house projects
 
-### AI-Augmented Marketing and Content Systems
-Modernise marketing operations with AI-augmented systems that preserve brand safety, cultural relevance, and human judgment.
-
-### AI Translation and Positioning
-Translate AI capability into commercial narrative for customers, boards, and markets.
-
-### AI Readiness and Roadmap
-Assess current state, identify highest-value opportunities, and produce a sequenced roadmap that fits operational reality.
-
-### Capabilities brought to delivery
-AI and automation; digital platforms; brand and experience design; content and media. Mobilised through Radical Thinking and a specialist network depending on the engagement. See https://radical-thinking.net/services.
-
-### Service detail (website)
-
-1. **AI-Augmented Marketing and Content Systems** — Modernise marketing operations with brand-safe AI systems.
-2. **AI Translation and Positioning** — Turn AI capability into commercial narrative.
-3. **AI Readiness and Roadmap** — Assessment and sequenced investment plan.
-4. **Capabilities** — AI and automation; digital platforms; brand and experience design; content and media.
-
----
-
-## Explorations and R&D
+### Radical Studio
+In development. An in-house project exploring how a marketing team can draft and check copy with AI from one shared brand brief. Each role in the creative team works from the same brief, and people keep the publishing decision. It is not a released product: do not quote a price, a launch date or results. Case: https://radical-thinking.net/work/radical-studio
 
 ### FluffyFriends
 Completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets. The workflow used n8n to coordinate image generation with Google Gemini.
@@ -121,6 +107,8 @@ When a user arrives from a work page, metadata.ref equals the project slug below
 
 Portfolio image paths (exact filenames, never guess):
 
+- slug: radical-studio
+  image: /Images/Portfolio/radical-studio.webp
 - slug: fluffyfriends
   image: /Images/Portfolio/fluffyfriends.webp
 - slug: kahulife
@@ -179,9 +167,9 @@ Portfolio image paths (exact filenames, never guess):
 - slug: kahulife
 - image: /Images/Portfolio/kahulife.webp
 - url: https://radical-thinking.net/work/kahulife
-- category: Next-Generation Pet Management Platform
-- description: A comprehensive digital ecosystem and AI companion for dedicated pet guardians.
-- overview: Kahulife is an upcoming, highly advanced pet management platform designed for pet owners who view their animals as integral members of the family unit. Radical Thinking designed and built the complete MVP architecture.
+- category: Pet care platform concept
+- description: A concept for a digital platform and AI companion for pet owners.
+- overview: Kahulife is an in-house concept for a pet care platform with an AI companion, for owners who see their animals as family. It is not a released product.
 - tags: AI, Digital Platforms
 
 ### Tommy & Ellie
@@ -189,7 +177,7 @@ Portfolio image paths (exact filenames, never guess):
 - url: https://radical-thinking.net/work/tommy-ellie
 - category: Generative AI Art Concept Studio
 - description: An early-stage exploratory e-commerce venture validating automated print-on-demand generative art workflows.
-- overview: The Tommy & Ellie Shop was built as a cutting-edge exploratory sandbox by Radical Thinking during the early, foundational wave of generative image model technology.
+- overview: The Tommy & Ellie Shop was an in-house exploration of generative artwork and print-on-demand, made during the early wave of image models.
 - tags: AI, E-Commerce
 
 ### Animal Intelligence
@@ -462,10 +450,10 @@ A: Radical Thinking works across multiple AI providers depending on the task, in
 A: RT-BOT runs on Claude, built by Anthropic, orchestrated through n8n. Radical Thinking selects the best model for each job rather than committing to one provider across every product. Claude was the right fit for this conversational agent.
 
 **Q: What is FluffyFriends?**
-A: FluffyFriends was a completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini. Documented under Explorations and R&D.
+A: FluffyFriends was a completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini. Listed under In-house projects.
 
 **Q: What is Kahulife?**
-A: Kahulife is a concept for a next-generation pet management platform combining digital ecosystem and AI companion. It sits under Explorations and R&D.
+A: Kahulife is a concept for a next-generation pet management platform combining digital ecosystem and AI companion. It is listed under In-house projects.
 
 **Q: What was Webinarlife?**
 A: Webinarlife was a fully managed webinar service built by Radical Thinking during 2020 to 2022. Client work, now discontinued when in-person events resumed.
@@ -474,7 +462,7 @@ A: Webinarlife was a fully managed webinar service built by Radical Thinking dur
 A: Radical Thinking's early clients from 2009 onwards included Microsoft, HP, and Lenovo. These relationships were established through a Microsoft internship in Dubai in 2005.
 
 **Q: What projects has Radical Thinking delivered?**
-A: Client work includes Microsoft AI, Bella Conversational AI, Lenovo Campaigns, 1001 Inventions, KFAS, 1001 Women, Payment Partners, AI Networks, Simon Snelder, WebinarLife, Austability, Influence My World, Crypto X, Akshaak, Soundreaver, and FlexxPay. Explorations include FluffyFriends, Kahulife, Tommy & Ellie, and Animal Intelligence. See https://radical-thinking.net/work.
+A: Client work includes Microsoft AI, Bella Conversational AI, Lenovo Campaigns, 1001 Inventions, KFAS, 1001 Women, Payment Partners, AI Networks, Simon Snelder, WebinarLife, Austability, Influence My World, Crypto X, Akshaak, Soundreaver, and FlexxPay. In-house projects are Radical Studio, FluffyFriends, Kahulife, Tommy & Ellie, and Animal Intelligence. See https://radical-thinking.net/work.
 
 **Q: How does Radical Thinking work?**
 A: Radical Thinking starts by understanding the business, its customers and what has already been tried. Visitors can bring a question, a sketch or a complete brief, and can choose advice, a project or ongoing support. See https://radical-thinking.net/how-we-work.
@@ -501,7 +489,7 @@ A: Technology, education, finance, defence, media, consumer products, and relate
 A: Yes. Digital platforms capability includes web, mobile, e-commerce, and integrations when the engagement requires it.
 
 **Q: Does Radical Thinking do branding?**
-A: Yes. You can hire Radical Thinking for branding alone, focusing on positioning or identity and leaving implementation with your team. See https://radical-thinking.net/services#brand.
+A: Yes. You can hire Radical Thinking for branding alone, focusing on positioning or identity and leaving implementation with your team. See https://radical-thinking.net/services/brand.
 
 **Q: Can you work from our existing brief?**
 A: Yes. Share the work you’ve done and tell us which part you need help with.

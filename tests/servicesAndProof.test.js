@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { approvedTestimonials, testimonials } from "@/lib/testimonials";
-import { FORMULA, SERVICES, WAYS_TO_WORK, chatHref } from "@/lib/offer";
-import { FORMULA_STORY, matchesFilter } from "@/app/work/projectMeta";
+import { FORMULA, SERVICES, WAYS_TO_WORK, chatHref, serviceChatHref } from "@/lib/offer";
+import { CATALOGUE, FORMULA_STORY, WORK_FILTERS, filterProjects, getCatalogueEntry } from "@/app/work/projectMeta";
+import { SCENE_COUNT, STOPS, sceneAt } from "@/app/home/sceneMath";
+import { starterMessage } from "@/lib/chatStarter";
 import { portfolio } from "@/app/work/projects";
 
 describe("testimonials", () => {
@@ -43,40 +45,84 @@ describe("formula", () => {
   });
 });
 
-describe("services and engagement links", () => {
-  it("links to chat with context and without sending a message", () => {
-    for (const item of [...SERVICES, ...WAYS_TO_WORK]) {
-      const href = chatHref(item.chatRef, "test");
-      expect(href).not.toContain("message=");
-      expect(href).toContain(`ref=${item.chatRef}`);
+describe("services and chat links", () => {
+  it("carries context, and a starter only where one is defined", () => {
+    for (const way of WAYS_TO_WORK) {
+      const href = chatHref(way.chatRef, "test");
+      expect(href).toBe(`/chat?ref=${way.chatRef}&source=test`);
+    }
+    for (const service of SERVICES) {
+      const params = new URLSearchParams(serviceChatHref(service).split("?")[1]);
+      expect(params.get("ref")).toBe(service.chatRef);
+      expect(params.get("source")).toBe("services");
+      expect(params.get("message")).toBe(service.starter);
     }
   });
 
-  it("keeps every proof link pointed at an existing project", () => {
+  it("gives every service its own page and an existing related project", () => {
     const slugs = new Set(portfolio.map((item) => item.slug));
     for (const service of SERVICES) {
-      for (const proof of service.proof) {
-        expect(slugs.has(proof.href.replace("/work/", ""))).toBe(true);
-      }
+      expect(service.href).toBe(`/services/${service.id}`);
+      expect(slugs.has(service.proof.href.replace("/work/", ""))).toBe(true);
     }
   });
 });
 
-describe("work classification", () => {
-  it("excludes brand-only projects from the AI implementation filter", () => {
-    expect(matchesFilter("bella-conversational-ai", "ai")).toBe(false);
-    expect(matchesFilter("ai-networks", "ai")).toBe(false);
-    expect(matchesFilter("bella-conversational-ai", "brand")).toBe(true);
-    expect(matchesFilter("rt-agent", "ai")).toBe(true);
-    expect(matchesFilter("fluffyfriends", "ai")).toBe(true);
+describe("chat starter", () => {
+  it("prefers an explicit message", () => {
+    expect(starterMessage({ message: "Hello", ref: "kahulife", source: "portfolio" })).toBe("Hello");
   });
 
-  it("omits the technology field for Bella", () => {
+  it("still supports older portfolio and article links", () => {
+    expect(starterMessage({ ref: "payment-partners", source: "portfolio" })).toContain("payment partners");
+    expect(starterMessage({ ref: "ai-is-rocket-fuel", source: "insights" })).toContain("ai is rocket fuel");
+  });
+
+  it("leaves the input empty for general links", () => {
+    expect(starterMessage({ ref: "nav", source: "nav" })).toBe("");
+    expect(starterMessage({ ref: "insights", source: "insights" })).toBe("");
+    expect(starterMessage()).toBe("");
+  });
+});
+
+describe("work catalogue", () => {
+  it("lists 18 client and 5 in-house projects, led by Radical Studio", () => {
+    expect(filterProjects("all", "client")).toHaveLength(18);
+    const inHouse = filterProjects("all", "in-house");
+    expect(inHouse).toHaveLength(5);
+    expect(inHouse[0]).toMatchObject({ slug: "radical-studio", status: "In development" });
+  });
+
+  it("has a case page for every entry and no duplicates", () => {
+    const pages = new Set(portfolio.map((item) => item.slug));
+    const slugs = CATALOGUE.map((item) => item.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(slugs.every((slug) => pages.has(slug))).toBe(true);
+    expect(portfolio.every((item) => getCatalogueEntry(item.slug))).toBe(true);
+  });
+
+  it("offers exactly four filters and uses only those areas", () => {
+    expect(WORK_FILTERS.map((item) => item.label)).toEqual(["All", "Creative", "Experience", "Technology"]);
+    const areas = new Set(WORK_FILTERS.slice(1).map((item) => item.id));
+    expect(CATALOGUE.every((item) => item.areas.length && item.areas.every((area) => areas.has(area)))).toBe(true);
+  });
+
+  it("keeps brand work for AI companies out of Technology", () => {
+    expect(getCatalogueEntry("bella-conversational-ai").areas).toEqual(["creative"]);
+    expect(getCatalogueEntry("ai-networks").areas).toEqual(["creative"]);
     expect(FORMULA_STORY["bella-conversational-ai"].technology).toBeUndefined();
-    expect(FORMULA_STORY.fluffyfriends.technology).toBeTruthy();
   });
 
-  it("includes the RT Agent case study", () => {
-    expect(portfolio.some((item) => item.slug === "rt-agent")).toBe(true);
+  it("shows commerce, platforms and installations under Technology, not only AI", () => {
+    const slugs = filterProjects("technology").map((item) => item.slug);
+    expect(slugs).toEqual(expect.arrayContaining(["akshaak", "webinarlife", "1001-inventions-games", "radical-studio"]));
+  });
+});
+
+describe("homepage scenes", () => {
+  it("lands each control target in its own scene", () => {
+    const ratio = 1 / 3.4;
+    STOPS.slice(0, SCENE_COUNT - 1).forEach((stop, index) => expect(sceneAt(stop, ratio)).toBe(index));
+    expect(sceneAt(1 + ratio, ratio)).toBe(SCENE_COUNT - 1);
   });
 });

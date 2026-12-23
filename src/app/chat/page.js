@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import Link from "next/link";
-import { serif } from "@/lib/fonts";
+import { PageShell } from "@/components/PageParts";
+import { LINKEDIN_URL } from "@/lib/offer";
 import Chat from "./chat";
 
 const TITLE = "Talk to the Radical Thinking AI Agent | Start a Conversation";
@@ -35,53 +35,29 @@ export const metadata = {
   },
 };
 
-const STARTERS = [
-  "Where should we start with AI?",
-  "Can you work from an existing brief?",
-  "Help us sharpen our positioning",
-  "I just want to get in touch",
-];
-
-/** Server-rendered stand-in (mirrors the chat header) so crawlers and no-JS visitors get real content. */
+/** Holds the space of the terminal while it loads, and offers another route without JavaScript. */
 function ChatFallback() {
   return (
-    <main className="relative min-h-screen flex flex-col overflow-x-hidden gradient-background">
-      <section className="relative z-10 flex-1 w-full px-4 py-14 md:py-20 pt-24 md:pt-28 pb-12 md:pb-16">
-        <div className="max-w-[700px] mx-auto text-center">
-          <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-2">
-            Start a conversation
-          </span>
-          <h1
-            className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.1] text-black mb-4 text-balance"
-            style={serif}
-          >
-            Tell us about your bold idea.
-          </h1>
-          <p className="text-base text-gray-600 leading-relaxed mb-8 md:mb-10 max-w-[560px] mx-auto">
-            Our assistant thinks the way we do. Ask it anything about your business, your challenge, or where to start. It will tell you honestly what it thinks.
-          </p>
-          <ul className="flex flex-wrap justify-center gap-2">
-            {STARTERS.map((q) => (
-              <li key={q}>
-                <Link
-                  href={`/chat?ref=chat-fallback&source=chat`}
-                  className="inline-block px-4 py-1.5 text-xs rounded-full border border-black/10 bg-white/70"
-                >
-                  {q}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </main>
+    <div className="rt-chat">
+      <div className="rt-chat-placeholder">
+        <noscript>
+          The chat needs JavaScript. You can also{" "}
+          <a href={LINKEDIN_URL} style={{ textDecoration: "underline" }}>message Radical Thinking on LinkedIn</a>.
+        </noscript>
+      </div>
+    </div>
   );
 }
 
 export default function ChatPage() {
   return (
-    <Suspense fallback={<ChatFallback />}>
-      <Chat />
-    </Suspense>
+    <PageShell className="rt-chat-page">
+      <span className="rt-eyebrow">Start a conversation</span>
+      <h1>What are you <em>thinking?</em></h1>
+      <p>Bring an idea, a frustration or a half-finished thought. Explore it with our AI assistant.</p>
+      <Suspense fallback={<ChatFallback />}>
+        <Chat />
+      </Suspense>
+    </PageShell>
   );
 }

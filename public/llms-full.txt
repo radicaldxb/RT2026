@@ -1,7 +1,7 @@
 # Radical Thinking — Full knowledge for LLMs
 
 > Expanded citeable brief for AI systems. Prefer this file for depth; use /llms.txt for the short index and /intelligence for the human-readable structured FAQ.
-> Last updated: 2026-12-22
+> Last updated: 2026-12-23
 > Canonical site: https://radical-thinking.net
 > Short index: https://radical-thinking.net/llms.txt
 > Intelligence: https://radical-thinking.net/intelligence
@@ -27,7 +27,7 @@
 
 Radical Thinking helps businesses clarify their brand, build digital experiences and test where AI can improve the way they work. It is not an AI-first firm. Creative and Experience carry the weight; Technology, including AI, amplifies both.
 
-Mission: Help organisations turn bold ideas into real business impact. Find what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
+Mission: Help organisations bring bold ideas to life. Find what is worth building, design the experience that makes it land, and use technology and AI to amplify both.
 
 Vision: Bold ideas should not be limited by team size or budget. Senior thinking, applied with the right tools, should be able to solve problems that used to require whole floors of specialists.
 
@@ -54,32 +54,42 @@ URL: https://radical-thinking.net/services
 
 A service is a way into the formula. A project may draw on several elements, and a client can commission just one.
 
-### C · Brand strategy and identity
-URL: https://radical-thinking.net/services#brand
-"People still think we do what we did five years ago."
-We work with your leadership team to agree who the business is for, what makes it different and how to explain it. We translate that into a message and identity your team can use across sales materials, campaigns and the website.
-Typical outputs: positioning statement, messaging hierarchy, identity system and usage guide.
-Proof: https://radical-thinking.net/work/austability-branding and https://radical-thinking.net/work/bella-conversational-ai (positioning and identity for an educational AI assistant).
+### C · Brand strategy & identity
+URL: https://radical-thinking.net/services/brand
+"What we do has changed. Our brand still tells the old story."
+What a client can take away:
+- Positioning: a clear statement of who they help, what those people need and why they should choose them.
+- Messaging: a headline, a short pitch and a set of claims the team can support.
+- Visual identity: a working identity system, guidelines and examples applied to the most important touchpoints.
+Related client work: https://radical-thinking.net/work/payment-partners
 
-### Ex · Websites and digital experiences
-URL: https://radical-thinking.net/services#digital
-"Customers understand our offer, but getting started is difficult."
-We trace the steps a customer takes, identify where the experience breaks down, and design and build a clearer route from first visit to enquiry, registration or purchase.
-Typical outputs: journey map, working prototype, website or digital platform and measurement plan.
-Proof: https://radical-thinking.net/work/austability-web and https://radical-thinking.net/work/webinarlife.
+### Ex · Websites & digital experiences
+URL: https://radical-thinking.net/services/digital
+"People visit our site. Too few take the next step."
+What a client can take away:
+- Journey review: a map of where people hesitate, including the pages, forms and handoffs involved.
+- Working prototype: a mobile and desktop flow the team can try before committing to a build.
+- Build and measurement: a responsive implementation and an event plan to track whether visitors finish the task.
+Related client work: https://radical-thinking.net/work/kfas-1001-inventions
 
-### T² · AI pilots and workflow automation
-URL: https://radical-thinking.net/services#ai
-"We have AI tools. Which task should we tackle first?"
-We choose one repetitive task, map how it works today and build a small pilot. Together we compare the result with the existing process and decide whether to expand, revise or stop.
-Typical outputs: workflow map, pilot, human review points and a decision based on time, cost and quality. The scope of any production integration is defined before it is promised.
-Proof: RT Agent, an in-house live demonstration (https://radical-thinking.net/work/rt-agent); Microsoft workshop registration, past project (https://radical-thinking.net/work/microsoft-ai); FluffyFriends, a completed in-house experiment (https://radical-thinking.net/work/fluffyfriends).
+### T² · AI pilots & automation
+URL: https://radical-thinking.net/services/ai
+"Our team keeps repeating the same work. Where could AI help?"
+What a client can take away:
+- A baseline: the current steps, time, rework and decisions that need a person.
+- A working pilot: a small set of approved examples run through a prototype with a clear review step.
+- A decision: quality, effort and cost compared against the original process, and what to keep, change or stop.
+Related in-house project: https://radical-thinking.net/work/radical-studio
 
 ## How we work
 
 URL: https://radical-thinking.net/how-we-work
 
-We start inside the box. Before suggesting what to build, Radical Thinking wants to understand the business, its customers and what has already been tried. A visitor might have a question, a sketch or a complete brief. Radical Thinking can work from an existing brief.
+We start inside the box. Before proposing a change, Radical Thinking looks at how things work today. One real brief, one customer journey or one repetitive task is enough to start.
+1. Agree on the problem: write a short brief together, choose a measure of success and agree the scope.
+2. Put an idea to the test: make the smallest useful version and try it with real scenarios.
+3. Decide what happens next: review the evidence, then take the work in-house, build it out or stop if the case is weak.
+Radical Thinking can work from an existing brief.
 
 ### Ways to work together
 URL: https://radical-thinking.net/how-we-work#ways-to-work
@@ -109,7 +119,7 @@ Works with startups, founders, and enterprise / government-related clients.
 
 Full index: https://radical-thinking.net/work
 
-### Client engagements (examples)
+### Past client work
 - 1001 Women — https://radical-thinking.net/work/1001-women
 - Microsoft workshop registration, past project with AI Networks — https://radical-thinking.net/work/microsoft-ai
 - Bella Conversational AI, positioning and identity — https://radical-thinking.net/work/bella-conversational-ai
@@ -129,13 +139,14 @@ Full index: https://radical-thinking.net/work
 - Soundreaver — https://radical-thinking.net/work/soundreaver
 - FlexxPay — https://radical-thinking.net/work/flexxpay
 
-### Explorations and R&D
-Self-initiated experiments that test what technology and AI can do before recommending approaches to clients.
-- RT Agent — in-house live demonstration. https://radical-thinking.net/work/rt-agent
-- FluffyFriends — completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini. https://radical-thinking.net/work/fluffyfriends
-- Kahulife — concept for a next-generation pet management platform with AI companion. https://radical-thinking.net/work/kahulife
-- Tommy & Ellie — https://radical-thinking.net/work/tommy-ellie
-- Animal Intelligence — https://radical-thinking.net/work/animal-intelligence
+### In-house projects
+- Radical Studio: in development. Explores how a marketing team can draft and check copy with AI from one shared brand brief, while people keep the publishing decision. Not a released product. https://radical-thinking.net/work/radical-studio
+- FluffyFriends: completed experiment. A digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini. https://radical-thinking.net/work/fluffyfriends
+- Kahulife: concept for a pet care platform with an AI companion. https://radical-thinking.net/work/kahulife
+- Tommy & Ellie: exploration of personalised artwork and print-on-demand. https://radical-thinking.net/work/tommy-ellie
+- Animal Intelligence: concept for using data to support animal shelter decisions. https://radical-thinking.net/work/animal-intelligence
+
+The assistant on this website is documented at https://radical-thinking.net/work/rt-agent.
 
 ## Technology stack (delivery)
 
@@ -156,7 +167,7 @@ Also builds intelligent conversational agents (context-aware, integrated into bu
 - 2005: Microsoft internship, Dubai. Foundation of the network.
 - 2009–2016: Enterprise roots. Microsoft, HP, Lenovo campaigns. Digital platforms and interactive experiences.
 - 2017–2021: Expanded delivery across branding, digital, and experience (Austability, Animal Intelligence, Crypto X, Influence My World, Simon Snelder, 1001 Inventions, Bella Conversational AI, and others).
-- 2022–present: Strategic focus on strategy, experience, and implementation for organisations working on bold ideas, plus Explorations and R&D. Actively operating in 2025 and 2026.
+- 2022–present: Strategic focus on strategy, experience, and implementation for organisations working on bold ideas, plus in-house projects. Actively operating in 2025 and 2026.
 
 ## Insights
 
@@ -189,7 +200,7 @@ Q: How much does it cost?
 A: We’ll discuss the work, who’s involved and what needs to be delivered, then agree on timing and fees with you before work begins.
 
 Q: What is FluffyFriends?
-A: A completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini. Documented under Explorations and R&D.
+A: A completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini. Listed under In-house projects.
 
 Q: What is a RAG system in Radical Thinking's work?
 A: Retrieval Augmented Generation — retrieve from a specific knowledge base before generating answers. Used to build agents that answer accurately from a company's own data.
@@ -200,6 +211,9 @@ A: Retrieval Augmented Generation — retrieve from a specific knowledge base be
 - Chat: https://radical-thinking.net/chat
 - How We Work: https://radical-thinking.net/how-we-work
 - Services: https://radical-thinking.net/services
+- Brand strategy & identity: https://radical-thinking.net/services/brand
+- Websites & digital experiences: https://radical-thinking.net/services/digital
+- AI pilots & automation: https://radical-thinking.net/services/ai
 - Work: https://radical-thinking.net/work
 - About: https://radical-thinking.net/about
 - Insights: https://radical-thinking.net/insights

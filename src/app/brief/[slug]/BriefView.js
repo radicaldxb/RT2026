@@ -7,7 +7,6 @@ import remarkGfm from "remark-gfm";
 import { robotoSlab, serif } from "@/lib/fonts";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
-import SoftBackground from "@/components/SoftBackground";
 
 const markdownComponents = {
   h2: ({ node, ...props }) => (
@@ -29,13 +28,11 @@ export default function BriefView({ content, formattedDate }) {
     <main className="relative flex flex-col w-full min-h-screen overflow-x-clip">
       <span className={robotoSlab.className} hidden aria-hidden />
 
-      <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
-        <SoftBackground />
-      </div>
+      <div className="rt-fog" aria-hidden />
 
       <Nav />
 
-      <section className="relative z-10 flex-1 w-full px-4 py-14 md:py-20 pt-24 md:pt-28 pb-12 md:pb-16">
+      <section className="relative z-10 flex-1 w-full px-4 py-14 md:py-20 pt-6 md:pt-8 pb-12 md:pb-16">
         <div className="max-w-[680px] mx-auto">
           <div className="rounded-2xl border border-[#e8e4dc]/90 bg-white p-6 md:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
             <div className="flex justify-center mb-8">
@@ -48,7 +45,7 @@ export default function BriefView({ content, formattedDate }) {
               />
             </div>
 
-            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] text-center mb-2">
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#595760] text-center mb-2">
               A conversation with RT-BOT
             </p>
             <p className="text-sm text-gray-500 text-center mb-8">{formattedDate}</p>

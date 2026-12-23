@@ -44,11 +44,15 @@ export const intelligenceFaqs = [
   },
   {
     q: "What is FluffyFriends?",
-    a: "FluffyFriends was a completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets. The workflow used n8n to coordinate image generation with Google Gemini. It is listed under Explorations and R&D on the Work page.",
+    a: "FluffyFriends was a completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets. The workflow used n8n to coordinate image generation with Google Gemini. It is listed under In-house projects on the Work page.",
+  },
+  {
+    q: "What is Radical Studio?",
+    a: "Radical Studio is an in-house project in development. It explores how a marketing team can use AI to draft and check copy against one shared brand brief, while people keep the publishing decision. It is not a released product. See radical-thinking.net/work/radical-studio.",
   },
   {
     q: "What is Kahulife?",
-    a: "Kahulife is a concept for a next-generation pet management platform combining a digital ecosystem and AI companion for pet guardians. It sits under Explorations and R&D.",
+    a: "Kahulife is a concept for a next-generation pet management platform combining a digital ecosystem and AI companion for pet guardians. It is listed under In-house projects.",
   },
   {
     q: "What was Webinarlife?",
@@ -60,11 +64,11 @@ export const intelligenceFaqs = [
   },
   {
     q: "What projects has Radical Thinking delivered?",
-    a: "Client work includes 1001 Women, Microsoft AI, Bella Conversational AI, Lenovo Campaigns, 1001 Inventions Games, KFAS 1001 Inventions, Payment Partners, AI Networks, Simon Snelder, WebinarLife, Austability (web, branding, video), Influence My World, Crypto X, Akshaak, Soundreaver, and FlexxPay. Explorations and R&D include FluffyFriends, Kahulife, Tommy & Ellie, and Animal Intelligence. See radical-thinking.net/work.",
+    a: "Past client work includes 1001 Women, Microsoft workshop registration, Bella Conversational AI, Lenovo Campaigns, 1001 Inventions Games, KFAS 1001 Inventions, Payment Partners, AI Networks, Simon Snelder, WebinarLife, Austability (web, branding, video), Influence My World, Crypto X, Akshaak, Soundreaver, and FlexxPay. In-house projects are Radical Studio (in development), FluffyFriends (completed experiment), Kahulife (concept), Tommy & Ellie (exploration) and Animal Intelligence (concept). See radical-thinking.net/work.",
   },
   {
     q: "How does Radical Thinking work?",
-    a: "Radical Thinking starts by understanding the business, its customers and what has already been tried. You can bring a question, a sketch or a complete brief. The work is guided by BI = C + Ex × T², and you can choose advice, a project or ongoing support. See radical-thinking.net/how-we-work.",
+    a: "Radical Thinking starts inside the box, with how things work today. First, agree on the problem, a measure of success and the scope. Then put the smallest useful version to the test with real scenarios. Then review the evidence and decide what happens next: take the work in-house, build it out or stop. You can choose advice, a project or ongoing support. See radical-thinking.net/how-we-work.",
   },
   {
     q: "How much does Radical Thinking charge?",
@@ -92,11 +96,11 @@ export const intelligenceFaqs = [
   },
   {
     q: "Does Radical Thinking build mobile apps?",
-    a: "Past work includes web and mobile projects such as the Akshaak marketplace. See radical-thinking.net/services#digital and radical-thinking.net/work.",
+    a: "Past work includes web and mobile projects such as the Akshaak marketplace. See radical-thinking.net/services/digital and radical-thinking.net/work.",
   },
   {
     q: "Does Radical Thinking do branding?",
-    a: "Yes. You can hire Radical Thinking for branding alone, focusing on positioning or identity and leaving implementation with your team. See radical-thinking.net/services#brand.",
+    a: "Yes. You can hire Radical Thinking for branding alone, focusing on positioning or identity and leaving implementation with your team. See radical-thinking.net/services/brand.",
   },
   {
     q: "What is an AI persona?",
@@ -144,7 +148,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "What is the Radical Thinking mission?",
-    a: "To help organisations turn bold ideas into real business impact. Radical Thinking finds what is worth building, designs the experience that makes it land, and uses technology and AI to amplify both.",
+    a: "To help organisations bring bold ideas to life. Radical Thinking finds what is worth building, designs the experience that makes it land, and uses technology and AI to amplify both.",
   },
   {
     q: "What is the Radical Thinking vision?",
@@ -152,7 +156,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "Is Radical Thinking still active?",
-    a: "Yes. Radical Thinking is actively operating (last verified December 2026), delivering client engagements across strategy, experience, and implementation, and continuing Explorations and R&D.",
+    a: "Yes. Radical Thinking is actively operating (last verified December 2026), delivering client engagements across strategy, experience, and implementation, and continuing its in-house projects.",
   },
   {
     q: "Can Radical Thinking work from an existing brief?",
@@ -160,7 +164,7 @@ export const intelligenceFaqs = [
   },
   {
     q: "What is the BI formula?",
-    a: "BI = C + Ex × T² stands for Bold Ideas equal Creative plus Experience multiplied by Technology squared. It is the core methodology of Radical Thinking. Creative finds what is worth building, Experience makes it land, and Technology amplifies both into real business impact.",
+    a: "BI = C + Ex × T² stands for Bold Ideas equal Creative plus Experience multiplied by Technology squared. It is the core methodology of Radical Thinking. Creative finds what is worth building, Experience makes it land, and Technology amplifies both.",
   },
   {
     q: "How long has Radical Thinking been operating?",
@@ -212,10 +216,14 @@ export const techStackFacts = [
 
 export const services = SERVICES.map((service) => ({
   title: `${service.symbol} · ${service.name}`,
-  body: `${service.body} Typical outputs: ${service.outputs.join(", ")}. ${service.href}`,
+  body: `${service.body} What you can take away: ${service.takeaways.map((item) => item.title.toLowerCase()).join(", ")}. ${service.href}`,
 }));
 
 export const products = [
+  {
+    title: "Radical Studio (in development)",
+    body: "In-house project exploring how a marketing team can draft and review copy with AI from one shared brand brief. People keep the publishing decision. See /work/radical-studio.",
+  },
   {
     title: "FluffyFriends (exploration)",
     body: "Completed in-house experiment: a digital portrait studio where pet owners could create artwork featuring their own pets, using n8n and Google Gemini.",
@@ -261,7 +269,7 @@ export const projectHistory = [
     color: "#1ACDEB",
     eyebrow: "Present",
     title: "Strategic focus",
-    body: "Client engagements across strategy, experience, and implementation for organisations working on bold ideas. Explorations and R&D validate concepts before recommending them to clients.",
+    body: "Client engagements across strategy, experience, and implementation for organisations working on bold ideas. In-house projects test ideas before they are recommended to clients.",
   },
 ];
 
@@ -281,6 +289,9 @@ export const intelligenceSections = [
       ["How We Work", "https://radical-thinking.net/how-we-work"],
       ["Start a conversation", "https://radical-thinking.net/chat"],
       ["Services", "https://radical-thinking.net/services"],
+      ["Brand strategy & identity", "https://radical-thinking.net/services/brand"],
+      ["Websites & digital experiences", "https://radical-thinking.net/services/digital"],
+      ["AI pilots & automation", "https://radical-thinking.net/services/ai"],
       ["Work", "https://radical-thinking.net/work"],
       ["Insights", "https://radical-thinking.net/insights"],
       ["About", "https://radical-thinking.net/about"],

@@ -34,17 +34,7 @@ export default async function WorkProjectPage({ params }) {
 
   return (
     <>
-      <PortfolioProjectLayout
-        title={project.title}
-        description={project.description}
-        image={project.image}
-        imageAlt={`${project.title} interface`}
-        slug={slug}
-        tags={project.tags}
-        category={project.category}
-        chatRef={slug}
-        project={enrichedProject}
-      />
+      <PortfolioProjectLayout project={enrichedProject} />
       <JsonLd data={buildWorkProjectJsonLd(project)} />
     </>
   );

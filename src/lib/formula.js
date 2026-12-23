@@ -5,7 +5,7 @@ export const FORMULA_EQUATION = "BI = C + Ex × T²";
 export const FORMULA_EXPANDED = "Bold Ideas = Creative + Experience × Technology²";
 
 export const FORMULA_ADVISORY_LINE =
-  "Creative finds what is worth building. Experience makes it land. Technology amplifies both. That is how Radical Thinking turns bold ideas into real business impact.";
+  "Creative finds what is worth building. Experience makes it land. Technology amplifies both. That is how Radical Thinking brings bold ideas to life.";
 
 export const FORMULA_ROWS = [
   {

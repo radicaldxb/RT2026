@@ -1,6 +1,5 @@
 /**
  * Shared public source for the proposition, services, ways of working and contact.
- * Proposed service commitments are for founder review before release.
  */
 
 export const LINKEDIN_URL = "https://www.linkedin.com/company/radicalthinking";
@@ -15,70 +14,32 @@ export const FORMULA = {
     "Bold Ideas come from Creative thinking and Experience, amplified by Technology squared. The square expresses amplification. Technology may include AI, web platforms or interactive systems.",
 };
 
-export const FORMULA_ELEMENTS = [
-  {
-    key: "creative",
-    symbol: "C",
-    label: "Creative",
-    color: "#1ACDEB",
-    question: "What idea is worth pursuing?",
-    shows: "A specific concept or positioning decision",
-  },
-  {
-    key: "experience",
-    symbol: "Ex",
-    label: "Experience",
-    color: "#E18949",
-    question: "What should someone feel or be able to do?",
-    shows: "A customer action, interaction or change in perception",
-  },
-  {
-    key: "technology",
-    symbol: "T²",
-    label: "Technology",
-    color: "#6B17DA",
-    question: "What makes the idea and experience possible or extends their reach?",
-    shows: "The mechanism and what it enabled. AI is one example.",
-  },
-  {
-    key: "bold",
-    symbol: "BI",
-    label: "Bold Ideas",
-    color: "#0a0a0a",
-    question: "What did those choices produce together?",
-    shows: "The resulting product, service or experience",
-  },
-];
-
 export const SERVICES = [
   {
     id: "brand",
     symbol: "C",
     element: "Creative",
     color: "#1ACDEB",
-    name: "Brand strategy and identity",
+    name: "Brand strategy & identity",
     shortName: "Brand strategy & identity",
-    href: "/services#brand",
-    question: "People still think we do what we did five years ago.",
-    body: "We work with your leadership team to agree who the business is for, what makes it different and how to explain it. We translate that into a message and identity your team can use across sales materials, campaigns and the website.",
-    deliverable: "Positioning statement",
-    outputs: ["Positioning statement", "Messaging hierarchy", "Identity system", "Usage guide"],
-    clientProvides: "Access to your leadership team, your current materials and what you know about your customers.",
-    receives: "A positioning statement, messaging hierarchy, identity system and usage guide your team can apply.",
-    ends: "The work ends with the agreed message and identity, ready for your team or for us to carry into sales materials, campaigns and the website.",
-    proof: [
-      { href: "/work/austability-branding", label: "Austability branding", note: "Past client work · Brand" },
-      {
-        href: "/work/bella-conversational-ai",
-        label: "Bella",
-        note: "Past client work · Positioning and identity for an educational AI assistant",
-      },
+    href: "/services/brand",
+    question: "What we do has changed. Our brand still tells the old story.",
+    title: ["Make your brand", "catch up."],
+    body: "If your best sales conversation explains your business better than your website does, let’s capture what makes that conversation work.",
+    takeaways: [
+      { title: "Positioning", text: "A clear statement of who you help, what they need and why they should choose you." },
+      { title: "Messaging", text: "A headline, a short pitch and a set of claims your team can support." },
+      { title: "Visual identity", text: "A working identity system, guidelines and examples applied to your most important touchpoints." },
     ],
-    connection: {
-      text: "The Austability identity carried into its website. See how the brand work continued into the digital experience.",
-      links: [{ href: "/work/austability-web", label: "Austability web" }],
+    start: "Bring your current pitch and a brief you recently won. We’ll look at which details helped the client decide.",
+    proof: {
+      label: "Related client work",
+      href: "/work/payment-partners",
+      title: "Payment Partners",
+      text: "How a payments consultancy built a consistent identity for a highly regulated market.",
     },
-    cta: "Discuss our positioning",
+    cta: "Discuss my brand",
+    starter: "Our brand no longer reflects what we do.",
     chatRef: "service-brand",
   },
   {
@@ -86,33 +47,26 @@ export const SERVICES = [
     symbol: "Ex",
     element: "Experience",
     color: "#E18949",
-    name: "Websites and digital experiences",
+    name: "Websites & digital experiences",
     shortName: "Digital experiences",
-    href: "/services#digital",
-    question: "Customers understand our offer, but getting started is difficult.",
-    body: "We trace the steps a customer takes, identify where the experience breaks down, and design and build a clearer route from first visit to enquiry, registration or purchase.",
-    deliverable: "Website or digital platform",
-    outputs: ["Journey map", "Working prototype", "Website or digital platform", "Measurement plan"],
-    clientProvides: "Your current website or product, what customers need to do, and access to the people who handle enquiries or registrations.",
-    receives: "A journey map, a working prototype, the website or digital platform, and a measurement plan.",
-    ends: "The work ends with the agreed website or digital experience handed over, with a plan for measuring how people use it.",
-    proof: [
-      { href: "/work/austability-web", label: "Austability web", note: "Past client work · Web" },
-      { href: "/work/webinarlife", label: "WebinarLife", note: "Digital platform" },
+    href: "/services/digital",
+    question: "People visit our site. Too few take the next step.",
+    title: ["Make the next step", "obvious."],
+    body: "Pick one thing a visitor should be able to do. We’ll design and test the route from their first question to that action.",
+    takeaways: [
+      { title: "Journey review", text: "A map of where people hesitate, including the pages, forms and handoffs involved." },
+      { title: "Working prototype", text: "A mobile and desktop flow your team can try before committing to a build." },
+      { title: "Build & measurement", text: "A responsive implementation and an event plan to track whether visitors finish the task." },
     ],
-    relatedStory: {
-      text: "Austability is one client story across identity, website and film.",
-      links: [
-        { href: "/work/austability-branding", label: "Identity" },
-        { href: "/work/austability-web", label: "Website" },
-        { href: "/work/austability-video", label: "Film" },
-      ],
+    start: "Bring a URL and the action you want more people to complete. We’ll walk through it together.",
+    proof: {
+      label: "Related client work",
+      href: "/work/kfas-1001-inventions",
+      title: "KFAS × 1001 Inventions",
+      text: "How festival visitors could find an event and book a time slot from their phones.",
     },
-    connection: {
-      text: "For Microsoft workshop registration, signing up through a conversation changed the steps a participant took. Participants entered their details in a conversation on the event page.",
-      links: [{ href: "/work/microsoft-ai", label: "Microsoft workshop registration" }],
-    },
-    cta: "Review our customer journey",
+    cta: "Discuss my website",
+    starter: "People visit our site but rarely enquire.",
     chatRef: "service-digital",
   },
   {
@@ -120,40 +74,42 @@ export const SERVICES = [
     symbol: "T²",
     element: "Technology",
     color: "#6B17DA",
-    name: "AI pilots and workflow automation",
+    name: "AI pilots & automation",
     shortName: "AI & automation",
-    href: "/services#ai",
-    question: "We have AI tools. Which task should we tackle first?",
-    body: "We choose one repetitive task, map how it works today and build a small pilot. Together we compare the result with the existing process and decide whether to expand, revise or stop.",
-    deliverable: "AI pilot",
-    outputs: [
-      "Workflow map",
-      "Pilot",
-      "Human review points",
-      "A decision based on time, cost and quality",
+    href: "/services/ai",
+    question: "Our team keeps repeating the same work. Where could AI help?",
+    title: ["Where does AI", "earn its place?"],
+    body: "Take one recurring task. Test it with real examples and agree what good looks like before you invest in a rollout.",
+    takeaways: [
+      { title: "A baseline", text: "Document the current steps, time, rework and decisions that need a person." },
+      { title: "A working pilot", text: "Run a small set of approved examples through a prototype with a clear review step." },
+      { title: "A decision", text: "Compare quality, effort and cost against the original process. Decide what to keep, change or stop." },
     ],
-    clientProvides: "One repetitive task to examine, how it works today, and the people who do or review that work.",
-    receives: "A workflow map, a small pilot, agreed human review points, and a decision based on time, cost and quality.",
-    ends: "The pilot ends with that decision. The scope of any production integration is defined separately before it is promised.",
-    proof: [
-      { href: "/work/rt-agent", label: "RT Agent", note: "In-house · Live demonstration" },
-      {
-        href: "/work/microsoft-ai",
-        label: "Microsoft workshop registration",
-        note: "Past project · Conversational registration",
-      },
-      {
-        href: "/work/fluffyfriends",
-        label: "FluffyFriends",
-        note: "In-house · Completed experiment",
-      },
-    ],
-    connection: {
-      text: "Before discussing any AI tool, we define the action the customer or colleague needs to take and where a person reviews the result.",
-      links: [{ href: "/how-we-work", label: "How we work" }],
+    start: "Bring one repeated task and a sample of an output your team would approve. Leave confidential details out.",
+    proof: {
+      label: "Related in-house project",
+      href: "/work/radical-studio",
+      title: "Radical Studio",
+      text: "How we’re testing AI for brand review.",
     },
-    cta: "Explore one AI use case",
+    cta: "Discuss a pilot",
+    starter: "I want to test AI on a recurring task.",
     chatRef: "service-ai",
+  },
+];
+
+export const HOW_STEPS = [
+  {
+    title: "Agree on the problem",
+    text: "You bring an example and the people closest to it. Together we write a short brief, choose a measure of success and agree the scope.",
+  },
+  {
+    title: "Put an idea to the test",
+    text: "We make the smallest useful version. Your team tries it with real scenarios and decides what needs to change.",
+  },
+  {
+    title: "Decide what happens next",
+    text: "Review the evidence together. Take the work in-house, ask us to build it out or stop if the case is weak.",
   },
 ];
 
@@ -181,9 +137,6 @@ export const WAYS_TO_WORK = [
   },
 ];
 
-export const WAYS_SUMMARY =
-  "You can ask for advice, commission a project or choose ongoing support. Each choice works on its own and is available across all three services.";
-
 export const WORK_FAQS = [
   {
     q: "Can you work from our existing brief?",
@@ -203,6 +156,14 @@ export const WORK_FAQS = [
   },
 ];
 
-export function chatHref(ref, source) {
-  return `/chat?ref=${encodeURIComponent(ref)}&source=${encodeURIComponent(source)}`;
+/** `message` is placed in the chat input for the visitor to edit. It is never sent for them. */
+export function chatHref(ref, source, message) {
+  const params = [["ref", ref], ["source", source], ["message", message]]
+    .filter(([, value]) => value)
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`);
+  return `/chat?${params.join("&")}`;
+}
+
+export function serviceChatHref(service, source = "services") {
+  return chatHref(service.chatRef, source, service.starter);
 }

@@ -3,6 +3,7 @@ import { portfolio } from "./projects";
 const BASE_URL = "https://radical-thinking.net";
 
 const WORK_OG_IMAGES = {
+  "radical-studio": "/Images/OG/OG-Work-Radical-Studio.webp",
   fluffyfriends: "/Images/OG/OG-Work-Fluffyfriends.webp",
   kahulife: "/Images/OG/OG-Work-Kahulife.webp",
   "tommy-ellie": "/Images/OG/OG-Work-Tommy-Ellie.webp",
@@ -63,16 +64,17 @@ export function getWorkProjectOverview(project) {
 export function buildWorkProjectMetadata(project) {
   const ogSrc = getWorkProjectOgImage(project);
   const imageUrl = resolveImageUrl(ogSrc);
+  const description = project.metaDescription || project.description;
 
   return {
     title: `${project.title} | Radical Thinking Work`,
-    description: project.description,
+    description,
     alternates: {
       canonical: `${BASE_URL}/work/${project.slug}`,
     },
     openGraph: {
       title: `${project.title} | Radical Thinking`,
-      description: project.description,
+      description,
       url: `${BASE_URL}/work/${project.slug}`,
       siteName: "Radical Thinking",
       images: imageUrl
@@ -89,7 +91,7 @@ export function buildWorkProjectMetadata(project) {
     twitter: {
       card: "summary_large_image",
       title: `${project.title} | Radical Thinking`,
-      description: project.description,
+      description,
       images: imageUrl ? [imageUrl] : undefined,
     },
   };
@@ -102,7 +104,7 @@ export function buildWorkProjectJsonLd(project) {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
-    description: project.description,
+    description: project.metaDescription || project.description,
     creator: { "@id": `${BASE_URL}/#organization` },
     url: `${BASE_URL}/work/${project.slug}`,
     ...(image ? { image } : {}),

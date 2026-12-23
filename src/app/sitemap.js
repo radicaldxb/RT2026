@@ -1,16 +1,17 @@
 // src/app/sitemap.js
 import { portfolio } from "@/app/work/projects";
 import { articles } from "@/app/insights/articles";
+import { SERVICES } from "@/lib/offer";
 
 /** Stable content dates — update when the page meaningfully changes. */
 const PAGE_DATES = {
-  home: "2026-12-22",
-  "how-we-work": "2026-12-22",
-  services: "2026-12-22",
-  work: "2026-12-22",
-  about: "2026-12-22",
-  intelligence: "2026-12-22",
-  chat: "2026-12-22",
+  home: "2026-12-23",
+  "how-we-work": "2026-12-23",
+  services: "2026-12-23",
+  work: "2026-12-23",
+  about: "2026-12-23",
+  intelligence: "2026-12-23",
+  chat: "2026-12-23",
   "terms-of-use": "2026-01-01",
   "privacy-policy": "2026-01-01",
 };
@@ -71,6 +72,12 @@ export default function sitemap() {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...SERVICES.map((service) => ({
+      url: `${baseUrl}${service.href}`,
+      lastModified: asDate(PAGE_DATES.services),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    })),
     {
       url: `${baseUrl}/work`,
       lastModified: newestWork,

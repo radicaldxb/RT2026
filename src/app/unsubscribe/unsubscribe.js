@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import SoftBackground from "@/components/SoftBackground";
 import { serif } from "@/lib/fonts";
 
 export default function UnsubscribeClient() {
@@ -59,9 +58,7 @@ export default function UnsubscribeClient() {
 
   return (
     <main className="relative flex flex-col w-full min-h-screen overflow-x-clip">
-      <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
-        <SoftBackground />
-      </div>
+      <div className="rt-fog" aria-hidden />
 
       <Nav />
 

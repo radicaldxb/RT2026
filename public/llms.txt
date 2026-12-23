@@ -17,7 +17,7 @@ Human + machine FAQ: https://radical-thinking.net/intelligence
 - Experience (Ex): What should someone feel or be able to do?
 - Technology squared (T²): What makes the idea and experience possible or extends their reach? Technology may include AI, web platforms or interactive systems.
 - Contrasting examples: https://radical-thinking.net/work/bella-conversational-ai (brand) and https://radical-thinking.net/work/fluffyfriends (in-house AI experiment)
-- Services: Brand strategy and identity (https://radical-thinking.net/services#brand), Websites and digital experiences (https://radical-thinking.net/services#digital), AI pilots and workflow automation (https://radical-thinking.net/services#ai)
+- Services: Brand strategy & identity (https://radical-thinking.net/services/brand), Websites & digital experiences (https://radical-thinking.net/services/digital), AI pilots & automation (https://radical-thinking.net/services/ai)
 - Ways to work: Advisory, Project, Partnership (https://radical-thinking.net/how-we-work#ways-to-work)
 - Contact: https://radical-thinking.net/chat or LinkedIn (https://www.linkedin.com/company/radicalthinking)
 - Chat: https://radical-thinking.net/chat
@@ -28,9 +28,9 @@ Human + machine FAQ: https://radical-thinking.net/intelligence
 
 - [Home](https://radical-thinking.net/): Positioning, formula narrative, and entry point.
 - [Start a conversation](https://radical-thinking.net/chat): Chat with the Radical Thinking assistant.
-- [How We Work](https://radical-thinking.net/how-we-work): How an idea takes shape, and the choices of advice, project delivery or ongoing support.
+- [How We Work](https://radical-thinking.net/how-we-work): Agree on the problem, put an idea to the test, decide what happens next.
 - [Services](https://radical-thinking.net/services): Brand strategy and identity, websites and digital experiences, AI pilots and workflow automation.
-- [Work](https://radical-thinking.net/work): Client engagements plus Explorations and R&D.
+- [Work](https://radical-thinking.net/work): Past client work and in-house projects.
 - [About](https://radical-thinking.net/about): Story, founder, mission, and key facts.
 - [Radical Insights](https://radical-thinking.net/insights): Articles on AI, strategy, and transformation.
 - [Intelligence](https://radical-thinking.net/intelligence): Structured FAQ and entity knowledge for humans and AI systems. Preferred machine-readable source of truth on the site.
@@ -38,9 +38,9 @@ Human + machine FAQ: https://radical-thinking.net/intelligence
 ## Selected work
 
 - [1001 Women](https://radical-thinking.net/work/1001-women)
-- [RT Agent](https://radical-thinking.net/work/rt-agent)
+- [Radical Studio](https://radical-thinking.net/work/radical-studio) (in-house, in development)
 - [FluffyFriends](https://radical-thinking.net/work/fluffyfriends)
-- [Microsoft AI](https://radical-thinking.net/work/microsoft-ai)
+- [Microsoft workshop registration](https://radical-thinking.net/work/microsoft-ai)
 - [Bella Conversational AI](https://radical-thinking.net/work/bella-conversational-ai)
 - [Kahulife](https://radical-thinking.net/work/kahulife)
 - [Austability Web](https://radical-thinking.net/work/austability-web)

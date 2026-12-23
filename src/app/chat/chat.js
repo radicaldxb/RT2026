@@ -4,16 +4,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import ReactMarkdown from "react-markdown";
-import { robotoSlab, serif } from "@/lib/fonts";
-import SoftBackground from '@/components/SoftBackground';
-import Footer from '@/components/Footer';
-import Nav from '@/components/Nav';
 import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
 import { useTurnstile } from '@/lib/useTurnstile';
 import { pushAnalyticsEvent, readEntry, trackStep } from '@/lib/visitTracking';
 import { isQuickContactText } from '@/lib/rtbot/quickContactSignals';
+import { CONTACT_STARTER, starterMessage } from '@/lib/chatStarter';
+import { LINKEDIN_URL } from '@/lib/offer';
+import { trackAttrs } from '@/lib/trackAttrs';
 
 const ChatImage = ({ node, ...props }) => {
     const [isLoading, setIsLoading] = useState(true);
@@ -150,7 +149,6 @@ export default function Chat() {
     const [darkMode, setDarkMode] = useState(true);
     const sessionIdRef = useRef('');
     const pageContextRef = useRef({ ref: null, source: null });
-    const pendingAutoMessageRef = useRef(null);
     const searchParams = useSearchParams();
     const hasRun = useRef(false);
     const lastMessageRef = useRef('');
@@ -160,6 +158,7 @@ export default function Chat() {
     const verifiedRef = useRef(false);
     const verifyPromiseRef = useRef(null);
     const turnstileContainerRef = useRef(null);
+    const inputRef = useRef(null);
     const getTurnstileToken = useTurnstile(turnstileContainerRef);
 
     function getTime() {
@@ -187,14 +186,14 @@ export default function Chat() {
         sessionIdRef.current = storedSessionId;
         verifiedRef.current = localStorage.getItem('rt_chat_verified') === 'true';
 
-        let hasRestoredMessages = false;
+        let restored = [];
         const storedMessages = localStorage.getItem('rt_chat_messages');
         if (storedMessages) {
             try {
                 const parsed = JSON.parse(storedMessages);
-                setMessages(parsed);
-                hasRestoredMessages = parsed.length > 0;
-                if (hasRestoredMessages) setShowChat(true);
+                restored = Array.isArray(parsed) ? parsed : [];
+                setMessages(restored);
+                if (restored.length > 0) setShowChat(true);
             } catch (e) {
                 console.error("Failed to parse chat history", e);
             }
@@ -210,52 +209,12 @@ export default function Chat() {
         const sourceParam = searchParams.get('source');
         if (refParam || sourceParam) pageContextRef.current = { ref: refParam || null, source: sourceParam || null };
 
-        if (!hasRun.current) {
-            if (initialMessage) {
-                hasRun.current = true;
-                pendingAutoMessageRef.current = initialMessage;
-            } else if (refParam && (sourceParam === 'portfolio' || sourceParam === 'insights') && refParam !== sourceParam) {
-                hasRun.current = true;
-                const projectContexts = {
-                    'animal-intelligence': "I'd like to understand the Animal Intelligence animal welfare platform.",
-                    'kahulife': "Tell me about the Kahulife pet management platform and AI companion.",
-                    'tommy-ellie': "How does the Tommy & Ellie generative AI art studio work?",
-                    'simon-snelder': "I'd like to learn about the premium branding and wealth management identity for Simon Snelder.",
-                    'austability-web': "Tell me about the Austability enterprise web platform and digital infrastructure.",
-                    austability: "Tell me about the Austability enterprise web platform and digital infrastructure.",
-                    'austability-branding': "Tell me about the Austability brand identity and visual overhaul.",
-                    'austability-video': "Tell me about the corporate storytelling approach in the Austability Video.",
-                    'flexxpay': "How does the FlexxPay product video highlight fintech accessibility?",
-                    'webinarlife': "What features make up the Webinarlife digital ecosystem?",
-                    'ai-networks': "Tell me about the visual identity for AI Networks' hardware.",
-                    'bella-conversational-ai': "How was the persona designed for Bella Conversational AI?",
-                    'crypto-x': "What is the strategy behind the Crypto X visual identity?",
-                    'influence-my-world': "How does Influence My World connect creators and brands?",
-                    'kfas-1001-inventions': "Tell me about the educational web design for KFAS / 1001 Inventions.",
-                    'microsoft-ai': "How does this project showcase Microsoft's AI capabilities?",
-                    'lenovo-campaigns': "Tell me about the multi-channel strategy for Lenovo Campaigns.",
-                    'payment-partners': "Tell me about the Payment Partners brand identity and corporate collateral.",
-                    '1001-inventions-games': "How do the 1001 Inventions Games utilize gamification for education?",
-                    'akshaak': "What is the marketplace strategy behind Akshaak?",
-                    'soundreaver': "Tell me about the Soundreaver brand and e-commerce strategy.",
-                    'ai-is-rocket-fuel': "I've just read the 'AI is Rocket Fuel' article and I'd like to debate or discuss the concepts mentioned.",
-                    'fluffyfriends': "I'm interested in the FluffyFriends autonomous AI factory. How does the quality assurance and n8n workflow function?",
-                };
-                const topic = refParam.replace(/-/g, ' ');
-                const startMsg = projectContexts[refParam]
-                    || (sourceParam === 'insights'
-                        ? `I've just read your article "${topic}" and I'd like to discuss it.`
-                        : `I'd like to learn more about the ${topic} project.`);
-                pendingAutoMessageRef.current = startMsg;
-            }
-        }
-
-        if (pendingAutoMessageRef.current && !hasRestoredMessages) {
-            const pending = pendingAutoMessageRef.current;
-            pendingAutoMessageRef.current = null;
-            setTimeout(() => {
-                sendMessage(pending);
-            }, 0);
+        // A starter from a link goes into the input for the visitor to edit. It is never sent for them.
+        const starter = starterMessage({ message: initialMessage, ref: refParam, source: sourceParam });
+        const alreadySent = restored.some((m) => m.from === 'user' && m.content === starter);
+        if (starter && !hasRun.current && !alreadySent) {
+            hasRun.current = true;
+            setQuery(starter);
         }
     }, [searchParams]);
 
@@ -397,6 +356,12 @@ export default function Chat() {
         setLoading(false);
     };
 
+    /** Fills in the contact request. The visitor still decides when to send it. */
+    const askForContact = () => {
+        setQuery(CONTACT_STARTER);
+        inputRef.current?.focus();
+    };
+
     const clearChat = async () => {
         const sessionId = newSessionId();
         sessionIdRef.current = sessionId;
@@ -405,7 +370,6 @@ export default function Chat() {
         localStorage.removeItem('rt_chat_verified');
         localStorage.removeItem('rt_chat_flow');
         localStorage.setItem('rt_chat_ui_version', CHAT_UI_VERSION);
-        pendingAutoMessageRef.current = null;
         verifiedRef.current = false;
         try {
             await fetch('/api/verify', { ...API_FETCH_OPTIONS, method: 'DELETE' });
@@ -445,30 +409,7 @@ export default function Chat() {
     };
 
     return (
-        <main className="relative min-h-screen flex flex-col overflow-x-hidden">
-            <span className={robotoSlab.className} hidden aria-hidden />
-
-            <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
-                <SoftBackground />
-            </div>
-
-            <Nav />
-
-            <section className="relative z-10 flex-1 w-full px-4 py-14 md:py-20 pt-24 md:pt-28 pb-12 md:pb-16">
-                <div className="max-w-[700px] mx-auto text-center">
-                    <span className="block text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-2">
-                        Start a conversation
-                    </span>
-                    <h1
-                        className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.1] text-black mb-4 text-balance"
-                        style={serif}
-                    >
-                        Tell us about your bold idea.
-                    </h1>
-                    <p className="text-base text-gray-600 leading-relaxed mb-8 md:mb-10 max-w-[560px] mx-auto">
-                        Our assistant thinks the way we do. Ask it anything about your business, your challenge, or where to start. It will tell you honestly what it thinks.
-                    </p>
-
+        <div className="rt-chat">
                     <div
                         className="rounded-2xl text-left"
                         style={{
@@ -615,6 +556,7 @@ export default function Chat() {
                                 <div className="flex items-center gap-3">
                                     <span className="text-base flex-shrink-0 font-mono" style={{ color: theme.userLabel }}>›</span>
                                     <input
+                                        ref={inputRef}
                                         type="text"
                                         aria-label="Chat input"
                                         placeholder="Start typing your answer..."
@@ -657,15 +599,18 @@ export default function Chat() {
                         </div>
                     </div>
 
-                    <p className="text-center text-[10px] tracking-wider uppercase text-[#8a8780] mt-6">
-                        Talk to us in your preferred language
-                    </p>
-                </div>
-            </section>
-
-            <div className="relative z-10">
-                <Footer />
-            </div>
-        </main>
+                    <div className="rt-chat-contact">
+                        <p>
+                            Prefer to talk to a person?{' '}
+                            <button type="button" className="rt-link" onClick={askForContact}>Request contact via chat</button>
+                            {' '}or{' '}
+                            <a className="rt-link" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" {...trackAttrs('contact_click', { entry: 'chat-linkedin' })}>
+                                message us on LinkedIn
+                            </a>
+                            .
+                        </p>
+                        <p>Talk to us in your preferred language.</p>
+                    </div>
+        </div>
     );
 }

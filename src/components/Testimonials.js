@@ -12,7 +12,7 @@ export default function Testimonials({ items, project }) {
       <div className="max-w-3xl mx-auto">
         <h2
           id="testimonials-heading"
-          className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-6"
+          className="text-xs font-semibold tracking-[0.22em] uppercase text-[#595760] mb-6"
         >
           In their words
         </h2>

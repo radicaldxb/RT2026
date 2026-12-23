@@ -1,8 +1,19 @@
 "use client";
 
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
+import { useMotion } from "@/lib/motionPreference";
 
-/** Honours the visitor's OS "reduce motion" setting for all framer-motion animations. */
+const REDUCED = { pause: "always", play: "never", reduced: "always", auto: "user" };
+
+/** Applies the pause button and the visitor's "reduce motion" setting across the site. */
 export default function MotionProvider({ children }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  const { mode, paused } = useMotion();
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("rt-paused", paused);
+    document.documentElement.classList.toggle("rt-play", mode === "play");
+  }, [mode, paused]);
+
+  return <MotionConfig reducedMotion={REDUCED[mode]}>{children}</MotionConfig>;
 }

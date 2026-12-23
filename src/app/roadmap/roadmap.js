@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import SoftBackground from "@/components/SoftBackground";
 
 const E = [0.16, 1, 0.3, 1];
 const VP = { once: true, margin: "0px 0px -80px 0px" };
@@ -104,14 +103,12 @@ export default function RoadmapClient() {
     <section className="relative w-full min-h-screen flex flex-col overflow-x-hidden">
       <JsonLd data={faqSchema} />
 
-      <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
-        <SoftBackground />
-      </div>
+      <div className="rt-fog" aria-hidden />
 
       <Nav />
 
       {/* Hero */}
-      <div className="relative z-10 w-full max-w-3xl mx-auto px-4 pt-24 md:pt-32 pb-0">
+      <div className="relative z-10 w-full max-w-3xl mx-auto px-4 pt-6 md:pt-10 pb-0">
         <motion.div
           initial={{ opacity: 0, y: 48 }}
           animate={{ opacity: 1, y: 0 }}
@@ -122,7 +119,7 @@ export default function RoadmapClient() {
               className="w-2 h-2 rounded-full animate-pulse"
               style={{ background: "#1ACDEB" }}
             />
-            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780]">
+            <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#595760]">
               Free. Takes five minutes.
             </p>
           </div>
@@ -147,7 +144,7 @@ export default function RoadmapClient() {
             Get my free roadmap
           </Link>
 
-          <p className="text-xs uppercase tracking-widest text-[#8a8780] mt-4">
+          <p className="text-xs uppercase tracking-widest text-[#595760] mt-4">
             No commitment. No sales call. No email required.
           </p>
         </motion.div>
@@ -160,7 +157,7 @@ export default function RoadmapClient() {
       >
         <div className="max-w-3xl mx-auto">
           <motion.p
-            className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8a8780] mb-10 text-center"
+            className="text-xs font-semibold uppercase tracking-[0.22em] text-[#595760] mb-10 text-center"
             initial={{ opacity: 0, filter: "blur(8px)" }}
             whileInView={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: 0.8, ease: E }}
@@ -208,7 +205,7 @@ export default function RoadmapClient() {
       {/* How it works */}
       <div className="relative z-10 w-full max-w-3xl mx-auto px-4 py-20">
         <motion.p
-          className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8a8780] mb-12"
+          className="text-xs font-semibold uppercase tracking-[0.22em] text-[#595760] mb-12"
           initial={{ opacity: 0, filter: "blur(8px)" }}
           whileInView={{ opacity: 1, filter: "blur(0px)" }}
           transition={{ duration: 0.8, ease: E }}
@@ -267,7 +264,7 @@ export default function RoadmapClient() {
               className="w-2 h-2 rounded-full animate-pulse"
               style={{ background: "#1ACDEB" }}
             />
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#8a8780]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#595760]">
               Agent is ready
             </span>
           </div>
@@ -290,7 +287,7 @@ export default function RoadmapClient() {
             Get my free roadmap
           </Link>
 
-          <p className="text-[#8a8780] text-xs uppercase tracking-widest mt-5">
+          <p className="text-[#595760] text-xs uppercase tracking-widest mt-5">
             Free. No commitment. No sales call.
           </p>
         </motion.div>
@@ -305,7 +302,7 @@ export default function RoadmapClient() {
           viewport={VP}
           className="space-y-3"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8a8780] mb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#595760] mb-6">
             Common questions
           </p>
           {faqSchema.mainEntity.map((faq, i) => (
@@ -316,7 +313,7 @@ export default function RoadmapClient() {
             >
               <summary className="text-sm font-semibold text-black list-none flex items-center justify-between gap-4">
                 {faq.name}
-                <span className="text-[#8a8780] group-open:rotate-45 transition-transform duration-200 flex-shrink-0 text-lg leading-none">+</span>
+                <span className="text-[#595760] group-open:rotate-45 transition-transform duration-200 flex-shrink-0 text-lg leading-none">+</span>
               </summary>
               <p className="text-sm text-gray-600 leading-relaxed mt-3">
                 {faq.acceptedAnswer.text}

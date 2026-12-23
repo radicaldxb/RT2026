@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import SoftBackground from "@/components/SoftBackground";
 import { robotoSlab, serif } from "@/lib/fonts";
 import {
   FORMULA_ADVISORY_LINE,
@@ -66,7 +65,7 @@ const PARTNERSHIP_MODELS = [
 
 function Eyebrow({ children }) {
   return (
-    <span className="block text-xs font-semibold tracking-[0.22em] uppercase profile-muted text-[#8a8780] mb-4">
+    <span className="block text-xs font-semibold tracking-[0.22em] uppercase profile-muted text-[#595760] mb-4">
       {children}
     </span>
   );
@@ -77,9 +76,7 @@ export default function Profile() {
     <main className="profile-page relative flex flex-col w-full min-h-screen overflow-x-clip">
       <span className={robotoSlab.className} hidden aria-hidden />
 
-      <div className="profile-bg-screen fixed inset-0 z-0 pointer-events-none gradient-background">
-        <SoftBackground />
-      </div>
+      <div className="profile-bg-screen rt-fog" aria-hidden />
 
       <Nav />
 
@@ -100,13 +97,13 @@ export default function Profile() {
           >
             Radical Thinking
           </h1>
-          <p className="text-xs md:text-sm uppercase tracking-[0.28em] profile-muted text-[#8a8780] mb-8">
+          <p className="text-xs md:text-sm uppercase tracking-[0.28em] profile-muted text-[#595760] mb-8">
             AI Advisory
           </p>
-          <p className="text-sm profile-muted text-[#8a8780] leading-relaxed max-w-md mx-auto">
+          <p className="text-sm profile-muted text-[#595760] leading-relaxed max-w-md mx-auto">
             Dubai, UAE · radical-thinking.net
             <br />
-            Founded 2009 · Turning bold ideas into real business impact
+            Founded 2009 · Bringing bold ideas to life
           </p>
         </section>
 
@@ -158,7 +155,7 @@ export default function Profile() {
                     >
                       {row.num}
                     </p>
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#8a8780] mb-1">
+                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#595760] mb-1">
                       {row.eyebrow}
                     </p>
                     <h3
@@ -217,7 +214,7 @@ export default function Profile() {
             >
               FluffyFriends
             </h2>
-            <p className="text-sm font-medium profile-muted text-[#8a8780] mb-6">
+            <p className="text-sm font-medium profile-muted text-[#595760] mb-6">
               Autonomous AI commerce platform. Built and operated by Radical Thinking.
             </p>
             <p className="text-base text-gray-600 leading-relaxed mb-10">
@@ -307,7 +304,7 @@ export default function Profile() {
             </div>
 
             <div className="rounded-2xl border border-[#e8e4dc]/90 bg-white p-6 md:p-8 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8a8780] mb-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#595760] mb-3">
                 On pricing
               </p>
               <h3 className="text-xl font-bold text-black mb-3" style={serif}>
@@ -366,7 +363,7 @@ export default function Profile() {
               </Link>
             </div>
 
-            <p className="profile-closing-note text-xs profile-muted text-[#8a8780] leading-relaxed text-center mt-8 max-w-xl mx-auto">
+            <p className="profile-closing-note text-xs profile-muted text-[#595760] leading-relaxed text-center mt-8 max-w-xl mx-auto">
               For partnership enquiries, the Radical Assistant qualifies the conversation and gets
               the right information to Stephan before the first call.
             </p>

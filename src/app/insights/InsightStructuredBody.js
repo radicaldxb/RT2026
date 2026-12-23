@@ -95,7 +95,7 @@ export default function InsightStructuredBody({
             ))}
           </div>
           {closing.signature ? (
-            <p className="mt-6 text-sm text-[#8a8780] italic">{closing.signature}</p>
+            <p className="mt-6 text-sm text-[#595760] italic">{closing.signature}</p>
           ) : null}
         </motion.div>
       ) : null}

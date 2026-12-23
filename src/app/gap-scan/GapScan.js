@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import SoftBackground from "@/components/SoftBackground";
 import { robotoSlab, serif } from "@/lib/fonts";
 import { useTurnstile } from "@/lib/useTurnstile";
 import { pushAnalyticsEvent } from "@/lib/visitTracking";
@@ -113,14 +112,12 @@ export default function GapScan() {
   return (
     <main className="relative flex flex-col w-full min-h-screen overflow-x-clip">
       <span className={robotoSlab.className} hidden aria-hidden />
-      <div className="fixed inset-0 z-0 pointer-events-none gradient-background">
-        <SoftBackground />
-      </div>
+      <div className="rt-fog" aria-hidden />
       <Nav />
 
-      <section className="relative z-10 w-full px-4 pt-28 md:pt-32 pb-16">
+      <section className="relative z-10 w-full px-4 pt-6 md:pt-10 pb-16">
         <div className="max-w-[720px] mx-auto">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] uppercase text-[#8a8780] mb-3">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] uppercase text-[#595760] mb-3">
             Gap Scan
             <span className="px-2 py-0.5 rounded-full border border-[#e8e4dc] bg-white text-[0.6rem] tracking-[0.14em]">Pilot</span>
           </span>
@@ -158,7 +155,7 @@ export default function GapScan() {
                 rows={3}
                 className="w-full rounded-xl border border-[#e8e4dc] bg-white px-4 py-3 text-base leading-relaxed focus:outline-none focus:border-black resize-none"
               />
-              <span className="block text-right text-xs text-[#8a8780] mt-1">{intent.length}/{INTENT_MAX}</span>
+              <span className="block text-right text-xs text-[#595760] mt-1">{intent.length}/{INTENT_MAX}</span>
             </label>
             <div ref={turnstileRef} className="empty:hidden" />
             {error ? <p className="text-sm text-rose-700" role="alert">{error}</p> : null}
@@ -171,7 +168,7 @@ export default function GapScan() {
                 {status === "loading" ? "Scanning…" : "Scan for the gap"}
                 <span className="w-1.5 h-1.5 rounded-full bg-[#28ca41]" aria-hidden />
               </button>
-              <span className="text-xs text-[#8a8780]">Takes about 30 seconds. We only read your public homepage.</span>
+              <span className="text-xs text-[#595760]">Takes about 30 seconds. We only read your public homepage.</span>
             </div>
             {status === "loading" ? (
               <p className="text-sm text-gray-600 font-mono" aria-live="polite">› {LOADING_STEPS[step]}</p>
@@ -200,7 +197,7 @@ export default function GapScan() {
                         <div className="flex items-baseline gap-3">
                           <span className="text-2xl font-bold leading-none" style={{ ...serif, color: meta.color }}>{meta.letter}</span>
                           <div>
-                            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8a8780]">{meta.label}</p>
+                            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#595760]">{meta.label}</p>
                             <p className="text-sm text-gray-500">{meta.question}</p>
                           </div>
                         </div>
@@ -219,13 +216,13 @@ export default function GapScan() {
 
               {scan.result.firstStep ? (
                 <div className="rounded-2xl bg-white border border-[#e8e4dc]/90 p-5 md:p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8a8780] mb-2">One thing to do this week</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#595760] mb-2">One thing to do this week</p>
                   <p className="text-base text-black leading-relaxed">{scan.result.firstStep}</p>
                 </div>
               ) : null}
 
               <div className="rounded-2xl bg-white/70 border border-[#e8e4dc]/90 p-5 md:p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8a8780] mb-2">This is the outside view</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#595760] mb-2">This is the outside view</p>
                 <p className="text-base text-gray-700 leading-relaxed">
                   {scan.result.insideView || "One page, seen from the outside. The real gap usually sits inside: people, processes and tools."}{" "}
                   That inside view is something we can look at with you. <Link href="/how-we-work#ways-to-work" className="underline underline-offset-2">See ways to work together</Link>.
@@ -248,7 +245,7 @@ export default function GapScan() {
                 </div>
               </div>
 
-              <p className="text-xs text-[#8a8780] leading-relaxed">
+              <p className="text-xs text-[#595760] leading-relaxed">
                 What we could read: {scan.signals.wordCount < 20
                   ? "almost no text"
                   : `about ${scan.signals.wordCount} words of text`}
